@@ -61,6 +61,8 @@ seeds:
         effective_date: DATE
         rate: NUMBER 
 
+snapshots:
+  +target_schema: snapshots_dev
 
 dispatch:
   - macro_namespace: dbt
