@@ -1,3 +1,9 @@
+{{
+    config(
+    tags=["CI_TEST"]
+    )
+}}
+
 {{ 
   audit_helper.compare_all_columns(
     a_relation=ref('fct_orders'),
