@@ -4,6 +4,5 @@ select
     , count(distinct customer_key) as monthly_active_user
 from {{ ref('fct_order_items') }}
 group by 1
-having gross_revenue > 2000000
 order by order_month desc
 

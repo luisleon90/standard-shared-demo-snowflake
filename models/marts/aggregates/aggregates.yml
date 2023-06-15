@@ -1,6 +1,23 @@
 version: 2
 
 models:
+
+  - name: monthly_gross_revenue
+    description: '{{ doc("monthly_gross_rev") }}'
+    meta:
+      department: "Finance"
+    columns:
+      - name: order_month
+        description: "the month of the gross revenue"
+
+      - name: gross_revenue
+        description: "the sum of the revenue by month"
+
+      - name: monthly_active_user
+        description: "Also known as MAU"
+
+
+
   # These two models are just different ways of doing the same thing (pivot over categories) using jinja and the PIVOT operation in Snowflake
   - name: agg_ship_modes_hardcoded_pivot
     description: Example of creating a pivot table with dynamic columns based on the ship modes that are in the system
@@ -15,6 +32,20 @@ models:
         description: year of the order
 
 exposures:
+  - name: the_gross_revenue_mega_dashboard
+    type: dashboard
+    maturity: low
+    url: https://fishtown.looker.com/dashboards/606
+    description: 
+      This dashboard has gross revenue by month and a very important metric MAU
+
+    depends_on:
+      - ref('monthly_gross_revenue')
+
+    owner:
+      name: Vicky 
+      email: victoria.mola@dbtlabs.com 
+
   - name: returned_orders
     type: dashboard
     maturity: high
