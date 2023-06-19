@@ -1,6 +1,18 @@
 version: 2
 
 models:
+  - name: order_by_nation
+    description: Orders table with Nation, region and market segment field
+    columns:
+      - name: order_key
+        description: Primary key of Orders table
+        tests:
+          - not_null
+          - unique
+      - name: nation
+        tests:
+          - not_null
+          
   - name: dim_customers
     description: Customer dimensions table
     columns:
