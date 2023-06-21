@@ -1,0 +1,53 @@
+version: 2
+# First, define the group and owner
+groups:
+  - name: core_engineering
+    owner:
+      name: Data Engineering Team
+      email: mark.wan@dbtlabs.com
+
+models:
+  - name: monthly_sales_by_nation
+    description: "Table Containing Monthly Sales with Nation, Region and Market Segment columns"
+    latest_version: 1
+    group: core_engineering
+    access: public
+    config:
+      contract:
+          enforced: true
+      materialization: table
+    columns:
+      - name: surrogate_key_hash
+        description: "Primary Key field"
+        data_type: VARCHAR
+        constraints:
+        - type: not_null
+        - type: primary_key
+      - name: date_month
+        description: "Date field - amounts are aggregated by month"
+        data_type: DATE
+        constraints:
+        - type: not_null
+      - name: nation
+        description: "Nation Name"
+        data_type: VARCHAR
+      - name: region
+        description: "Region Name"
+        data_type: VARCHAR
+      - name: market_segment
+        description: "Market Segment of the customers"
+        data_type: VARCHAR
+      - name: gross_item_sales_amount
+        description: "Total sales SUM by month"
+        data_type: NUMBER
+    versions:
+      - v: 1  
+      - v: 2
+        config:
+            contract:
+                enforced: true
+            materialization: view
+        columns:
+          - include: all
+            exclude: [market_segment]
+      
