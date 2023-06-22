@@ -4,7 +4,7 @@
             unique_key='surrogate_key_hash',
             strategy='check',
             check_cols=['surrogate_key_hash'],
-            enabled = false
+            enabled = true
         )
     }}
 

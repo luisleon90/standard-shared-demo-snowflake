@@ -23,20 +23,31 @@ models:
         constraints:
         - type: not_null
         - type: primary_key
+        tests:
+          - unique
+          - not_null
       - name: date_month
         description: "Date field - amounts are aggregated by month"
         data_type: DATE
         constraints:
         - type: not_null
+        tests:
+          - not_null
       - name: nation
         description: "Nation Name"
         data_type: VARCHAR
+        tests:
+          - not_null
       - name: region
         description: "Region Name"
         data_type: VARCHAR
+        tests:
+          - not_null
       - name: market_segment
         description: "Market Segment of the customers"
         data_type: VARCHAR
+        tests:
+          - not_null
       - name: gross_item_sales_amount
         description: "Total sales SUM by month"
         data_type: NUMBER
