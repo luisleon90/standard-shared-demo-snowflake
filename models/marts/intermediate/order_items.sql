@@ -54,6 +54,6 @@ from
     orders
 inner join line_item
         on orders.order_key = line_item.order_key
-where order_item_status_code != 'billed'
+where order_item_status_code != 'billed' --comment
 order by
     orders.order_date
