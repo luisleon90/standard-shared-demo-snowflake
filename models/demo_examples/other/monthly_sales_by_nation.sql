@@ -5,20 +5,20 @@
     )
 }}
 
-with customers as (
-    select * from {{ ref('dim_customers') }}
-)
+WITH customers AS (
+    SELECT * FROM {{ ref('dim_customers') }}
+),
 
-, orders as (
-    select * from {{ ref('fct_orders') }}
-)
+orders AS (
+    SELECT * FROM {{ ref('fct_orders') }}
+),
 
-, final as (
+final AS (
     select
         {{ dbt_utils.generate_surrogate_key(['date_month', 'nation', 'region', 'market_segment']) }} as surrogate_key_hash
         , ds.date_month
         , c.nation
-        , c.region
+        -- , c.region
         , c.market_segment
         , SUM(o.gross_item_sales_amount) as gross_item_sales_amount
     from
@@ -42,6 +42,6 @@ with customers as (
         , c.market_segment
 )
 
-select *
-from final
+SELECT *
+FROM final
 {{ env_limits() }}
