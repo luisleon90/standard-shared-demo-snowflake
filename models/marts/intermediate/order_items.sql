@@ -1,3 +1,8 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
 
 with orders as (
     
@@ -29,7 +34,7 @@ select
     line_item.commit_date,
     line_item.receipt_date,
     line_item.ship_mode,
-    line_item.extended_price,
+    line_item.extended_price*2 as extended_price,
     line_item.quantity,
     
     -- extended_price is actually the line item total,
