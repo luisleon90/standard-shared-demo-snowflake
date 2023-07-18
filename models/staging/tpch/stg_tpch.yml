@@ -19,6 +19,10 @@ models:
         description: phone number of the customer
       - name: account_balance
         description: total account balance from the customer
+        tests:
+          - dbt_expectations.expect_column_values_to_be_of_type:
+              column_type: date
+              store_failures: true              
       - name: market_segment
         description: market segment of the customer
       - name: comment
