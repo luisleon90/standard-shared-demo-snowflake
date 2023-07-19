@@ -70,3 +70,12 @@ macros:
       - name: from
         type: STRING
         description: Where data should be copied from
+  - name: json_to_model_sql
+    description: generates model sql from a json column 
+    arguments: 
+      - name: source_or_model
+        type: STRING
+        description: Source or Reference to a dbt model with a json field
+      - name: json_column
+        type: STRING
+        description: Name of the Column with JSON import

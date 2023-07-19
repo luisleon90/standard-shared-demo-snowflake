@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: reviews
+    database: analytics
+    schema: dbt_lbondkennedy
+    tables:
+      - name: json_reviews

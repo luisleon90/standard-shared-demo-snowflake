@@ -1,0 +1,10 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+{{ json_to_model_sql( 
+    source_or_model = source('reviews', 'json_reviews'),
+    json_column = 'json'
+) }}
