@@ -29,7 +29,7 @@ renamed as (
         end as return_flag, 
 
         case 
-            when l_returnflag IN ('R','A') then true
+            when l_returnflag IN ('r','a') then true
             else false
         end as is_return,
 
