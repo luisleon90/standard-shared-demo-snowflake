@@ -17,10 +17,7 @@ renamed as (
         l_suppkey as supplier_key,
         l_linenumber as line_number,
         l_quantity as quantity,
-        CASE 
-            WHEN l_extendedprice % 10 = 7 THEN l_extendedprice - 1
-            ELSE l_extendedprice
-        END as extended_price,
+        l_extendedprice as extended_price,
         l_discount as discount_percentage,
         l_tax as tax_rate,
         
