@@ -25,20 +25,21 @@ renamed as (
         l_tax as tax_rate,
         
         case 
-            when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A') then 'accepted'
+            when l_returnflag = 'R' then 'returned'
+            when l_returnflag = 'A' then 'accepted'
+            when l_returnflag = 'N' then 'not returned'
             else 'unknown'
         end as return_flag, 
 
         case 
-            when return_flag = 'accepted' then false
-            else true
+            when l_returnflag IN ('R','A') then true
+            else false
         end as is_return,
 
-        case l_linestatus 
-            when 'P' then 'returned'
-            when 'F' then 'billed'
-            when 'O' then 'shipped'
+        case  
+            when l_returnflag IN ('R','A') then 'returned'
+            when l_linestatus = 'F' then 'billed'
+            when l_linestatus = 'O' then 'shipped'
             else null
         end as status_code,
         
