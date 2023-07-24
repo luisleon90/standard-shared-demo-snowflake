@@ -52,7 +52,7 @@ models:
         description: '{{ doc("return_flag") }}'
         tests:
           - accepted_values:
-              values: ['returned','accepted']
+              values: ['returned','accepted','not_returned']
               severity: warn
       - name: is_return
         description: '{{ doc("is_return") }}'
