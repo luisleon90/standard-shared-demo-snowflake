@@ -3,7 +3,7 @@
     database_name='raw',
     table_names=["orders", "customer","lineitem"],
     generate_columns=True,
-    include_descriptions=False,
+    include_descriptions=True,
     name='tpch'
 ) }}
 

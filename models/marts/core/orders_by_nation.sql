@@ -1,7 +1,6 @@
 SELECT
     orders.*
     , customer.nation
-    , customer.market_segment
 FROM
     {{ ref('fct_orders') }} AS orders
     LEFT JOIN
