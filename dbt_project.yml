@@ -50,7 +50,6 @@ models:
       +materialized: view
 
     marts:
-      access: public
       core:
         materialized: table
       
