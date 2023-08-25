@@ -1,6 +1,14 @@
 version: 2
 
 models:
+  - name: fct_order_by_nation
+    description: Order by nation  table
+    columns:
+      - name: order_key
+        description: Primary key on the fct_order_by_nation table
+        tests:
+          - unique
+          - not_null
   - name: dim_customers
     description: Customer dimensions table
     columns:
