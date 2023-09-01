@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: orders_per_day
+    description: ""
+    columns:
+      - name: date_of_the_orders
+        tests:
+          - not_null
+        description: ""
+
+      - name: total_orders
+        description: ""
+
+  - name: dim_calendar
+    description: ""
+    columns:
+      - name: date_day
+        description: ""
