@@ -1,6 +1,19 @@
 version: 2
 
 models:
+  - name: fct_orders_by_nation
+    description: Orders by nation fact table
+    columns:
+      - name: order_key
+        description: Primary key on the Orders by nation fact  table
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: date of the orders
+        tests:
+          - not_null
+
   - name: dim_customers
     description: Customer dimensions table
     columns:
