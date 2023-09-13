@@ -15,10 +15,33 @@ models:
         description: year of the order
       
   - name: monthly_gross_revenue
+    config:
+      grants:
+        select: ['TRANSFORMER']
     columns:
       - name: order_month
         tests:
           - unique
+      - name: gross_revenue
+        tests:
+          - dbt_expectations.expect_column_sum_to_be_between:
+              name: expect_sum_bw_4500_and_100000
+              min_value: 4500 
+              max_value: 100000 
+
+  - name: regional_account_balance
+    description: ""
+    columns:
+      - name: region
+        description: ""
+
+      - name: total_account_balance
+        description: ""
+        tests:
+          - dbt_expectations.expect_column_sum_to_be_between:
+              name: expect_sum_bw_4500_and_100000
+              min_value: 4500 
+              max_value: 10000 
 
 exposures:
   - name: returned_orders

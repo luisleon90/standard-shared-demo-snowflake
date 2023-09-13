@@ -9,6 +9,5 @@ select order_id as order_id, customer_id as customer_id, status as status, order
 from {{ ref('raw_orders') }}
 
 {% if is_incremental() %}
-    -- this filter will only be applied on an incremental run
     where modified_at > (select max(modified_at) from {{ this }}) 
 {% endif %}

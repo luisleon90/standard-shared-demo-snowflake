@@ -1,0 +1,1 @@
+select * from {{ ref('forecast_daily_returns') }}
