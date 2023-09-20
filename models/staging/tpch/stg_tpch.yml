@@ -20,7 +20,7 @@ models:
       - name: account_balance
         description: total account balance from the customer
       - name: market_segment
-        description: market segment of the customer
+        description: market segment of the customer - EXCEPT MACHINERY
       - name: comment
         description: '{{ doc("comment") }}'
 
