@@ -1,7 +1,35 @@
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 with dim_customers as (
-    select * from {{ ref('dim_customers') }}
+    select * from ANALYTICS.dbt_belasobral93.dim_customers
 ),
+
 final as (
     select region, sum(account_balance) as total_account_balance from dim_customers group by 1
 )

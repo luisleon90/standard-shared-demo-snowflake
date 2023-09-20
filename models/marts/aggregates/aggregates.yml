@@ -29,8 +29,9 @@ models:
               min_value: 4500 
               max_value: 100000 
 
+
   - name: regional_account_balance
-    description: ""
+    description: "this should have a description"
     columns:
       - name: region
         description: ""
@@ -41,7 +42,7 @@ models:
           - dbt_expectations.expect_column_sum_to_be_between:
               name: expect_sum_bw_4500_and_100000
               min_value: 4500 
-              max_value: 10000 
+              max_value: 100000 
 
 exposures:
   - name: returned_orders
