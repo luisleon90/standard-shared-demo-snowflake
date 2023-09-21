@@ -22,4 +22,3 @@ with source as (
 )
 
 select * from final
-where market_segment != 'MACHINERY'
