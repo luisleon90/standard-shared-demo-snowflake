@@ -22,6 +22,4 @@ with source as (
 )
 
 select * from final
-WHERE market_segment != 'MACHINERY'
-
 
