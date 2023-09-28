@@ -17,6 +17,7 @@ indented_using_on = True
 indented_on_contents = True
 indented_then = True
 indented_then_contents = True
+indented_then_contents = False
 
 [sqlfluff:layout:type:comma]
 spacing_before = touch
