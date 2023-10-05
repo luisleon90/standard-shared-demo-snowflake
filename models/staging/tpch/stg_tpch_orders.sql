@@ -5,6 +5,11 @@ with source as (
 
 ),
 
+another_ref as (
+select * from {{ ref('stg_tpch_nations') }}
+
+),
+
 rename as (
 
     select
