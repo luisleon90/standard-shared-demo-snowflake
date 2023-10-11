@@ -46,6 +46,7 @@ vars:
 
 models:
   tpch:
+    +required_docs: true
     staging:
       +materialized: view
 

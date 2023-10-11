@@ -15,6 +15,7 @@ models:
         description: year of the order
       
   - name: monthly_gross_revenue
+    description: ""
     config:
       grants:
         select: ['TRANSFORMER']

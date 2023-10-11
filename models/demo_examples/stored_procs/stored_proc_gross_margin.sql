@@ -1,64 +1,138 @@
--- Purpose: Calculate the Gross Margin for the company.
--- This stored procedure calculates the gross margin by subtracting the total cost of goods sold (COGS)
--- from the total revenue and then dividing by total revenue.
+-- Redundantly creating a duplicate table from orders_source
+CREATE OR REPLACE TABLE orders_temp AS 
+SELECT * FROM orders_source;
 
--- Create or replace the stored procedure
-CREATE OR REPLACE PROCEDURE CalculateGrossMargin()
-  RETURNS FLOAT
-  LANGUAGE JAVASCRIPT
-  EXECUTE AS CALLER
-AS
-$$
-  try {
-    // Declare variables
-    var totalRevenue = 0;
-    var totalCOGS = 0;
+-- Unnecessary casting and transformation
+CREATE OR REPLACE TABLE staging_orders AS 
+SELECT 
+    CAST(order_id AS STRING) AS order_id,
+    TO_DATE(order_date) AS order_date,
+    total_amount * 1 AS total_amount,
+    'Order' AS type
+FROM 
+    orders_temp;
 
-    // Query to fetch sales revenue
-    var revenueQuery = `
-      SELECT revenue
-      FROM Sales
-      WHERE status = 'Completed';
+DROP TABLE orders_temp;
+
+-- Randomly splitting line_items into two temp tables and then joining them
+CREATE OR REPLACE TABLE temp_line_items_1 AS 
+SELECT 
+    order_id,
+    product_id
+FROM 
+    line_items_source
+WHERE 
+    order_id % 2 = 0;
+
+CREATE OR REPLACE TABLE temp_line_items_2 AS 
+SELECT 
+    order_id,
+    quantity,
+    price
+FROM 
+    line_items_source
+WHERE 
+    order_id % 2 <> 0;
+
+CREATE OR REPLACE TABLE staging_line_items AS 
+SELECT 
+    t1.order_id,
+    t1.product_id,
+    t2.quantity,
+    t2.price
+FROM 
+    temp_line_items_1 t1
+JOIN
+    temp_line_items_2 t2 ON t1.order_id = t2.order_id;
+
+DROP TABLE temp_line_items_1;
+DROP TABLE temp_line_items_2;
+
+CREATE OR REPLACE TABLE staging_parts AS 
+SELECT 
+    part_id,
+    part_name || '' AS part_name,
+    cost * (100/100) AS cost
+FROM 
+    parts_source;
+
+-- Overly verbose table creation
+CREATE OR REPLACE TABLE staging_suppliers AS 
+SELECT 
+    supplier_id AS supplier_id,
+    supplier_name AS supplier_name
+FROM 
+    suppliers_source WHERE supplier_id IS NOT NULL;
+
+-- Messy join with parts to get supplier_cost, which is already in source
+CREATE OR REPLACE TABLE staging_part_suppliers AS 
+SELECT 
+    ps.part_id,
+    ps.supplier_id,
+    p.cost + COALESCE(ps.supplier_cost, 0) AS supplier_cost
+FROM 
+    part_suppliers_source ps
+JOIN
+    parts_source p ON ps.part_id = p.part_id;
+
+-- Procedure with convoluted logic
+
+CREATE OR REPLACE PROCEDURE ecommerce_gross_margin()
+    RETURNS STRING
+    LANGUAGE JAVASCRIPT
+    EXECUTE AS CALLER
+AS $$
+
+try {
+    var sql_command;
+
+    sql_command = `
+    CREATE OR REPLACE TEMP TABLE tmp_combined AS 
+    SELECT 
+        o.order_id,
+        o.order_date,
+        li.product_id,
+        li.quantity,
+        p.cost AS part_cost,
+        CASE 
+            WHEN p.cost <> ps.supplier_cost THEN ps.supplier_cost
+            ELSE p.cost
+        END AS adjusted_cost,
+        li.quantity * li.price AS sale_amount
+    FROM 
+        staging_orders o, staging_line_items li, staging_parts p, staging_part_suppliers ps
+    WHERE 
+        o.order_id = li.order_id AND li.product_id = p.part_id AND p.part_id = ps.part_id;
     `;
+    $snowflake.execute({sqlText: sql_command});
 
-    -- Grant SELECT permission on Sales table
-    GRANT SELECT ON TABLE Sales TO ROLE analyst_role;
-
-    var revenueStatement = snowflake.createStatement({sqlText: revenueQuery});
-    var revenueResultSet = revenueStatement.execute();
-
-    // Loop through the results and calculate total revenue
-    while (revenueResultSet.next()) {
-      totalRevenue += revenueResultSet.getColumnValue(1);
-    }
-
-    // Query to fetch the cost of goods sold (COGS)
-    var cogsQuery = `
-      SELECT cost
-      FROM Expenses
-      WHERE category = 'COGS';
+    sql_command = `
+    CREATE OR REPLACE TABLE order_gross_margin AS 
+    SELECT 
+        order_id, 
+        order_date,
+        SUM(sale_amount) AS total_sales, 
+        SUM(quantity * adjusted_cost) AS total_cost, 
+        SUM(sale_amount) - SUM(quantity * adjusted_cost) AS gross_margin 
+    FROM tmp_combined
+    WHERE 
+        total_sales > 0 AND total_cost > 0
+    GROUP BY order_id, order_date 
+    HAVING SUM(sale_amount) > SUM(quantity * adjusted_cost);
     `;
+    $snowflake.execute({sqlText: sql_command});
 
-    -- Grant SELECT permission on Expenses table
-    GRANT SELECT ON TABLE Expenses TO ROLE analyst_role;
+    sql_command = "GRANT SELECT ON TABLE order_gross_margin TO ROLE full_access;";
+    $snowflake.execute({sqlText: sql_command});
+    sql_command = "GRANT INSERT, SELECT ON TABLE order_gross_margin TO ROLE limited_access;";
+    $snowflake.execute({sqlText: sql_command});
 
-    var cogsStatement = snowflake.createStatement({sqlText: cogsQuery});
-    var cogsResultSet = cogsStatement.execute();
+    return "Done!";
+} catch(err) {
+    return "Failed because: " + err;  
+}
 
-    // Loop through the results and calculate total COGS
-    while (cogsResultSet.next()) {
-      totalCOGS += cogsResultSet.getColumnValue(1);
-    }
-
-    // Calculate gross margin
-    var grossMargin = (totalRevenue === 0) ? 0 : (totalRevenue - totalCOGS) / totalRevenue;
-
-    return grossMargin;
-  } catch (err) {
-    // Handle errors gracefully
-    return -1; -- Return -1 to indicate an error
-  }
 $$;
 
--- Grant execute permissions to a role or user
-GRANT EXECUTE ON PROCEDURE CalculateGrossMargin() TO ROLE analyst_role;
+-- Call procedure:
+-- CALL ecommerce_gross_margin();
