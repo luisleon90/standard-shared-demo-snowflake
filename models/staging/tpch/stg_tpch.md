@@ -32,7 +32,7 @@
 
 {% docs supplier_address %} address of the supplier {% enddocs %}
 
-{% docs phone_number %} phone number of the supplier {% enddocs %}
+{% docs phone_number %} phone number of the supplier, no dashes or anything included, just the number {% enddocs %}
 
 {% docs account_balance %} raw account balance {% enddocs %}
 

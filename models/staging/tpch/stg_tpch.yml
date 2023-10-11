@@ -187,6 +187,9 @@ models:
         description: foreign key to stg_tpch_nations
       - name: phone_number
         description: '{{ doc("phone_number") }}'
+        tests:
+          - dbt_expectations.expect_column_value_lengths_to_equal:
+              value: 12
       - name: account_balance
         description: '{{ doc("account_balance") }}'
       - name: comment
