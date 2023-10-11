@@ -75,6 +75,7 @@ FROM
 JOIN
     parts_source p ON ps.part_id = p.part_id;
 
+
 -- Procedure with convoluted logic
 
 CREATE OR REPLACE PROCEDURE ecommerce_gross_margin()
@@ -106,8 +107,9 @@ try {
     `;
     $snowflake.execute({sqlText: sql_command});
 
+    // Creating a temporary gross margin calculation table
     sql_command = `
-    CREATE OR REPLACE TABLE order_gross_margin AS 
+    CREATE OR REPLACE TEMP TABLE tmp_gross_margin AS 
     SELECT 
         order_id, 
         order_date,
@@ -119,6 +121,22 @@ try {
         total_sales > 0 AND total_cost > 0
     GROUP BY order_id, order_date 
     HAVING SUM(sale_amount) > SUM(quantity * adjusted_cost);
+    `;
+    $snowflake.execute({sqlText: sql_command});
+
+    // MERGE statement to update or insert into the order_gross_margin table
+    sql_command = `
+    MERGE INTO order_gross_margin ogm
+    USING tmp_gross_margin tgm
+    ON ogm.order_id = tgm.order_id
+    WHEN MATCHED THEN 
+        UPDATE SET 
+            ogm.total_sales = tgm.total_sales,
+            ogm.total_cost = tgm.total_cost,
+            ogm.gross_margin = tgm.gross_margin
+    WHEN NOT MATCHED THEN 
+        INSERT (order_id, order_date, total_sales, total_cost, gross_margin)
+        VALUES (tgm.order_id, tgm.order_date, tgm.total_sales, tgm.total_cost, tgm.gross_margin);
     `;
     $snowflake.execute({sqlText: sql_command});
 
