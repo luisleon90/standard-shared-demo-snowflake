@@ -21,6 +21,8 @@ models:
         description: foreign key for suppliers
       - name: order_date
         description: date of the order
+        tests:
+          - unique
       - name: order_status_code
         description: status of the order
       - name: return_flag
