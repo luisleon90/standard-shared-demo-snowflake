@@ -1,0 +1,10 @@
+version: 2  
+  
+models:  
+  - name: staging_orders
+    columns:  
+    - name: order_id  
+      tests:  
+      - unique
+    - name: price_kr
+      description: this is the price of the order in swedish krona
