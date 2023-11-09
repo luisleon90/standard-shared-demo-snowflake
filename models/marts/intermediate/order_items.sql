@@ -12,23 +12,6 @@ line_item as (
 )
 select 
 
-
-  
-    line_item.receipt_date,
-    line_item.ship_mode,
-    line_item.extended_price,
-    line_item.quantity,
-    
-    -- extended_price is actually the line item total,
-    -- so we back out the extended price per item
-    (line_item.extended_price/nullif(line_item.quantity, 0)){{ money() }} as base_price,
-    line_item.discount_percentage,
-    (base_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_price,
-
-    line_item.extended_price as gross_item_sales_amount,
-    (line_item.extended_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_item_sales_amount,
-    -- We model discounts as negative amounts
-    (-1 * line_item.extended_price * line_item.discount_percentage){{ money() }} as item_discount_amount,
     line_item.tax_rate,
     ((gross_item_sales_amount + item_discount_amount) * line_item.tax_rate){{ money() }} as item_tax_amount,
     (
