@@ -1,4 +1,10 @@
 
+{{
+    config(
+        materialized='table'
+    )
+}}
+
 
 with source as (
 
@@ -18,6 +24,7 @@ with source as (
         c_comment as comment
 
     from source
+    where market_segment  MACHINERY
 
 )
 
