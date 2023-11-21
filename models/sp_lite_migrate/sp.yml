@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: fct_tpch_parts
+    columns:
+      - name: part_supplier_sk
+        description: this is concat of x and y
+        tests:
+          - unique
+  
