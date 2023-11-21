@@ -14,7 +14,7 @@ part_supplier as (
     select * from {{ ref('part_suppliers') }}
 
 ),
-final as (
+finals as (
     select 
         order_item.order_item_key,
         order_item.order_key,
@@ -53,6 +53,6 @@ final as (
 select 
     *
 from
-    final
+    finals
 order by
     order_date
