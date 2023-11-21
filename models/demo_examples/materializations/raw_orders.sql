@@ -22,7 +22,7 @@ union select
 --     cast('2018-01-03' as date) as order_date,
 --     cast('2018-01-03' as date) as modified_at
 
--- -- -- add a record that conflicts with a previous order_id
+-- add a record that conflicts with a previous order_id
 -- union select
 --     '1' as order_id,
 --     '1' as customer_id,
