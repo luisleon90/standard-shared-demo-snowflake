@@ -63,3 +63,7 @@ seeds:
 
 snapshots:
   +target_schema: snapshots_dev
+
+dispatch:
+  - macro_namespace: dbt
+    search_order: ['tpch', 'dbt']
