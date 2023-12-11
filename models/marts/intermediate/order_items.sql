@@ -11,9 +11,6 @@ line_item as (
 
 )
 select 
-
-    line_item.tax_rate,
-    ((gross_item_sales_amount + item_discount_amount) * line_item.tax_rate){{ money() }} as item_tax_amount,
     (
         gross_item_sales_amount + 
         item_discount_amount + 
