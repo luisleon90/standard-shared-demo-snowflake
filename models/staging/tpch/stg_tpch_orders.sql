@@ -1,26 +1,30 @@
 
-with source as (
+with
+    source as (select * from {{ source("tpch", "orders") }}),
 
-    select * from {{ source('tpch', 'orders') }}
+    rename as (
 
-),
+        select
 
-rename as (
+            o_orderkey as order_key,
+            o_custkey as customer_key,
+            o_orderstatus as status_code,
+            o_totalprice as total_price,
+            {{
+                dateadd(
+                    datepart="day",
+                    interval=days_from_max(),
+                    from_date_or_timestamp="o_orderdate",
+                )
+            }} as order_date,
+            o_orderpriority as priority_code,
+            o_clerk as clerk_name,
+            o_shippriority as ship_priority,
+            o_comment as comment
 
-    select
-    
-        o_orderkey as order_key,
-        o_custkey as customer_key,
-        o_orderstatus as status_code,
-        o_totalprice as total_price,
-        o_orderdate as order_date,
-        o_orderpriority as priority_code,
-        o_clerk as clerk_name,
-        o_shippriority as ship_priority,
-        o_comment as comment
+        from source
 
-    from source
+    )
 
-)
-
-select * from rename
+select *
+from rename
