@@ -1,0 +1,15 @@
+models:
+  - name: staging_orders
+    description: this stages the orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+  - name: customer_facts
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+      - name: lifetime_orders
+        description: how many orders did this customer place in their lifetime?
