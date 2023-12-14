@@ -15,7 +15,7 @@ final as (
         manufacturer,
         name,
         brand,
-        type,
+        type,dsfgdsf
         size,
         container,
         retail_price
