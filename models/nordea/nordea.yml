@@ -1,0 +1,7 @@
+models:
+  - name: staging_orders
+    description: this is orders from the whatever system
+    columns:
+      - name: order_id
+        tests:
+          - unique

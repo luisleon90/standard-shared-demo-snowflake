@@ -18,7 +18,7 @@ order_item as (
 order_item_summary as (
 
     select 
-        order_key,
+        order_key,order_item,
         sum(gross_item_sales_amount) as gross_item_sales_amount,
         sum(item_discount_amount) as item_discount_amount,
         sum(item_tax_amount) as item_tax_amount,
@@ -26,7 +26,7 @@ order_item_summary as (
         count_if( is_return = true ) as return_count
     from order_item
     group by
-        1
+        1,2
 ),
 final as (
 
