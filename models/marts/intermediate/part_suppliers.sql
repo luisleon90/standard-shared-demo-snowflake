@@ -46,8 +46,6 @@ inner join
 inner join
     supplier
         on part_supplier.supplier_key = supplier.supplier_key
-order by
-    part.part_key
 )
 
 select * from final

@@ -28,8 +28,8 @@ renamed as (
         end as return_flag, 
 
         case 
-            when return_flag = 'accepted' then false
-            else true
+            when l_returnflag = 'accepted' then 0
+            else 1
         end as is_return,
 
         case l_linestatus 
