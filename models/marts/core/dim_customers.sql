@@ -1,7 +1,6 @@
 {{
     config(
         materialized = 'table',
-        transient=false
     )
 }}
 
@@ -42,5 +41,3 @@ select
     *
 from
     final
-order by
-    customer_key

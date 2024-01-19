@@ -23,10 +23,10 @@ order_item_summary as (
         sum(item_discount_amount) as item_discount_amount,
         sum(item_tax_amount) as item_tax_amount,
         sum(net_item_sales_amount) as net_item_sales_amount,
-        count_if( is_return = true ) as return_count
+        sum(is_return) as return_count
     from order_item
     group by
-        1
+        order_key
 ),
 final as (
 
@@ -54,6 +54,3 @@ select
     *
 from
     final
-
-order by
-    order_date
