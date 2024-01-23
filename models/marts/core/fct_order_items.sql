@@ -15,6 +15,9 @@ part_supplier as (
     select * from {{ ref('part_suppliers') }}
 
 ),
+subquery as (
+    select * from {{ ref('dim_parts') }}
+),
 final as (
     select 
         order_item.order_item_key,
@@ -42,14 +45,16 @@ final as (
         order_item.gross_item_sales_amount,
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
-        order_item.item_tax_amount,
-        order_item.net_item_sales_amount
+        order_item.item_tax_amount
+
 
     from
         order_item
         inner join part_supplier
             on order_item.part_key = part_supplier.part_key and
                 order_item.supplier_key = part_supplier.supplier_key
+
+        left join subquery on order_item.part_key = subquery.part_key
 )
 select 
     *
