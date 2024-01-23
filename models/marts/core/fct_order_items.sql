@@ -4,6 +4,7 @@
         tags = ['finance']
     )
 }}
+
 with order_item as (
     
     select * from {{ ref('order_items') }}
@@ -14,7 +15,7 @@ part_supplier as (
     select * from {{ ref('part_suppliers') }}
 
 ),
-finals as (
+final as (
     select 
         order_item.order_item_key,
         order_item.order_key,
@@ -23,7 +24,7 @@ finals as (
         order_item.part_key,
         order_item.supplier_key,
         order_item.order_item_status_code,
-        order_item.return_flag,
+        order_item.is_return,
         order_item.line_number,
         order_item.ship_date,
         order_item.commit_date,
@@ -53,6 +54,6 @@ finals as (
 select 
     *
 from
-    finals
+    final
 order by
     order_date
