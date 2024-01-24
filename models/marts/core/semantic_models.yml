@@ -17,6 +17,9 @@ semantic_models:
       - name: customer
         type: foreign
         expr: customer_key
+      - name: part
+        type: foreign
+        expr: part_key
 
     dimensions:
       - name: order_date
