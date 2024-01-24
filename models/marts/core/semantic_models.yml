@@ -103,6 +103,9 @@ semantic_models:
       - name: customer_order
         type: foreign
         expr: order_key
+      - name: part
+        type: foreign
+        expr: part_key
 
     dimensions:
       - name: order_date
