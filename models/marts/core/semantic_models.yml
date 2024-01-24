@@ -62,10 +62,7 @@ semantic_models:
         expr: customer_key
 
     dimensions:
-      - name: customer_market_segment
-        description: The market segment the customer belongs to
-        type: categorical
-        expr: market_segment
+
       - name: customer_balance_segment
         description: Bucketing customers by their account balance
         type: categorical
@@ -106,9 +103,6 @@ semantic_models:
       - name: customer_order
         type: foreign
         expr: order_key
-      - name: part
-        type: foreign
-        expr: part_key
 
     dimensions:
       - name: order_date
@@ -116,7 +110,14 @@ semantic_models:
         type_params:
           time_granularity: day
 
-    measures:
-      - name: total_expense
-        agg: sum
-        expr: supplier_cost
+
+
+
+
+
+
+
+
+
+
+    
