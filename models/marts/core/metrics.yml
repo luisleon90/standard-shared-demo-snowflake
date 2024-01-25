@@ -54,39 +54,3 @@ metrics:
     type_params:
       numerator: total_revenue
       denominator: total_customers
-  - name: total_expense
-    description: The total expense for the business
-    type: simple
-    label: Total Expenses
-    type_params:
-      measure: total_expense
-  - name: cumulative_expense_ttm
-    description: Cumulative expense for the trailing twelve months
-    type: cumulative
-    label: Cumulative Expense (TTM)
-    type_params:
-      measure: total_expense
-      window: 12 months
-  - name: total_profit
-    description: The total profit for the business
-    type: derived
-    label: Total Profit
-    type_params:
-      expr: revenue - expense
-      metrics:
-        - name: total_revenue
-          alias: revenue
-        - name: total_expense
-          alias: expense
-
-
-
-
-
-
-
-
-
-
-
-
