@@ -62,10 +62,7 @@ semantic_models:
         expr: customer_key
 
     dimensions:
-      - name: customer_market_segment
-        description: The market segment the customer belongs to
-        type: categorical
-        expr: market_segment
+
       - name: customer_balance_segment
         description: Bucketing customers by their account balance
         type: categorical
