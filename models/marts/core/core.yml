@@ -8,16 +8,18 @@ groups:
 
 models:
   - name: orders_by_nation
-    description: Table containing orders by nation
+    description: Table of Orders by nation
     columns:
-        - name: nation
-          tests:
-            - not_null
-        - name: orders_by_nation_sk
-          tests:
-            - unique
-            - not_null
-            
+      - name: order_key
+        tests:
+          - not_null
+          - unique
+      - name: nation
+        tests:
+          - not_null
+      
+              
+              
   - name: dim_customers
     group: data_team
     access: public

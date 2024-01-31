@@ -1,9 +1,9 @@
 {% snapshot orders_by_nation_scd2 %}
     {{
         config(
-            unique_key='orders_by_nation_sk',
+            unique_key='order_key',
             strategy='check',
-            check_cols = 'all'
+            check_cols= 'all'
         )
     }}
 
