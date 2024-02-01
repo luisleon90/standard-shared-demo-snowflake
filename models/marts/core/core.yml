@@ -26,8 +26,8 @@ models:
         description: region name
         tests:
           - accepted_values:
-              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
-              severity: warn
+              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE']
+              severity: error
       - name: name
         data_type: varchar(25)
         description: customer id
