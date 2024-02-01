@@ -45,13 +45,10 @@ vars:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
-<<<<<<< HEAD
+
   +grants:
     select: ['transformer']
-  tpch:
-=======
   analytics:
->>>>>>> f5e279d0b7d34199d5c15f672d4a8c699ee6c269
     staging:
       +materialized: view
 
