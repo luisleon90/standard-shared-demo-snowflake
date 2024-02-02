@@ -1,9 +1,11 @@
 {{
     config(
-        materialized = 'view',
+        materialized = 'table',
         transient=false
     )
 }}
+
+
 
 
 with customer as (
@@ -30,7 +32,7 @@ final as (
         customer.name,
         customer.address,
         --- Break the contract 
-        -- nation.nation_key as nation_key, 
+        nation.nation_key as nation_key, 
         nation.name as nation,
         --- Break the contract again
         -- region.region_key as region_key,
