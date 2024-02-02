@@ -15,9 +15,6 @@ part_supplier as (
     select * from {{ ref('part_suppliers') }}
 
 ),
-subquery as (
-    select * from {{ ref('dim_parts') }}
-),
 final as (
     select 
         order_item.order_item_key,
@@ -54,8 +51,7 @@ final as (
         inner join part_supplier
             on order_item.part_key = part_supplier.part_key and
                 order_item.supplier_key = part_supplier.supplier_key
-
-        left join subquery on order_item.part_key = subquery.part_key
+        --left join dim_parts on order_item.part_key = subquery.part_key
 )
 select 
     *
