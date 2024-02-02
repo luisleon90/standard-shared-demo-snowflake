@@ -158,6 +158,8 @@ models:
         description: '{{ doc("receipt_date") }}'
       - name: ship_mode
         description: '{{ doc("ship_mode") }}'
+        tests:
+          - dbt_expectations.expect_column_to_exist
       - name: supplier_cost
         description: '{{ doc("cost") }}'
       - name: base_price

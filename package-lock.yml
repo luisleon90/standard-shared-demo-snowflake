@@ -10,7 +10,7 @@ packages:
 - package: dbt-labs/audit_helper
   version: 0.9.0
 - package: dbt-labs/dbt_project_evaluator
-  version: 0.4.1
+  version: 0.9.0
 - package: calogica/dbt_date
   version: 0.7.2
-sha1_hash: 01a9daa465d25eeb6dd5d22fb9ef0410a2c3ca44
+sha1_hash: 3f985c4c0bd17384d374c12712ec949a7e08dfe3
