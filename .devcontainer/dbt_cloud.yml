@@ -1,0 +1,12 @@
+version: "1"
+
+context:
+  active-project: "206289"
+  active-host: "cloud.getdbt.com"
+projects:
+  - project-name: "Data Analytics"
+    project-id: "206289"
+    account-name: "SA Demo Account (North America)"
+    account-id: "138836"
+    account-host: "cloud.getdbt.com"
+    api-key: "${DBT_CLOUD_API_KEY}"
