@@ -6,3 +6,4 @@
 }}
 
 select * {{ ref('dim_suppliers') }}
+limit 100
