@@ -21,7 +21,7 @@ Depending on if you want to set this up locally or within codespaces, the requir
 For a temporary change that only lasts for the duration of the terminal session, you can use the export command directly in the Terminal. For example, to temporarily add a directory to your PATH, you could use:
 
 ```bash
-export PATH=$PATH:/your/new/path
+export DBT_CLOUD_API_KEY="your-api-key"
 ```
 This change will only last until you close the Terminal session.
 
@@ -31,7 +31,7 @@ For permanent changes, you will need to edit shell profile files. Depending on t
 For example, to permanently add the same directory to your PATH in Bash, you would add the following line to ~/.bash_profile or ~/.bashrc:
 
 ```bash
-export PATH="$PATH:/your/new/path"
+export DBT_CLOUD_API_KEY="your-api-key"
 ```
 In Zsh, you would add that line to ~/.zshrc. If these files don't exist, you can create them using a text editor. After editing, for the changes to take effect, you may need to reload the profile with `source ~/.bash_profile` (or the relevant file for your shell) or simply close and reopen the Terminal.
 
