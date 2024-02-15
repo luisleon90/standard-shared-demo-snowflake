@@ -92,6 +92,10 @@ models:
   - name: stg_tpch_orders
     description: staging layer for orders data
     columns:
+      - name: time_now
+        description: the time at which the transformation of this row occoured 
+        tests:
+          - not_null
       - name: order_key
         description: primary key of the model
         tests:
