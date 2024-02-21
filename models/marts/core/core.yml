@@ -40,7 +40,7 @@ models:
       - name: phone_number
         data_type: varchar(15)
         description: phone number of the customer
-      - name: account_balance
+      - name: account_balance_usd
         data_type: number(38,0)
         description: '{{ doc("account_balance") }}'
       - name: market_segment
