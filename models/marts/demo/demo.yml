@@ -1,0 +1,8 @@
+models:
+  - name: customer_ltv
+    description: lifetime value for our customers, note they have to have placed an order for them to exist here
+    columns:
+      - name: customer_key
+        description: this is unique and comes from the CRM
+        tests:
+          - unique
