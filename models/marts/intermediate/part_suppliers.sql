@@ -19,7 +19,6 @@ part_supplier as (
 final as (
     select 
 
-    part_supplier.part_supplier_key,
     part.part_key,
     part.name as part_name,
     part.manufacturer,
