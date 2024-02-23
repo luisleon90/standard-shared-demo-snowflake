@@ -31,7 +31,7 @@ order_item_summary as (
 final as (
 
     select 
-
+        'my_new_fun_column_value' as my_new_column,
         orders.order_key, 
         orders.order_date,
         orders.customer_key,

@@ -7,7 +7,7 @@ with source as (
 ),final as (
 
     select
-    
+        'my_new_fun_column_value' as my_new_column,
         c_custkey as customer_key,
         c_name as name,
         c_address as address, 
