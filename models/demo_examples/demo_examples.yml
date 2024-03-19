@@ -82,3 +82,11 @@ models:
 
       - name: yhat
         description: ""
+        
+  - name: raw_orders
+    description: demo to show tests
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null 
