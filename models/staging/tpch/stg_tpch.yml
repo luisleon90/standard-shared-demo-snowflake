@@ -101,6 +101,11 @@ models:
         description: foreign key to stg_tpch_customers
       - name: status_code
         description: status of the order
+        tests:
+          - accepted_values:
+              values:
+                - "ordered"
+                - "failed"
       - name: total_price
         description: raw price
       - name: order_date
