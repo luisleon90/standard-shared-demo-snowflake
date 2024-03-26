@@ -3,7 +3,8 @@
 {%- set return_fields = ["gross_item_sales_amount", 
                         "item_discount_amount",
                         "item_tax_amount",
-                        "net_item_sales_amount"]
+                        "net_item_sales_amount",
+                        "hi_ernesto"]
                         -%}
 
  {%- for field in return_fields %}
