@@ -1,6 +1,5 @@
 version: 2
 
-
 metrics:
   # Simple metrics
   - name: total_revenue
@@ -31,7 +30,7 @@ metrics:
     label: Cumulative Revenue (All-Time)
     type_params:
       measure: total_revenue
-    
+
   - name: cumulative_revenue_ttm
     description: Cumulative revenue for the trailing twelve months
     type: cumulative
@@ -56,7 +55,7 @@ metrics:
       measure: total_customers
       window: 1 month
 
-  # Ratio metrics     
+  # Ratio metrics
   - name: average_revenue_per_customer
     description: The average revenue per customer
     type: ratio
@@ -109,9 +108,3 @@ saved_queries:
         config:
           export_as: table
           schema: aa_metrics
-      
-
-
-
-  
-
