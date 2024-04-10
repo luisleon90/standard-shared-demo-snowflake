@@ -26,9 +26,9 @@ final as (
         order_item.order_item_status_code,
         order_item.is_return,
         order_item.line_number,
-        order_item.ship_date,
-        order_item.commit_date,
-        order_item.receipt_date,
+ --       order_item.ship_date,
+ --       order_item.commit_date,
+ ---       order_item.receipt_date,
         order_item.ship_mode,
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
