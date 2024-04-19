@@ -44,7 +44,8 @@ final as (
         order_item.item_discount_amount,
         order_item.item_tax_amount,
         order_item.net_item_sales_amount,
-        'new_column' as new_column
+        'new_column' as new_column,
+        'new_column2' as new_column2
 
     from
         order_item
