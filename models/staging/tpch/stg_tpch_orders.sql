@@ -1,3 +1,11 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='order_key',
+        on_schema_change='sync_all_columns'
+    )
+}}
+
 
 with source as (
 
@@ -10,7 +18,6 @@ rename as (
     select
     
         o_orderkey as order_key,
-        o_custkey as customer_key,
         o_orderstatus as status_code,
         o_totalprice as total_price,
         o_orderdate as order_date,
@@ -24,3 +31,8 @@ rename as (
 )
 
 select * from rename
+
+{% if is_incremental() %}
+    -- this filter will only be applied on an incremental run
+    where order_date > (select max(order_date) from {{ this }}) 
+{% endif %}
