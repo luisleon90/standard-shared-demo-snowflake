@@ -16,7 +16,7 @@ select
     orders.order_key,
     orders.customer_key,
     line_item.part_key,
-    line_item.supplier_key,
+
     orders.order_date,
     orders.status_code as order_status_code,
     
