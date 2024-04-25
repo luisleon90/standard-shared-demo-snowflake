@@ -15,7 +15,8 @@ with source as (
         c_phone as phone_number,
         c_acctbal as account_balance,
         c_mktsegment as market_segment,
-        c_comment as comment
+        c_comment as comment_in_eng,
+        1 as new_col
 
     from source
 
