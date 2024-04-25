@@ -1,4 +1,9 @@
-
+{{
+    config(
+        materialized='incremental',
+        unique_key='order_item_key'
+    )
+}}
 with orders as (
     
     select * from {{ ref('stg_tpch_orders') }}
@@ -17,7 +22,7 @@ select
     orders.customer_key,
     line_item.part_key,
     line_item.supplier_key,
-    orders.order_date,
+    orders.order_date::timestamp as order_date,
     orders.status_code as order_status_code,
     
     
