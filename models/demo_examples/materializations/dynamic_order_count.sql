@@ -2,7 +2,8 @@
     config(
         materialized='dynamic_table',
         target_lag = '1 minute',
-        snowflake_warehouse = 'transforming'
+        snowflake_warehouse = 'transforming',
+        on_configuration_change="apply"
     )
 }}
 
