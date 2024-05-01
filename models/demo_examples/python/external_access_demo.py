@@ -8,7 +8,5 @@ def model(dbt, session: snowpark.Session):
     )
     import httpx
     return session.create_dataframe(
-        pandas.DataFrame(
-            [{"result": httpx.get(url="https://www.google.com").status_code}]
-        )
+            [{"status_history_json": httpx.get(url="https://status.getdbt.com/history.json").text}]
     )
