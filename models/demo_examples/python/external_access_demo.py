@@ -1,4 +1,3 @@
-import pandas
 import snowflake.snowpark as snowpark
 def model(dbt, session: snowpark.Session):
     dbt.config(
