@@ -7,6 +7,12 @@ groups:
       email: data@acme.co
 
 models:
+  - name: customer_ltv
+    description: lifetime value of our things
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
   - name: dim_customers
     group: data_team
     access: public
