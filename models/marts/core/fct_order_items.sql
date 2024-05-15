@@ -1,6 +1,6 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'view',
         tags = ['finance']
     )
 }}
@@ -10,6 +10,11 @@ with order_item as (
     select * from {{ ref('order_items') }}
 
 ),
+
+dim_parts as (
+    select * from {{ ref('dim_parts') }}
+),
+
 part_supplier as (
     
     select * from {{ ref('part_suppliers') }}
@@ -50,6 +55,8 @@ final as (
         inner join part_supplier
             on order_item.part_key = part_supplier.part_key and
                 order_item.supplier_key = part_supplier.supplier_key
+        inner join dim_parts 
+            on dim_parts.part_key = order_item.part_key
 )
 select 
     *
