@@ -62,4 +62,4 @@ seeds:
         rate: NUMBER
 
 snapshots:
-  +target_schema: "{% if target.user == 'MATT_W' %}{{target.schema}}{% else %}snapshots_dev{% endif %}"
+  +target_schema: "{% if target.schema[:13] == 'dbt_cloud_pr_' %}{{target.schema}}{% else %}snapshots_dev{% endif %}"
