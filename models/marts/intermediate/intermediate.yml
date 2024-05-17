@@ -122,6 +122,7 @@ unit_tests:
           - {customer_key: 4}
           - {customer_key: 1}
           - {customer_key: 26}
+          - {customer_key: 33}
 
       - input: ref('stg_tpch_orders')
         format: dict
@@ -130,10 +131,12 @@ unit_tests:
           - {customer_key: 4, total_price: 4134568}
           - {customer_key: 1,  total_price: 1428872}
           - {customer_key: 26, total_price: 418512}
+          - {customer_key: 33, total_price: 0}
 
     expect:
       rows:
         - {customer_key: 629,  tier_name: tier1}
         - {customer_key: 4,    tier_name: tier2}
         - {customer_key: 1,    tier_name: tier3}
-        - {customer_key: 26,   tier_name: tier4}        
+        - {customer_key: 26,   tier_name: tier4} 
+        - {customer_key: 0,   tier_name: tier4}        
