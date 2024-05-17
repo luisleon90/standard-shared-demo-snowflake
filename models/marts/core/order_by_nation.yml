@@ -1,0 +1,72 @@
+models: 
+  - name: order_by_nation
+    description: This model enriches order information by adding geographical and marketing details from the customer dimensions, useful for regional sales analysis and market segmentation insights.
+    columns:
+      - name: order_key
+        description: The unique identifier of an order.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_date
+        description: The date on which the order was placed.
+
+      - name: customer_key
+        description: A unique identifier linking the order to a specific customer.
+        tests:
+          - not_null
+
+      - name: status_code
+        description: The code indicating the current status of the order.
+        tests:
+          - not_null
+
+      - name: priority_code
+        description: A code that represents the priority level of the order.
+        tests:
+          - not_null
+
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+
+      - name: ship_priority
+        description: Indicates the priority of shipping; higher values mean higher priority.
+
+      - name: order_count
+        description: The total number of orders placed.
+        tests:
+          - not_null
+
+      - name: return_count
+        description: The number of items returned from this order.
+        tests:
+          - not_null
+
+      - name: gross_item_sales_amount
+        description: The total sales amount of items before any discounts or taxes.
+        tests:
+          - not_null
+
+      - name: item_discount_amount
+        description: The total discount amount applied to the items.
+        tests:
+          - not_null
+
+      - name: item_tax_amount
+        description: The total tax amount charged on the items.
+        tests:
+          - not_null
+
+      - name: net_item_sales_amount
+        description: The net sales amount after discounts and including taxes.
+        tests:
+          - not_null
+
+      - name: nation
+        description: The nation where the customer resides.
+
+      - name: region
+        description: The region where the customer resides.
+
+      - name: market_segment
+        description: The market segment to which the customer belongs.
