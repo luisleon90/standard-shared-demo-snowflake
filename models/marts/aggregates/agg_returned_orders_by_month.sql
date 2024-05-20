@@ -17,6 +17,7 @@ final as (
             , 0
         ) as return_rate
         , count(*) as row_count
+        , 1 as new_num
     from fct_order_items
     group by 1
     order by 1 desc
