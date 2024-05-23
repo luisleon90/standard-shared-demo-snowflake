@@ -4,7 +4,7 @@ models:
   - name: external_access_demo
     config:
       pre_hook: 
-        - "create or replace network rule test_network_rule type = host_port mode = egress value_list= ('status.getdbt.com:443');"
+        - "create or replace network rule test_network_rule type = host_port mode = egress value_list= ('api.carbonintensity.org.uk:443');"
         - "create or replace external access integration test_external_access_integration allowed_network_rules = (test_network_rule) enabled = true;"
 
 

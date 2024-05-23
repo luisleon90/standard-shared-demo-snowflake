@@ -7,5 +7,5 @@ def model(dbt, session: snowpark.Session):
     )
     import httpx
     return session.create_dataframe(
-            [{"status_history_json": httpx.get(url="https://status.getdbt.com/history.json").text}]
+            [{"carbon_intensity": httpx.get(url="https://api.carbonintensity.org.uk/intensity").text}]
     )
