@@ -6,8 +6,10 @@ models:
       pre_hook: 
         - "create or replace network rule test_network_rule type = host_port mode = egress value_list= ('api.carbonintensity.org.uk:443');"
         - "create or replace external access integration test_external_access_integration allowed_network_rules = (test_network_rule) enabled = true;"
-
-
+    columns:
+      - name: CARBON_INTENSITY
+        tests:
+          - not_null
 
   - name: actual_and_forecasted_returns
     description: Actual and forecasted returned orders; forecast generated using Prophet predictive model

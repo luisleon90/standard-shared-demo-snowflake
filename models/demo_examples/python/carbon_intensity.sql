@@ -10,12 +10,12 @@ with raw as (
     from {{ ref('external_access_demo') }}
 )
 
-SELECT 
+select
     '{{ invocation_id }}' as dbt_invocation_id,
-    value:from::TIMESTAMP_NTZ AS start_time,
-    value:to::TIMESTAMP_NTZ AS end_time,
-    value:intensity.actual::NUMBER AS actual_intensity,
-    value:intensity.forecast::NUMBER AS forecast_intensity,
-    value:intensity.index::STRING AS intensity_index
-FROM raw,
-LATERAL FLATTEN(input => raw.carbon_intensity_json:data) AS value
+    value:from::TIMESTAMP_NTZ as start_time,
+    value:to::TIMESTAMP_NTZ as end_time,
+    value:intensity.actual::NUMBER as actual_intensity,
+    value:intensity.forecast::NUMBER as forecast_intensity,
+    value:intensity.index::STRING as intensity_index
+from raw,
+    lateral flatten(input => raw.carbon_intensity_json:data)

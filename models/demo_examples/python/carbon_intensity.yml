@@ -1,0 +1,29 @@
+models: 
+  - name: carbon_intensity
+    description: The purpose of this model is to capture and transform carbon intensity data, providing timestamps and intensity metrics for analysis and reporting. This model supports incremental updates to manage data efficiently.
+    columns:
+      - name: dbt_invocation_id
+        description: A unique identifier for the dbt invocation, ensuring the incremental load's uniqueness.
+        tests:
+          - unique
+          - not_null
+      - name: start_time
+        description: The timestamp indicating the start time of the carbon intensity measurement period.
+        tests:
+          - not_null
+      - name: end_time
+        description: The timestamp indicating the end time of the carbon intensity measurement period.
+        tests:
+          - not_null
+      - name: actual_intensity
+        description: The actual measured carbon intensity value during the specified time period.
+        tests:
+          - not_null
+      - name: forecast_intensity
+        description: The forecasted carbon intensity value for the specified time period.
+        tests:
+          - not_null
+      - name: intensity_index
+        description: The index classification of the carbon intensity, represented as a string.
+        tests:
+          - not_null
