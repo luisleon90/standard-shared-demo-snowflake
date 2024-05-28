@@ -8,9 +8,7 @@ renamed as (
 
     select
     
-        {{ dbt_utils.generate_surrogate_key(
-            ['l_orderkey', 
-            'l_linenumber']) }}
+        null 
                 as order_item_key,
         l_orderkey as order_key,
         l_partkey as part_key,
@@ -23,7 +21,7 @@ renamed as (
         
         case 
             when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A') then 'accepted'
+            when l_returnflag in ('A','N') then 'accepted'
             else 'unknown'
         end as return_flag, 
 
