@@ -13,7 +13,7 @@ models:
         tests:
           - not_null
           - dbt_utils.expression_is_true:
-              expression: '<1'
+              expression: '>1'
 
       - name: customer_lifetime_orders
         description: The total number of distinct orders made by a customer over their lifetime.
