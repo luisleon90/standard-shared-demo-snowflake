@@ -1,0 +1,7 @@
+models:
+  - name: stg_tpch_parts_manufacturer
+    columns:
+      - name: P_MFGR
+        tests:
+          - not_null
+          - unique
