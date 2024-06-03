@@ -1,0 +1,9 @@
+models:
+  - name: stg_tpch_parts_by_manufacturer
+    columns:
+      - name: MANUFACTURER
+        tests:
+          - not_null
+      - name: PARTKEY
+        tests:
+          - not_null
