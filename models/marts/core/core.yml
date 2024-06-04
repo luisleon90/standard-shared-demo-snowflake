@@ -28,7 +28,6 @@ models:
       - name: market_segment
         description: market segment of the customer
 
-
   - name: dim_parts
     description: Parts dimensions table
     columns:
@@ -72,7 +71,7 @@ models:
         description: '{{ doc("phone_number") }}'
       - name: account_balance
         description: '{{ doc("account_balance") }}'
- 
+
   - name: fct_order_items
     description: order items fact table
     columns:
@@ -118,7 +117,7 @@ models:
       - name: nation_key
         description: 'Nation key'
         tests:
-         - not_null
+          - not_null
       - name: order_item_count
         description: count of order items
       - name: quantity
@@ -133,15 +132,17 @@ models:
         description: '{{ doc("item_tax_amount") }}'
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
-  
+
   - name: fct_orders
-    description: orders fact table
+    description: This model provides a comprehensive overview of order transactions, including key details such as the order date, customer key, order status, and priority. It also summarizes financial metrics related to sales, discounts, taxes, and returns.
     columns:
       - name: order_key
         description: primary key of the model
         tests:
           - unique
           - not_null
+      - name: order_date
+        description: date of the order
       - name: customer_key
         description: foreign key for customers
         tests:
@@ -149,20 +150,20 @@ models:
               to: ref('dim_customers')
               field: customer_key
               severity: warn
-      - name: order_date
-        description: date of the order
       - name: status_code
         description: status of the order
+        tests:
+          - not_null
       - name: priority_code
         description: code associated with the order
       - name: clerk_name
-        description: id of the clerk
+        description: id of the clerk handling the order
       - name: ship_priority
         description: numeric representation of the shipping priority, zero being the default
       - name: order_count
         description: number of orders (includes returns)
       - name: return_count
-        description: How many line items have the return flag in this order?
+        description: how many line items have the return flag in this order?
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
       - name: item_discount_amount
