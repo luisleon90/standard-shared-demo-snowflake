@@ -16,7 +16,7 @@ models:
   - name: monthly_gross_revenue
     columns:
       - name: order_month
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: gross_revenue
