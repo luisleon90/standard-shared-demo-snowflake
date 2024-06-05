@@ -7,6 +7,45 @@ groups:
       email: data@acme.co
 
 models:
+  - name: orders_by_nation
+    description: This model aggregates orders along with customer details such as nation, region, and market segment. It is useful for analyzing order trends and demographics across different regions and market segments.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+      - name: customer_key
+        description: A unique identifier for each customer.
+      - name: status_code
+        description: The current status of the order.
+      - name: priority_code
+        description: The priority assigned to the order.
+      - name: clerk_name
+        description: The name of the clerk who handled the order.
+      - name: ship_priority
+        description: A numeric representation of the shipping priority, with zero being the default.
+      - name: order_count
+        description: The total number of orders, including returns.
+      - name: return_count
+        description: The number of line items returned in this order.
+      - name: gross_item_sales_amount
+        description: The total amount of sales before any discounts or taxes.
+      - name: item_discount_amount
+        description: The total discount amount on the order.
+      - name: item_tax_amount
+        description: The total tax amount on the order.
+      - name: net_item_sales_amount
+        description: The total amount of sales after discounts and taxes.
+      - name: nation
+        description: The nation of the customer who placed the order.
+      - name: region
+        description: The region of the customer who placed the order.
+      - name: market_segment
+        description: The market segment of the customer who placed the order.
+
   - name: dim_customers
     group: data_team
     access: public
@@ -17,50 +56,50 @@ models:
     columns:
       - name: customer_key
         data_type: int
-        description: Primary key on the customers table
+        description: Primary key on the customers table.
         data_tests:
           - unique
           - not_null
       - name: region
         data_type: varchar(25)
-        description: region name
+        description: Region name.
         data_tests:
           - accepted_values:
               values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
               severity: warn
       - name: name
         data_type: varchar(25)
-        description: customer id
+        description: Customer id.
       - name: address
         data_type: varchar(40)
-        description: address of the customer
+        description: Address of the customer.
       - name: nation
         data_type: varchar(25)
-        description: nation name
+        description: Nation name.
       - name: phone_number
         data_type: varchar(15)
-        description: phone number of the customer
+        description: Phone number of the customer.
       - name: account_balance
         data_type: number(38,0)
         description: '{{ doc("account_balance") }}'
       - name: market_segment
         data_type: varchar(10)
-        description: market segment of the customer
+        description: Market segment of the customer.
       - name: lifetime_value
         data_type: int
-        description: lifetime value for the customer
+        description: Lifetime value for the customer.
       - name: tier_name
         data_type: string
-        description: tier of the customer
+        description: Tier of the customer.
       - name: is_high_value
         data_type: varchar(1)
-        description: high revenue account
+        description: High revenue account.
       - name: is_mid_value
         data_type: varchar(1)
-        description: mid revenue account
+        description: Mid revenue account.
       - name: is_low_value
         data_type: varchar(1)
-        description: low revenue account
+        description: Low revenue account.
     versions:
       - v: 1
         columns:
@@ -72,27 +111,27 @@ models:
           - include: all
             exclude: [tier_name]
     latest_version: 2
-    
+
   - name: dim_parts
     description: Parts dimensions table
     columns:
       - name: part_key
-        description: primary key of the model
+        description: Primary key of the model.
         data_tests:
           - unique
           - not_null
       - name: manufacturer
-        description: manufacturer of the part
+        description: Manufacturer of the part.
       - name: name
-        description: name of the part
+        description: Name of the part.
       - name: brand
-        description: brand of the part
+        description: Brand of the part.
       - name: type
-        description: type of part including material
+        description: Type of part including material.
       - name: size
-        description: size of the part
+        description: Size of the part.
       - name: container
-        description: container of the part
+        description: Container of the part.
       - name: retail_price
         description: '{{ doc("retail_price") }}'
 
@@ -100,7 +139,7 @@ models:
     description: Suppliers dimensions table
     columns:
       - name: supplier_key
-        description: primary key of the model
+        description: Primary key of the model.
         data_tests:
           - unique
           - not_null
@@ -109,25 +148,25 @@ models:
       - name: supplier_address
         description: '{{ doc("supplier_address") }}'
       - name: nation
-        description: nation name
+        description: Nation name.
       - name: region
-        description: region name
+        description: Region name.
       - name: phone_number
         description: '{{ doc("phone_number") }}'
       - name: account_balance
         description: '{{ doc("account_balance") }}'
- 
+
   - name: fct_order_items
     group: data_team
     access: public
     data_tests:
-    - dbt_expectations.expect_table_aggregation_to_equal_other_table:
-        name: orders_sales_amount_equals_order_item_sales_amount
-        expression: sum(net_item_sales_amount)
-        compare_model: ref("fct_orders")
-        compare_expression: sum(net_item_sales_amount)
-        group_by: [order_key]
-    description: order items fact table
+      - dbt_expectations.expect_table_aggregation_to_equal_other_table:
+          name: orders_sales_amount_equals_order_item_sales_amount
+          expression: sum(net_item_sales_amount)
+          compare_model: ref("fct_orders")
+          compare_expression: sum(net_item_sales_amount)
+          group_by: [order_key]
+    description: Order items fact table.
     columns:
       - name: order_item_key
         description: '{{ doc("order_item_key") }}'
@@ -135,17 +174,17 @@ models:
           - unique
           - not_null
       - name: order_key
-        description: foreign key for orders
+        description: Foreign key for orders.
       - name: order_date
-        description: date of the order
+        description: Date of the order.
       - name: customer_key
-        description: foreign key for customers
+        description: Foreign key for customers.
       - name: part_key
-        description: foreign key for part
+        description: Foreign key for part.
       - name: supplier_key
-        description: foreign key for suppliers
+        description: Foreign key for suppliers.
       - name: order_item_status_code
-        description: status of the order item
+        description: Status of the order item.
       - name: return_flag
         description: '{{ doc("return_flag") }}'
       - name: line_number
@@ -169,13 +208,13 @@ models:
       - name: tax_rate
         description: '{{ doc("tax_rate") }}'
       - name: nation_key
-        description: 'Nation key'
+        description: Nation key.
         data_tests:
-         - not_null
+          - not_null
       - name: order_item_count
-        description: count of order items
+        description: Count of order items.
       - name: quantity
-        description: total units
+        description: Total units.
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
       - name: discounted_item_sales_amount
@@ -186,34 +225,34 @@ models:
         description: '{{ doc("item_tax_amount") }}'
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
-  
+
   - name: fct_orders
-    description: orders fact table
+    description: Orders fact table.
     columns:
       - name: order_key
-        description: primary key of the model
+        description: Primary key of the model.
         data_tests:
           - unique
           - not_null
       - name: customer_key
-        description: foreign key for customers
+        description: Foreign key for customers.
         data_tests:
           - relationships:
               to: ref('dim_customers')
               field: customer_key
               severity: error
       - name: order_date
-        description: date of the order
+        description: Date of the order.
       - name: status_code
-        description: status of the order
+        description: Status of the order.
       - name: priority_code
-        description: code associated with the order
+        description: Code associated with the order.
       - name: clerk_name
-        description: id of the clerk
+        description: ID of the clerk.
       - name: ship_priority
-        description: numeric representation of the shipping priority, zero being the default
+        description: Numeric representation of the shipping priority, zero being the default.
       - name: order_count
-        description: number of orders (includes returns)
+        description: Number of orders (includes returns).
       - name: return_count
         description: How many line items have the return flag in this order?
       - name: gross_item_sales_amount
