@@ -7,8 +7,8 @@ with source as (
 renamed as (
 
     select
-        r_regionkey as region_key,
         r_name as name,
+        'sanlam' as data_source, --this is the database name where this data comes from
         r_comment as comment
 
     from source
