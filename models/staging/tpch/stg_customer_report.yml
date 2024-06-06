@@ -1,0 +1,26 @@
+models:
+  - name: stg_customer_report
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: name
+        tests:
+          - not_null
+      - name: address
+        tests:
+          - not_null
+      - name: nation_key
+        tests:
+          - not_null
+      - name: phone_number
+        tests:
+          - not_null
+      - name: account_balance
+        tests:
+          - not_null
+      - name: market_segment
+        tests:
+          - not_null
+      - name: comment
