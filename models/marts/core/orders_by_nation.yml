@@ -1,0 +1,55 @@
+models:
+  - name: orders_by_nation
+    description: This model combines order data with customer data to provide insights on orders by nation and region.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+      - name: status_code
+        description: The status of the order.
+        tests:
+          - not_null
+      - name: priority_code
+        description: The priority level of the order.
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+      - name: ship_priority
+        description: The priority level for shipping the order.
+      - name: order_count
+        description: The total number of orders.
+        tests:
+          - not_null
+      - name: return_count
+        description: The count of returned orders.
+      - name: gross_item_sales_amount
+        description: The total gross sales amount for items in the order.
+        tests:
+          - not_null
+      - name: item_discount_amount
+        description: The total discount amount applied to items in the order.
+      - name: item_tax_amount
+        description: The total tax amount for items in the order.
+      - name: net_item_sales_amount
+        description: The total net sales amount for items in the order after discounts and taxes.
+        tests:
+          - not_null
+      - name: nation
+        description: The nation of the customer who placed the order.
+        tests:
+          - not_null
+      - name: region
+        description: The region of the customer who placed the order.
+      - name: market_segment
+        description: The market segment to which the order belongs.
+        tests:
+          - not_null
