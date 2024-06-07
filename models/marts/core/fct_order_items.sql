@@ -1,9 +1,10 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'view',
         tags = ['finance']
     )
 }}
+
 
 with order_item as (
     
@@ -17,7 +18,7 @@ part_supplier as (
 ),
 final as (
     select 
-        order_item.order_item_key,
+        order_item.order_item_key as xyz,
         order_item.order_key,
         order_item.order_date,
         order_item.customer_key,
@@ -45,7 +46,8 @@ final as (
         order_item.item_tax_amount,
         order_item.net_item_sales_amount,
         'new_column' as new_column,
-        'new_column2' as new_column2
+        'new_column2' as new_column2, 
+        'new_column3' as new_column3
 
     from
         order_item
