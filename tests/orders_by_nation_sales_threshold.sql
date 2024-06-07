@@ -1,0 +1,3 @@
+select *
+from {{ ref('orders_by_nation') }}
+WHERE gross_item_sales_amount < 0

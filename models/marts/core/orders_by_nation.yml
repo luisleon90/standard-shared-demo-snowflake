@@ -1,0 +1,47 @@
+models:
+  - name: orders_by_nation
+    description: The purpose of this model is to provide detailed order information enriched with customer geographical and market segmentation data. This model joins order data with customer data to include nation, region, and market segment for more comprehensive analysis.
+    columns:
+      - name: order_key
+        description: Unique identifier for each order.
+        tests:
+          - not_null
+          - unique
+      - name: order_date
+        description: The date on which the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: Unique identifier for each customer.
+        tests:
+          - not_null
+      - name: status_code
+        description: Status of the order.
+        tests:
+          - not_null
+      - name: priority_code
+        description: Priority level of the order.
+        tests:
+          - not_null
+      - name: clerk_name
+        description: Name of the clerk who processed the order.
+      - name: ship_priority
+        description: Priority level for the shipping process.
+      - name: order_count
+        description: Number of items in the order.
+      - name: return_count
+        description: Number of items that were returned.
+      - name: gross_item_sales_amount
+        description: Total gross sales amount for items in the order.
+      - name: item_discount_amount
+        description: Total discount amount applied to items in the order.
+      - name: item_tax_amount
+        description: Total tax amount applied to items in the order.
+      - name: net_item_sales_amount
+        description: Total net sales amount for items in the order after discounts and taxes.
+      - name: nation
+        description: Nation of the customer placing the order.
+      - name: region
+        description: Region of the customer placing the order.
+      - name: market_segment
+        description: Market segment of the customer placing the order.
