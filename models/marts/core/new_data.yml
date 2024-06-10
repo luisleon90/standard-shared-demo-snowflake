@@ -1,0 +1,30 @@
+models: 
+  - name: new_data
+    description: This model retrieves a limited sample of data from the fact table of order items for quick inspection and testing purposes.
+    columns:
+      - name: order_item_id
+        description: The unique identifier for each order item.
+        
+      - name: order_id
+        description: The unique identifier for each order that includes the item.
+        
+      - name: product_id
+        description: The unique identifier for the product.
+        
+      - name: quantity
+        description: The number of units of the product ordered in this order item.
+        
+      - name: price
+        description: The cost of a single unit of the product in this order item.
+        
+      - name: discount
+        description: The discount applied to this order item, if any.
+        
+      - name: total
+        description: The total price for the order item, considering quantity and discount, if any.
+        
+      - name: order_date
+        description: The date when the order containing this order item was placed.
+        
+      - name: shipping_date
+        description: The date when the order item was shipped to the customer.
