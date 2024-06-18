@@ -1,0 +1,13 @@
+models:
+  - name: stg_tpch_part_by_manufacturer
+    description: This model summarizes the total number of parts provided by each manufacturer.
+    columns:
+      - name: manufacturer
+        description: manufacture that creates parts for my tractors
+        tests:
+          - not_null
+          - unique
+      - name: total
+        description: The total number of parts provided by the manufacturer.
+        tests:
+          - not_null
