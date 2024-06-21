@@ -1,0 +1,17 @@
+models:
+  - name: fact_orders
+    description: This model calculates the total number of distinct orders and the total monetary value of orders for each customer. It includes the value of returned orders.
+    columns:
+      - name: customer_id
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+          - unique
+      - name: lifetime_orders
+        description: The total number of distinct orders placed by the customer.
+        tests:
+          - not_null
+      - name: lifetime_value
+        description: The total monetary value of all orders placed by the customer, including any returned orders.
+        tests:
+          - not_null

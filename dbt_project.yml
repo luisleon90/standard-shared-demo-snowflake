@@ -45,6 +45,10 @@ vars:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
+  ucb:
+    +materialized: table
+    +database: ucb
+    
   analytics:
     staging:
       +materialized: view
