@@ -47,7 +47,9 @@ vars:
 models:
   analytics:
     staging:
-      +materialized: view
+      +materialized: incremental
+      +pre-hook: 
+        - "{{ truncate_table_if_exists(this) }}"
 
     marts:
       core:
