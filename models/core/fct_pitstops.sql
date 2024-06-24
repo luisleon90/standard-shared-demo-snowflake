@@ -1,3 +1,10 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='pitstop_id'
+    )
+}}
+
 WITH pitstops AS (
     SELECT
         pitstop_id                              AS pitstop_id,

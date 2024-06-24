@@ -1,3 +1,10 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='lap_times_id'
+    )
+}}
+
 WITH lap_times AS (
     SELECT 
         lap_times_id        AS lap_times_id,
