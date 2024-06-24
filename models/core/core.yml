@@ -2,7 +2,6 @@ version: 2
 
 models:
     - name: dim_circuits
-      description: '{{ doc("dim_circuits") }}'
       columns:
           - name: dim_circuit_id
             description: "The primary key for this table, each circuit is distinct"

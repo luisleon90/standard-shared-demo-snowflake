@@ -4,11 +4,11 @@ packages:
   - package: dbt-labs/dbt_utils
     version: 1.1.0
   - package: dbt-labs/dbt_external_tables
-    version: 0.8.4
+    version: 0.9.0
   - package: calogica/dbt_expectations
     version: 0.8.4
   - package: dbt-labs/audit_helper
     version: 0.9.0
   - package: calogica/dbt_date
     version: 0.7.2
-sha1_hash: 6426eb588d7bc1ddc83c50072cabb2e187ec29a4
+sha1_hash: c9801daa650b6cb14c2411f9fa183edf456fb9a6

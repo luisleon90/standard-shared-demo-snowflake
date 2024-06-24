@@ -26,14 +26,6 @@ clean-targets:         # directories to be removed by `dbt clean`
     - "dbt_modules"
     - "dbt_packages"
 
-on-run-start:
-  - "alter warehouse transforming set warehouse_size=small;"
-  # - '{{create_udfs()}}' # comment / uncomment this line to build UDFs called in the create_udfs macro
-
-on-run-end:
-  - "alter warehouse transforming set warehouse_size=xsmall;"
-  - "{{ grant_all_on_schemas(schemas, 'transformer') }}"
-
 vars:
   start_date: '1999-01-01'
   test: 'false' # to trigger runs for unit testing - override in a CLI param in testing job
@@ -53,13 +45,7 @@ models:
       core:
         materialized: table
 
-      
-seeds:
-  analytics:
-    snowflake_contract_rates:
-      +column_types:
-        effective_date: DATE
-        rate: NUMBER
+    
 
 snapshots:
   +target_schema: snapshots_dev

@@ -2,85 +2,296 @@ version: 2
 
 sources:
   - name: kaggle_f1
-    database: ICOOPER_ANALYTICS
-    schema: RAW
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
+    freshness:
+      warn_after: {count: 12, period: hour}
+    
     tables:
-      - name: races
-        description: "Information about each Formula 1 race."
+      - name: circuits
+        description: "Table containing information about F1 circuits"
         columns:
-          - name: raceid
-            description: "Unique identifier for each race."
-            tests:
-              - unique:
-                  severity: error
-              - not_null:
-                  severity: error
-          - name: year
-            description: "The year in which the race took place."
-          - name: round
-            description: "The round number of the race within the season."
-          - name: circuitid
-            description: "The identifier of the circuit where the race was held."
-          - name: name
-            description: "The official name of the race."
-          - name: date
-            description: "The date of the race."
-          - name: time
-            description: "The starting time of the race."
-          - name: url
-            description: "The URL of the race's Wikipedia page."
+          - name: CIRCUITID
+            data_type: NUMBER(38,0)
+            description: "Circuit ID"
+          - name: CIRCUITREF
+            data_type: VARCHAR(16777216)
+            description: "Circuit Reference"
+          - name: NAME
+            data_type: VARCHAR(16777216)
+            description: "Name of the circuit"
+          - name: LOCATION
+            data_type: VARCHAR(16777216)
+            description: "Location of the circuit"
+          - name: COUNTRY
+            data_type: VARCHAR(16777216)
+            description: "Country where the circuit is located"
+          - name: LAT
+            data_type: FLOAT
+            description: "Latitude"
+          - name: LNG
+            data_type: FLOAT
+            description: "Longitude"
+          - name: ALT
+            data_type: NUMBER(38,0)
+            description: "Altitude"
+          - name: URL
+            data_type: VARCHAR(16777216)
+            description: "URL with more information"
+        external:
+          location: "@f1/circuits.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+      - name: constructors
+        description: "Table containing information about F1 constructors"
+        columns:
+          - name: CONSTRUCTORID
+            data_type: NUMBER(38,0)
+            description: "Constructor ID"
+          - name: CONSTRUCTORREF
+            data_type: VARCHAR(16777216)
+            description: "Constructor Reference"
+          - name: NAME
+            data_type: VARCHAR(16777216)
+            description: "Name of the constructor"
+          - name: NATIONALITY
+            data_type: VARCHAR(16777216)
+            description: "Nationality of the constructor"
+          - name: URL
+            data_type: VARCHAR(16777216)
+            description: "URL with more information"
+        external:
+          location: "@f1/constructors.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+      - name: drivers
+        description: "Table containing information about F1 drivers"
+        columns:
+          - name: DRIVERID
+            data_type: NUMBER(38,0)
+            description: "Driver ID"
+          - name: DRIVERREF
+            data_type: VARCHAR(16777216)
+            description: "Driver Reference"
+          - name: NUMBER
+            data_type: VARCHAR(16777216)
+            description: "Driver number"
+          - name: CODE
+            data_type: VARCHAR(16777216)
+            description: "Driver code"
+          - name: FORENAME
+            data_type: VARCHAR(16777216)
+            description: "Forename"
+          - name: SURNAME
+            data_type: VARCHAR(16777216)
+            description: "Surname"
+          - name: DOB
+            data_type: DATE
+            description: "Date of birth"
+          - name: NATIONALITY
+            data_type: VARCHAR(16777216)
+            description: "Nationality"
+          - name: URL
+            data_type: VARCHAR(16777216)
+            description: "URL with more information"
+        external:
+          location: "@f1/drivers.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+      - name: lap_times
+        description: "Table containing information about lap times in F1 races"
+        columns:
+          - name: RACEID
+            data_type: NUMBER(38,0)
+            description: "Race ID"
+          - name: DRIVERID
+            data_type: NUMBER(38,0)
+            description: "Driver ID"
+          - name: LAP
+            data_type: NUMBER(38,0)
+            description: "Lap number"
+          - name: POSITION
+            data_type: FLOAT
+            description: "Position"
+          - name: TIME
+            data_type: VARCHAR(16777216)
+            description: "Time"
+          - name: MILLISECONDS
+            data_type: NUMBER(38,0)
+            description: "Milliseconds"
+        external:
+          location: "@f1/lap_times.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+      - name: pit_stops
+        description: "Table containing information about pit stops in F1 races"
+        columns:
+          - name: RACEID
+            data_type: NUMBER(38,0)
+            description: "Race ID"
+          - name: DRIVERID
+            data_type: NUMBER(38,0)
+            description: "Driver ID"
+          - name: STOP
+            data_type: NUMBER(38,0)
+            description: "Stop number"
+          - name: LAP
+            data_type: NUMBER(38,0)
+            description: "Lap number"
+          - name: TIME
+            data_type: VARCHAR(16777216)
+            description: "Time"
+          - name: DURATION
+            data_type: VARCHAR(16777216)
+            description: "Duration"
+          - name: MILLISECONDS
+            data_type: NUMBER(38,0)
+            description: "Milliseconds"
+        external:
+          location: "@f1/pit_stops.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+      - name: races
+        description: "Table containing information about F1 races"
+        columns:
+          - name: RACEID
+            data_type: NUMBER(38,0)
+            description: "Race ID"
+          - name: YEAR
+            data_type: NUMBER(38,0)
+            description: "Year"
+          - name: ROUND
+            data_type: NUMBER(38,0)
+            description: "Round"
+          - name: CIRCUITID
+            data_type: NUMBER(38,0)
+            description: "Circuit ID"
+          - name: NAME
+            data_type: VARCHAR(16777216)
+            description: "Name of the race"
+          - name: DATE
+            data_type: DATE
+            description: "Date"
+          - name: TIME
+            data_type: VARCHAR(16777216)
+            description: "Time"
+          - name: URL
+            data_type: VARCHAR(16777216)
+            description: "URL with more information"
+          - name: FP1_DATE
+            data_type: VARCHAR(16777216)
+            description: "FP1 Date"
+          - name: FP1_TIME
+            data_type: VARCHAR(16777216)
+            description: "FP1 Time"
+          - name: FP2_DATE
+            data_type: VARCHAR(16777216)
+            description: "FP2 Date"
+          - name: FP2_TIME
+            data_type: VARCHAR(16777216)
+            description: "FP2 Time"
+          - name: FP3_DATE
+            data_type: VARCHAR(16777216)
+            description: "FP3 Date"
+          - name: FP3_TIME
+            data_type: VARCHAR(16777216)
+            description: "FP3 Time"
+          - name: QUALI_DATE
+            data_type: VARCHAR(16777216)
+            description: "Qualifying Date"
+          - name: QUALI_TIME
+            data_type: VARCHAR(16777216)
+            description: "Qualifying Time"
+          - name: SPRINT_DATE
+            data_type: VARCHAR(16777216)
+            description: "Sprint Date"
+          - name: SPRINT_TIME
+            data_type: VARCHAR(16777216)
+            description: "Sprint Time"
+        external:
+          location: "@f1/races.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
 
       - name: results
-        description: "Results data for each driver in each race."
+        description: "Table containing results of F1 races"
         columns:
-          - name: resultid
-            description: "Unique identifier for each race result."
-            tests:
-              - unique:
-                  severity: error
-              - not_null:
-                  severity: error
-          - name: raceid
-            description: "The identifier of the race."
-          - name: driverid
-            description: "The identifier of the driver."
-          - name: constructorid
-            description: "The identifier of the constructor/team."
-          - name: number
-            description: "The car number of the driver."
-          - name: grid
-            description: "The starting grid position of the driver."
-          - name: position
-            description: "The finishing position of the driver."
-          - name: positionorder
-            description: "The finishing position order of the driver."
-          - name: points
-            description: "The points earned by the driver in the race."
-          - name: laps
-            description: "The number of laps completed by the driver."
-          - name: time
-            description: "The total race time for the driver."
-          - name: milliseconds
-            description: "The total race time for the driver in milliseconds."
-          - name: fastestlap
-            description: "The lap number of the driver's fastest lap."
-          - name: rank
-            description: "The rank of the driver's fastest lap time among all drivers."
-          - name: fastestlaptime
-            description: "The driver's fastest lap time."
-          - name: fastestlapspeed
-            description: "The driver's average speed during their fastest lap."
-          - name: statusdd
-            description: "The identifier of the driver's finishing status (e.g., finished, retired)."
-      - name: drivers
-      - name: constructors
-      - name: lap_times
-      - name: pit_stops
-      - name: qualifying
-      - name: seasons
+          - name: RESULTID
+            data_type: NUMBER(38,0)
+            description: "Result ID"
+          - name: RACEID
+            data_type: NUMBER(38,0)
+            description: "Race ID"
+          - name: DRIVERID
+            data_type: NUMBER(38,0)
+            description: "Driver ID"
+          - name: CONSTRUCTORID
+            data_type: NUMBER(38,0)
+            description: "Constructor ID"
+          - name: NUMBER
+            data_type: NUMBER(38,0)
+            description: "Driver number"
+          - name: GRID
+            data_type: NUMBER(38,0)
+            description: "Grid position"
+          - name: POSITION
+            data_type: FLOAT
+            description: "Finishing position"
+          - name: POSITIONTEXT
+            data_type: VARCHAR(16777216)
+            description: "Position as text"
+          - name: POSITIONORDER
+            data_type: NUMBER(38,0)
+            description: "Order of finishing"
+          - name: POINTS
+            data_type: NUMBER(38,0)
+            description: "Points earned"
+          - name: LAPS
+            data_type: NUMBER(38,0)
+            description: "Number of laps completed"
+          - name: TIME
+            data_type: VARCHAR(16777216)
+            description: "Time"
+          - name: MILLISECONDS
+            data_type: NUMBER(38,0)
+            description: "Milliseconds"
+          - name: FASTESTLAP
+            data_type: NUMBER(38,0)
+            description: "Fastest lap number"
+          - name: RANK
+            data_type: NUMBER(38,0)
+            description: "Rank"
+          - name: FASTESTLAPTIME
+            data_type: VARCHAR(16777216)
+            description: "Fastest lap time"
+          - name: FASTESTLAPSPEED
+            data_type: FLOAT
+            description: "Fastest lap speed"
+          - name: STATUSID
+            data_type: NUMBER(38,0)
+            description: "Status ID"
+        external:
+          location: "@f1/results.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
       - name: status
-      - name: constructor_results
-      - name: sprint_results
-      - name: constructor_standings
-      - name: driver_standings
-      - name: circuits
+        description: "Table containing status information"
+        columns:
+          - name: STATUSID
+            data_type: NUMBER(38,0)
+            description: "Status ID"
+          - name: STATUS
+            data_type: VARCHAR(16777216)
+            description: "Status description"
+        external:
+          location: "@f1/status.csv"
+          file_format: "{{ target.schema }}.csvformat"
+          auto_refresh: true
+
+            
