@@ -1,0 +1,31 @@
+models:
+  - name: agg_cltv
+    columns:
+      - name: customer_key
+        tests:
+          - not_null
+          - unique
+      - name: lifetime_value
+        tests:
+          - not_null
+      - name: total_orders
+        tests:
+          - not_null
+      - name: days_as_customer
+        tests:
+          - not_null
+      - name: total_gross_sales
+        tests:
+          - not_null
+      - name: total_net_sales
+        tests:
+          - not_null
+      - name: total_discount_amount
+        tests:
+          - not_null
+      - name: total_tax_amount
+        tests:
+          - not_null
+      - name: avg_order_value
+        tests:
+          - not_null
