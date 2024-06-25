@@ -1,6 +1,6 @@
-models:
+models: 
   - name: order_by_nation
-    description: This model combines order details with customer geographical and market segmentation information to enable analysis of order distributions across different nations, regions, and market segments.
+    description: This model enriches order data with customer information such as nation, region, and market segment for deeper insights and analysis.
     columns:
       - name: order_key
         description: A unique identifier for each order.
@@ -8,36 +8,36 @@ models:
           - unique
           - not_null
       - name: order_date
-        description: The date when the order was placed.
+        description: The date on which the order was placed.
         tests:
           - not_null
       - name: customer_key
-        description: A unique identifier for each customer.
+        description: A unique identifier for each customer, used to link order and customer data.
         tests:
           - not_null
       - name: status_code
-        description: The current status of the order.
+        description: The status of the order (e.g., shipped, pending).
       - name: priority_code
         description: The priority level of the order.
       - name: clerk_name
-        description: The name of the clerk who handled the order.
+        description: The name of the clerk who processed the order.
       - name: ship_priority
-        description: The shipping priority assigned to the order.
+        description: The priority for shipping the order.
       - name: order_count
-        description: The total number of items in the order.
+        description: The number of items in the order.
       - name: return_count
         description: The number of items returned from the order.
       - name: gross_item_sales_amount
-        description: The total gross sales amount for the items in the order.
+        description: The total sales amount of items before any discounts or taxes.
       - name: item_discount_amount
-        description: The total discount amount applied to the items in the order.
+        description: The amount of discount applied to items in the order.
       - name: item_tax_amount
-        description: The total tax amount applicable to the items in the order.
+        description: The total tax amount applied to the items in the order.
       - name: net_item_sales_amount
-        description: The total sales amount for the items in the order after discounts and taxes.
+        description: The total sales amount after discounts and taxes are applied.
       - name: nation
-        description: The nation of the customer who placed the order.
+        description: The nation of the customer placing the order.
       - name: region
-        description: The region of the customer who placed the order.
+        description: The region of the customer placing the order.
       - name: market_segment
-        description: The market segment classification of the customer who placed the order.
+        description: The market segment in which the customer operates.
