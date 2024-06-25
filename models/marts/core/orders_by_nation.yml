@@ -1,0 +1,58 @@
+models: 
+  - name: orders_by_nation
+    description: This model combines order details with customer geographical and segmentation information to provide insights on purchasing patterns by nation.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+          
+      - name: order_date
+        description: The date when the order was placed.
+        tests:
+          - not_null
+
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+          
+      - name: status_code
+        description: The status of the order.
+
+      - name: priority_code
+        description: The priority level assigned to the order.
+
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+
+      - name: ship_priority
+        description: The shipping priority assigned to the order.
+
+      - name: order_count
+        description: The total number of items in the order.
+
+      - name: return_count
+        description: The number of items returned from the order.
+
+      - name: gross_item_sales_amount
+        description: The total gross sales amount of items in the order before any discounts or taxes.
+
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+
+      - name: net_item_sales_amount
+        description: The total net sales amount of items in the order after discounts and taxes.
+
+      - name: nation
+        description: The nation associated with the customer.
+
+      - name: region
+        description: The region associated with the customer.
+
+      - name: market_segment
+        description: The market segment associated with the customer.
