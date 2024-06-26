@@ -48,6 +48,7 @@ models:
   analytics:
     staging:
       +materialized: incremental
+      +full_refresh: false
       +pre-hook: 
         - "{{ truncate_table_if_exists(this) }}"
 
