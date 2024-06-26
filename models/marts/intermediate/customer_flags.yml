@@ -1,0 +1,31 @@
+models: 
+  - name: customer_flags
+    description: The purpose of this model is to aggregate and classify customers based on their lifetime value from orders.
+    columns:
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - unique
+          - not_null
+      - name: lifetime_value
+        description: The total value of all orders placed by the customer.
+        tests:
+          - not_null
+      - name: is_high_value
+        description: Indicator if the customer's lifetime value exceeds 3,000,000. 'Y' indicates yes, 'N' indicates no.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_mid_value
+        description: Indicator if the customer's lifetime value is between 1,000,000 and 2,999,999. 'Y' indicates yes, 'N' indicates no.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_low_value
+        description: Indicator if the customer's lifetime value is between 0 and 999,999. 'Y' indicates yes, 'N' indicates no.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
