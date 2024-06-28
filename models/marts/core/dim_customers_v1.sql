@@ -4,6 +4,7 @@
         transient=false
     )
 }}
+-- my note 
 
 with customer as (
 
