@@ -1,0 +1,3 @@
+select MODEL_UNIQUE_ID, DETECTED_AT, CREATED_AT, COLUMN_NAME, TEST_TYPE, TEST_RESULTS_DESCRIPTION, STATUS, FAILURES
+from {{ this.database }}.{{ this.schema }}.ELEMENTARY_TEST_RESULTS
+order by detected_at desc

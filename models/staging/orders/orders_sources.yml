@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: stg_orders_anomalies
+    description: staging layer for orders data with recent dates that will demonstrate test failure
+    tests:
+      - elementary.volume_anomalies:
+          timestamp_column: NEW_ORDER_DATE
+          anomaly_sensitivity: 1
+          anomaly_direction: both
+          detection_period:
+            period: day
+            count: 1
+          training_period:
+            period: day
+            count: 7
+          time_bucket:
+            period: day
+            count: 1
+          seasonality: day_of_week
+          fail_on_zero: true
+          detection_delay:
+            period: day
+            count: 1
