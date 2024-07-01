@@ -1,0 +1,48 @@
+models:
+  - name: stg_salesforce__contacts
+    description: This model stages data from Salesforce contacts, renaming key identifiers for consistency and adding default metadata columns.
+    columns:
+      - name: batch_key
+        description: Unique identifier for the batch.
+
+      - name: companyext_key
+        description: External unique identifier for the company.
+        tests:
+          - not_null
+      - name: first_name
+        description: The first name of the contact.
+        tests:
+          - not_null
+      - name: last_name
+        description: The last name of the contact.
+        tests:
+          - not_null
+      - name: email
+        description: The email address of the contact.
+        tests:
+          - not_null
+      - name: country
+        description: The country of the contact.
+        tests:
+          - not_null
+      - name: contact_key
+        description: Unique identifier for the contact.
+        tests:
+          - unique
+          - not_null
+      - name: datecreated
+        description: The date when the contact record was created.
+        tests:
+          - not_null
+      - name: modifieddate
+        description: The last date when the contact record was modified.
+        tests:
+          - not_null
+      - name: __loaded_at
+        description: The timestamp when the record was loaded into the database.
+        tests:
+          - not_null
+      - name: __loaded_by
+        description: The identifier of the process or user that loaded the record.
+        tests:
+          - not_null
