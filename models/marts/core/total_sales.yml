@@ -1,0 +1,9 @@
+models:
+  - name: total_sales
+    description: This model computes the total sales for each order date by summing up the gross item sales amount from the fct_orders table.
+    columns:
+      - name: order_date
+        description: The date on which the orders were placed.
+
+      - name: total_sales
+        description: The total amount of sales for the given order date, calculated by summing up the gross item sales amount.
