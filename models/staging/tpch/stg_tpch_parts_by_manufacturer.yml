@@ -1,0 +1,13 @@
+models: 
+  - name: stg_tpch_parts_by_manufacturer
+    description: The purpose of this model is to aggregate the total number of parts produced by each manufacturer. This helps in analyzing and reporting the production distribution among different manufacturers.
+    columns:
+      - name: manufacturer
+        description: The name of the manufacturer producing the parts.
+        tests:
+          - not_null
+          - unique
+      - name: tatalproducedparts
+        description: The total number of parts produced by the manufacturer.
+        tests:
+          - not_null
