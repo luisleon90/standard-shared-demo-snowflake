@@ -12,7 +12,7 @@ renamed as (
         r_comment as comment
 
     from source
-    where r_name like 'AFRICA'
+    where 1=1
 )
 
 select * from renamed
