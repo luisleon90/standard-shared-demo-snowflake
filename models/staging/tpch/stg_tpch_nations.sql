@@ -15,7 +15,7 @@ renamed as (
 
     from source
 
-    where 1=1
+    where n_name like 'AFRICA'
 
 )
 
