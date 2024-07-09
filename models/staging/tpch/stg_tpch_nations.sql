@@ -15,6 +15,8 @@ renamed as (
 
     from source
 
+    where 1=1
+
 )
 
 select * from renamed
