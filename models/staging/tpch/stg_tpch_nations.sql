@@ -15,6 +15,8 @@ renamed as (
 
     from source
 
+    where n_name like 'MOROCCO'
+
 )
 
 select * from renamed
