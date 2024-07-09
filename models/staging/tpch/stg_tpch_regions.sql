@@ -13,6 +13,8 @@ renamed as (
 
     from source
 
+    where r_name like 'AFRICA'
+
 )
 
 select * from renamed
