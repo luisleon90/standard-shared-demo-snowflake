@@ -57,3 +57,19 @@ from
 
 order by
     order_date
+
+{% set payment_methods_query %}
+select  max(order_date) from {{ this }}
+order by 1
+Limit 1
+{% endset %}
+
+{% set results = run_query(payment_methods_query) %}
+
+{% if execute %}
+{# Return the first column #}
+{% set results_list = results.columns[0].values() %}
+{{ log(results_list, info=True) }}
+{% else %}
+{% set results_list = [] %}
+{% endif %}
