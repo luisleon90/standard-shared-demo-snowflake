@@ -17,6 +17,7 @@ nation as (
 region as (
 
     select * from {{ ref('stg_tpch_regions') }}
+    -- add a note
 
 ),
 customer_tier as (
