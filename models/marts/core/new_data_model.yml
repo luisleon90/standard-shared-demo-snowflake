@@ -1,0 +1,30 @@
+models:
+  - name: new_data_model
+    description: This model retrieves the first five records from the fct_orders table for quick analysis and inspection purposes.
+    columns:
+      - name: order_id
+        description: The unique identifier for each order.
+
+      - name: customer_id
+        description: The unique identifier for each customer who placed an order.
+
+      - name: order_date
+        description: The date on which the order was placed.
+
+      - name: status
+        description: The current status of the order (e.g., shipped, pending, canceled).
+
+      - name: total_amount
+        description: The total monetary value of the order, including taxes and discounts.
+
+      - name: currency
+        description: The currency in which the order was placed.
+
+      - name: shipping_address
+        description: The address where the order is to be shipped.
+
+      - name: billing_address
+        description: The address where the bill for the order is to be sent.
+
+      - name: payment_method
+        description: The method used by the customer to pay for the order.
