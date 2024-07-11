@@ -1,15 +1,16 @@
-select 
-    "CODE",
-  "FUND",
-  "PRICE",
-  "FROMDATE",
-  cast(LOAD_TS as timestamp) as LOAD_TS
-  FROM {{ ref('fullerton_fake_data') }}
-  union 
-  select 
-    "CODE",
-  "FUND",
-  "PRICE",
-  "FROMDATE",
-  cast(LOAD_TS as timestamp) as LOAD_TS
-  FROM {{ ref('fullerton_fake_delta') }}
+SELECT 
+    "CODE"
+    , "FUND"
+    , "PRICE"
+    , "FROMDATE"
+    , cast(load_ts AS timestamp) AS load_ts
+FROM {{ ref('fullerton_fake_data') }}
+UNION
+SELECT
+    "CODE"
+    , "FUND"
+    , "PRICE"
+    , "FROMDATE"
+    , cast(load_ts AS timestamp) AS load_ts
+FROM {{ ref('fullerton_fake_delta') }}
+
