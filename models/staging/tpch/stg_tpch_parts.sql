@@ -16,10 +16,11 @@ renamed as (
         p_size as size,
         p_container as container,
         p_retailprice as retail_price,
-        p_comment as comment
+        UPPER(p_comment) as comment
 
     from source
 
 )
 
 select * from renamed
+where part_key > 500
