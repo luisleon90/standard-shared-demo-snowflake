@@ -32,7 +32,7 @@ renamed as (
             else true
         end as is_return,
 
-        UPPER(case l_linestatus 
+        LOWER(case l_linestatus 
             when 'P' then 'returned'
             when 'F' then 'billed'
             when 'O' then 'shipped'
