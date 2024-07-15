@@ -47,7 +47,7 @@ renamed as (
         l_comment as comment
 
     from source
-    where ship_mode <> 'AIR'
+    where ship_mode = 'AIR'
 
 )
 
