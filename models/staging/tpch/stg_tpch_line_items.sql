@@ -32,12 +32,12 @@ renamed as (
             else true
         end as is_return,
 
-        case l_linestatus 
+        UPPER(case l_linestatus 
             when 'P' then 'returned'
             when 'F' then 'billed'
             when 'O' then 'shipped'
             else null
-        end as status_code,
+        end) as status_code,
         
         l_shipdate as ship_date,
         l_commitdate as commit_date,
@@ -47,7 +47,7 @@ renamed as (
         l_comment as comment
 
     from source
-    where ship_mode = 'AIR'
+    where ship_mode <> 'AIR'
 
 )
 
