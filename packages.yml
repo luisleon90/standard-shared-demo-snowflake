@@ -8,6 +8,10 @@ packages:
   - package: calogica/dbt_expectations
     version: 0.8.4
   - package: dbt-labs/audit_helper
+<<<<<<< HEAD
     version: 0.9.0
   - package: tnightengale/dbt_meta_testing
     version: 0.3.6
+=======
+    version: 0.12.0
+>>>>>>> 677e2921f1240a31f2109d35986e2e38ccdb0ff3
