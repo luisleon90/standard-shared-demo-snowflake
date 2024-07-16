@@ -23,5 +23,6 @@ final as (
         part
 )
 select *
-from final  
+from final
+where manufacturer = 'Manufacturer#1'  
 order by part_key
