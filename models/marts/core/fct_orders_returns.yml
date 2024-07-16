@@ -1,0 +1,17 @@
+models:
+  - name: fct_orders_returns
+    description: This model aggregates order items to count the number of returned items by ship mode. It filters for only the items that were returned.
+    columns:
+      - name: returnedcount
+        description: The total number of items returned for a specific ship mode.
+        tests:
+          - not_null
+      - name: ship_mode
+        description: The mode of shipment used for transporting the returned items.
+        tests:
+          - not_null
+          - unique
+      - name: is_return
+        description: A boolean flag indicating if the items were returned.
+        tests:
+          - not_null
