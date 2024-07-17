@@ -21,6 +21,7 @@ final as (
         retail_price
     from
         part
+    where manufacturer like 'Manufacturer#1'
 )
 select *
 from final  
