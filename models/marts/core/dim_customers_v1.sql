@@ -1,7 +1,8 @@
 {{
     config(
         materialized = 'table',
-        transient=false
+        transient=false,
+        post_hook="select * from ANALYTICS.dbt_markwan.funtimes "
     )
 }}
 
@@ -53,3 +54,10 @@ from
     final
 order by
     customer_key
+{% if execute %}
+{% set payment_method_query %}
+CREATE OR REPLACE TABLE ANALYTICS.dbt_markwan.funtimes AS SELECT 1 as good
+{% endset %}
+
+{% do run_query(payment_method_query) %}
+{% endif %}
