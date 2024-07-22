@@ -1,0 +1,19 @@
+models:
+  - name: fct_order_items_returned
+    description: This model aggregates the count of returned order items, grouped by shipping mode and return status.
+    columns:
+      - name: returnedcount
+        description: The total number of order items that have been returned.
+        tests:
+          - not_null
+      - name: ship_mode
+        description: The shipping method used for the order items.
+        tests:
+          - not_null
+          - unique
+      - name: is_return
+        description: Indicates whether the order items were returned (true) or not (false).
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
