@@ -1,0 +1,14 @@
+models:
+  - name: fct_orders_returned
+    columns:
+      - name: returnedcount
+        tests:
+          - not_null
+      - name: ship_mode
+        tests:
+          - not_null
+      - name: is_return
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
