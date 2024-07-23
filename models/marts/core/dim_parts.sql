@@ -16,12 +16,14 @@ final as (
         name,
         brand,
         type,
-        size,
+        -- size,
+        '1' size,
         container,
         retail_price
     from
         part
 )
 select *
-from final  
+from final
+where manufacturer = 'Manufacturer#1'  
 order by part_key
