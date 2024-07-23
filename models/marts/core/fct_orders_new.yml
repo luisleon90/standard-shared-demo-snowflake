@@ -1,0 +1,50 @@
+models:
+  - name: fct_orders_new
+    description: This model consolidates and summarizes order and order item data from various sources to provide a comprehensive view of order details and their financial metrics, enabling analysis of order performance, financial impact, and return rates.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: A unique identifier for the customer who placed the order.
+        tests:
+          - not_null
+      - name: status_code
+        description: A code representing the current status of the order.
+        tests: []
+      - name: priority_code
+        description: A code representing the priority level of the order.
+        tests: []
+      - name: clerk_name
+        description: The name of the clerk who handled the order.
+        tests: []
+      - name: ship_priority
+        description: The shipping priority assigned to the order.
+        tests: []
+      - name: order_count
+        description: The number of orders, always 1 for each record in this model.
+        tests: []
+      - name: return_count
+        description: The number of items that were returned for the order.
+        tests: []
+      - name: gross_item_sales_amount
+        description: The total gross sales amount of the items in the order.
+        tests: []
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+        tests: []
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+        tests: []
+      - name: net_item_sales_amount
+        description: The total net sales amount of the items in the order, after discounts and taxes.
+        tests: []
+      - name: new_col
+        description: A column with a static value of 2, purpose undetermined.
+        tests: []
