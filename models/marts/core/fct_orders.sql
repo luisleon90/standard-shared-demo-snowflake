@@ -19,6 +19,7 @@ order_item_summary as (
 
     select 
         order_key,
+        ship_mode,
         sum(gross_item_sales_amount) as gross_item_sales_amount,
         sum(item_discount_amount) as item_discount_amount,
         sum(item_tax_amount) as item_tax_amount,
@@ -26,7 +27,7 @@ order_item_summary as (
         count_if( is_return = true ) as return_count
     from order_item
     group by
-        1
+        1,2
 ),
 final as (
 
@@ -40,6 +41,7 @@ final as (
         orders.clerk_name,
         orders.ship_priority,     
         1 as order_count,
+        order_item_summary.ship_mode,
         order_item_summary.return_count,             
         order_item_summary.gross_item_sales_amount,
         order_item_summary.item_discount_amount,
