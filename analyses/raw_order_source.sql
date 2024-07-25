@@ -1,1 +1,1 @@
-select * from {{ source('tpch_now', 'orders') }}
+select * from orders
