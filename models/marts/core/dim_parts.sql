@@ -1,12 +1,12 @@
 {{
     config(
-        materialized = 'table'
+        materialized = 'incremental',
+        unique_key = 'part_key'
     )
 }}
+
 with part as (
-
-    select * from {{ref('stg_tpch_parts')}}
-
+    select * from {{ ref('stg_tpch_parts') }}
 ),
 
 final as (
@@ -21,7 +21,11 @@ final as (
         retail_price
     from
         part
+    {% if is_incremental() %}
+    where updated_at > (select max(updated_at) from {{ this }})
+    {% endif %}
 )
+
 select *
-from final  
+from final
 order by part_key
