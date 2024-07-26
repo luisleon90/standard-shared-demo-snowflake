@@ -15,6 +15,7 @@ select
     line_item.order_item_key,
     orders.order_key,
     orders.customer_key,
+    1 as new_num,
     line_item.part_key,
     line_item.supplier_key,
     orders.order_date,
