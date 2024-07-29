@@ -54,6 +54,5 @@ select
     *
 from
     final
-Where status_code = 'F'
 order by
     order_date
