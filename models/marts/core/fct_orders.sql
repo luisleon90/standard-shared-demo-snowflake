@@ -10,11 +10,13 @@ with orders as (
     select * from {{ ref('stg_tpch_orders') }} 
 
 ),
+
 order_item as (
     
     select * from {{ ref('order_items') }}
 
 ),
+
 order_item_summary as (
 
     select 
@@ -28,6 +30,7 @@ order_item_summary as (
     group by
         1
 ),
+
 final as (
 
     select 
@@ -50,6 +53,7 @@ final as (
         inner join order_item_summary
             on orders.order_key = order_item_summary.order_key
 )
+
 select 
     *
 from
