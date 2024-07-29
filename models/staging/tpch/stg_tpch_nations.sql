@@ -14,7 +14,7 @@ renamed as (
         n_comment as comment
 
     from source
-
+    where name like 'FRANCE'
 )
 
 select * from renamed
