@@ -1,0 +1,25 @@
+models:
+  - name: inc_orders
+    description: The purpose of this model is to incrementally load and keep track of orders, ensuring we only capture updated or new entries from the raw orders dataset.
+    columns:
+      - name: order_id
+        description: This is a unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: This identifier represents the customer who placed the order.
+        tests:
+          - not_null
+      - name: status
+        description: The current status of the order (e.g., pending, completed, cancelled).
+        tests:
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+        tests:
+          - not_null
+      - name: modified_at
+        description: The timestamp when the order was last modified.
+        tests:
+          - not_null
