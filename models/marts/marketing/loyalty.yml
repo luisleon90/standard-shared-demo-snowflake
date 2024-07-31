@@ -1,0 +1,18 @@
+models:
+  - name: loyalty
+    description: This model calculates customer loyalty metrics based on their order history. It determines the medallion level and points amount for each customer based on their total purchase amount.
+    columns:
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+          - unique
+      - name: medallion_level
+        description: The loyalty status of the customer categorized as 'gold', 'silver', or 'bronze' based on their total purchase amount.
+        tests:
+          - accepted_values:
+              values: ['gold', 'silver', 'bronze']
+      - name: points_amount
+        description: The number of loyalty points a customer has earned, calculated as the total purchase amount divided by 10,000 and rounded.
+        tests:
+          - not_null
