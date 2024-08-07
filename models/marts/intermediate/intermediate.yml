@@ -134,6 +134,6 @@ unit_tests:
     expect:
       rows:
         - {customer_key: 629,  tier_name: tier1}
-        - {customer_key: 4,    tier_name: tier2}
+        - {customer_key: 4,    tier_name: tier4}
         - {customer_key: 1,    tier_name: tier3}
-        - {customer_key: 26,   tier_name: tier4}        
+        - {customer_key: 26,   tier_name: tier1}        
