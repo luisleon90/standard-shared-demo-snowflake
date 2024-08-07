@@ -54,6 +54,6 @@ from
     orders
 inner join line_item
         on orders.order_key = line_item.order_key
-WHERE is_return = 'false'
+-- WHERE is_return = 'false'
 order by
     orders.order_date
