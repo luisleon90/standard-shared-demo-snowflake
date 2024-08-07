@@ -2,7 +2,21 @@ version: 2
 
 
 metrics:
-
+  - name: total_profit
+    description: The total profit for the business
+    type: derived
+    label: Total Profit      
+    type_params:
+      metrics:  
+        - name: total_revenue
+        - name: total_expense
+      expr: total_revenue - total_expense
+  - name: total_expense
+    description: The total expenses for the business
+    type: simple
+    label: Total Expenses
+    type_params:
+      measure: total_expense
   - name: total_revenue
     description: The total revenue for the business
     type: simple
