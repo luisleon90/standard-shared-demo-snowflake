@@ -92,6 +92,14 @@ models:
   - name: stg_tpch_orders
     description: staging layer for orders data
     columns:
+      - name: status_description
+        description: A normalised status description
+        data_tests:
+          - accepted_values:
+              values:
+                - "Completed"
+                - "Returned"
+                - "Pending"
       - name: order_key
         description: primary key of the model
         data_tests:
