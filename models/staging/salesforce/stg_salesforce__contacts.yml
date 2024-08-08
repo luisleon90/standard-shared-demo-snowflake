@@ -1,0 +1,39 @@
+models:
+  - name: stg_salesforce__contacts
+    description: This model extracts and transforms contact data from Salesforce for further use in analytics and reporting.
+    columns:
+      - name: batch_key
+        description:  identifier for the batch load process.
+        tests:
+          - not_null
+      - name: companyext_key
+        description: External identifier for the company associated with the contact.
+        tests:
+          - not_null
+      - name: first_name
+        description: First name of the contact.
+        tests:
+          - not_null
+      - name: last_name
+        description: Last name of the contact.
+        tests:
+          - not_null
+      - name: email
+        description: Email address of the contact.
+        tests:
+          - not_null
+      - name: country
+        description: Country of the contact.
+      - name: contactid
+        description: Unique Salesforce identifier for the contact.
+        tests:
+          - unique
+          - not_null
+      - name: datecreated
+        description: Date when the contact was created in Salesforce.
+        tests:
+          - not_null
+      - name: modifieddate
+        description: Date when the contact record was last modified in Salesforce.
+        tests:
+          - not_null
