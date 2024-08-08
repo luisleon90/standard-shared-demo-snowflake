@@ -1,3 +1,4 @@
+
 with source as (
 
     select * from {{ source('tpch_now', 'lineitem') }}
@@ -24,7 +25,7 @@ renamed as (
         case 
             when l_returnflag in ('R') then 'Returned'
             when l_returnflag in ('A') then 'accepted'
-            else 'unknown'
+            else 'unknown' 
         end as return_flag, 
 
         case 
