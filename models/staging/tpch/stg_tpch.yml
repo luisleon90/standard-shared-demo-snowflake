@@ -91,6 +91,16 @@ models:
  
   - name: stg_tpch_orders
     description: staging layer for orders data
+    versions:
+      - v: 1
+        columns:
+          - include: all
+            exclude: [comment]
+        deprecation_date: 2024-8-31 00:00:00.00+00:00
+      - v: 2
+        columns:
+          - include: all
+    latest_version: 2
     columns:
       - name: order_key
         description: primary key of the model

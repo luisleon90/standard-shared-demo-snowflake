@@ -1,7 +1,7 @@
 
 with source as (
 
-    select * from {{ source('tpch_now', 'orders') }}
+    select * from {{ source('tpch_qa', 'orders') }}
 
 ),
 
@@ -16,8 +16,7 @@ rename as (
         o_orderdate as order_date,
         o_orderpriority as priority_code,
         o_clerk as clerk_name,
-        o_shippriority as ship_priority,
-        o_comment as comment
+        o_shippriority as ship_priority
 
     from source
 

@@ -20,7 +20,8 @@ final as (
             when lifetime_value > 2000000 then 'tier2'
             when lifetime_value between 1000000 and 1999999 then 'tier3'
             when lifetime_value between 0 and 999999 then 'tier4' 
-        end as tier_name
+        end as tier_name, 
+        max(orders.comment) as comment
     from customer
         inner join orders
             on customer.customer_key = orders.customer_key
