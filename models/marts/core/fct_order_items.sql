@@ -1,7 +1,6 @@
 {{
     config(
-        materialized = 'table',
-        tags = ['finance']
+        materialized='table'
     )
 }}
 
@@ -17,7 +16,7 @@ part_supplier as (
 ),
 final as (
     select 
-        order_item.order_item_key,
+        order_item.order_item_key as order_item_keys,
         order_item.order_key,
         order_item.order_date,
         order_item.customer_key,
