@@ -1,0 +1,10 @@
+models: 
+  - name: tpch_parts_by_manufacturer
+    description: This model aggregates the total number of parts by each manufacturer.
+    columns:
+      - name: manufacturer
+        description: The name of the manufacturer.
+        data_tests:
+          - unique
+      - name: totalparts
+        description: The total count of parts produced by the manufacturer.
