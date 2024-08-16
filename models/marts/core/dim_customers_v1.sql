@@ -32,7 +32,7 @@ final as (
         {# nation.nation_key as nation_key, #}
         nation.name as nation,
         {# region.region_key as region_key, #}
-        region.name as region,
+        region.name as region_lala,
         customer.phone_number*2 as my_number,
         customer.account_balance,
         customer.market_segment,
