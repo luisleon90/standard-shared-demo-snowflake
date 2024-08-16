@@ -1,0 +1,9 @@
+models: 
+  - name: customer_report
+    description: This model provides a summary report of customer orders, detailing overall sales performance metrics.
+    columns:
+      - name: name
+        description: The name of the customer.
+      
+      - name: total_gross_sales
+        description: The total gross sales amount attributed to the customer.
