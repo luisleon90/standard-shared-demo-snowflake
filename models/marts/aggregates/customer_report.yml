@@ -1,0 +1,41 @@
+models: 
+  - name: customer_report
+    description: This model generates a comprehensive report of customer details, consolidating various attributes such as personal information, account status, and segmentation details for business analysis.
+    columns:
+      - name: customer_key
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+      
+      - name: region
+        description: The geographic region where the customer resides.
+
+      - name: name
+        description: The full name of the customer.
+      
+      - name: address
+        description: The residential address of the customer.
+      
+      - name: nation
+        description: The country where the customer is located.
+      
+      - name: phone_number
+        description: The contact phone number of the customer.
+      
+      - name: account_balance
+        description: The current account balance of the customer.
+      
+      - name: market_segment
+        description: The market segment assigned to the customer, used for segmentation and targeting.
+      
+      - name: lifetime_value
+        description: An estimate of the total value a customer brings over the entire duration of their relationship with the business.
+      
+      - name: is_high_value
+        description: A boolean flag indicating if the customer is categorized as high value.
+      
+      - name: is_mid_value
+        description: A boolean flag indicating if the customer is categorized as mid value.
+      
+      - name: is_low_value
+        description: A boolean flag indicating if the customer is categorized as low value.
