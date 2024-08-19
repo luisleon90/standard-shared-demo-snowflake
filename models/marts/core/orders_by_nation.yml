@@ -1,0 +1,58 @@
+models:
+  - name: orders_by_nation
+    description: The purpose of this model is to provide detailed information about orders along with customer attributes such as nation, region, and market segment. This model can be used to analyze order data by geographic and market segments.
+    columns:
+      - name: order_key
+        description: Unique identifier for each order.
+        tests:
+          - not_null
+          - unique
+      
+      - name: order_date
+        description: The date the order was placed.
+
+      - name: customer_key
+        description: Unique identifier for each customer.
+        tests:
+          - not_null
+
+      - name: status_code
+        description: The status of the order, represented by a code.
+        tests:
+          - not_null
+
+      - name: priority_code
+        description: The priority level of the order, represented by a code.
+
+      - name: clerk_name
+        description: The name of the clerk who handled the order.
+
+      - name: ship_priority
+        description: The shipping priority of the order.
+
+      - name: order_count
+        description: The total number of items ordered.
+
+      - name: return_count
+        description: The number of items returned.
+
+      - name: gross_item_sales_amount
+        description: The total gross sales amount for the items in the order, before discounts and taxes.
+
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+
+      - name: net_item_sales_amount
+        description: The total net sales amount for the items in the order, after discounts and taxes.
+
+      - name: nation
+        description: The nation of the customer who placed the order.
+
+      - name: region
+        description: The region of the customer who placed the order.
+
+      - name: market_segment
+        description: The market segment to which the customer belongs.
