@@ -48,7 +48,7 @@ final as (
     from
         orders
         inner join order_item_summary
-            on orders.customer_key = order_item_summary.order_key
+            on orders.order_key = order_item_summary.order_key
 )
 select 
     *
