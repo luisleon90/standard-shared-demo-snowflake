@@ -19,7 +19,7 @@ final as (
     select 
         order_item.order_item_key,
         order_item.order_key,
-        order_item.order_date,
+        -- order_item.order_date,
         order_item.customer_key,
         order_item.part_key,
         order_item.supplier_key,
