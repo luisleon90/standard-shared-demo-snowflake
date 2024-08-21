@@ -32,7 +32,7 @@ final as (
     supplier.supplier_key,
     supplier.supplier_name,
     supplier.supplier_address,
-    supplier.phone_number,
+    '123-456-789' as phone_number,
     supplier.account_balance,
     supplier.nation_key,
 
