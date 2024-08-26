@@ -1,0 +1,13 @@
+models:
+  - name: fct_order_topcustomers
+    description: The purpose of this model is to summarize orders by their priority code to understand overall order volume and returns per priority level.
+    columns:
+      - name: priority_code
+        description: The priority classification code for the orders.
+        tests:
+          - not_null
+          - unique
+      - name: totalorders
+        description: The total number of orders for each priority code.
+      - name: sum
+        description: The total count of returned items for each priority code.
