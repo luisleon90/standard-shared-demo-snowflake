@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: work_order
+    schema: tgt
+    database: pov_raw_dtv
+    tables:
+      - name: acct_ban_xref
+      - name: acct_dim
+      - name: cmpn_rep_dim
+      - name: cmpn_rep_hier_dim
+      - name: sls_ord_dim
+      - name: sls_ord_dim_acct_audit
+      - name: sls_ord_dim_co_rep_audit
+      - name: sls_ord_dim_hist
+      - name: sls_ord_itm_fct
+      - name: sls_ord_itm_fct_co_rep_audit
+      - name: sls_ord_itm_fct_sls_ord_audit
+      - name: sls_ord_rsn_dim
+      - name: sls_ord_sts_dim

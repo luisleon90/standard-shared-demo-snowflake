@@ -48,6 +48,7 @@ models:
   analytics:
     staging:
       +materialized: view
+      +schema: stg 
 
     marts:
       core:

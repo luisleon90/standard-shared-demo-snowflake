@@ -1,0 +1,19 @@
+models:
+  - name: int_sls_ord_dim_hist
+    description: This model retrieves historical sales orders, mapping account numbers (BAN) from different system tables, specifically filtering for records where the billing system name is 'ENABLER'.
+    columns:
+      - name: sls_ord_key
+        description: A unique identifier for each sales order.
+        tests:
+          - unique
+          - not_null
+      - name: ban
+        description: The billing account number, derived from either the account number in the account cross-reference table or the BAN field in the sales order audit table.
+        tests:
+          - not_null
+      - name: billing_sys_nm
+        description: Name of the billing system, required to be 'ENABLER' for this dataset.
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['ENABLER']

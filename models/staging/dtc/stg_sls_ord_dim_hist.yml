@@ -1,0 +1,29 @@
+models:
+  - name: stg_sls_ord_dim_hist
+    columns:
+      - name: sls_ord_key
+        tests:
+          - unique
+          - not_null
+      - name: sls_ord_nbr
+        tests:
+          - not_null
+      - name: acct_key
+        tests:
+          - not_null
+          - relationships:
+              field: acct_key
+              to: ref('stg_acct_ban_xref')
+      - name: sls_ord_sts_key
+        tests:
+          - not_null
+      - name: sls_ord_typ_key
+        tests:
+          - not_null
+      - name: sls_ord_dt
+        tests:
+          - not_null
+      - name: sls_ord_act_desc
+      - name: sls_ord_agnt_key
+      - name: src_id
+      - name: src_rec_updt_ts
