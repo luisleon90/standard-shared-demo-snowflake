@@ -49,6 +49,7 @@ final as (
         orders
         inner join order_item_summary
             on orders.order_key = order_item_summary.order_key
+    where priority_code likle '4-NOT SPECIFIED'
 )
 select 
     *
