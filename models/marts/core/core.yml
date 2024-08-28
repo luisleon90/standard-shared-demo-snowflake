@@ -215,7 +215,10 @@ models:
       - name: order_count
         description: number of orders (includes returns)
       - name: return_count
-        description: How many line items have the return flag in this order?
+        description: How many line items have the return flag in this order? It will find any orders that have nulls and count them as well
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "< 20"
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
       - name: item_discount_amount
