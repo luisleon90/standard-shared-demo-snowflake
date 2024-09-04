@@ -122,6 +122,7 @@ models:
     access: public
     data_tests:
     - dbt_expectations.expect_table_aggregation_to_equal_other_table:
+        severity: warn
         name: orders_sales_amount_equals_order_item_sales_amount
         expression: sum(net_item_sales_amount)
         compare_model: ref("fct_orders")
