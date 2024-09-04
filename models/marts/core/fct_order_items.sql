@@ -55,5 +55,6 @@ select
     *
 from
     final
+    where order_item_status_code = 'billed'
 order by
     order_date
