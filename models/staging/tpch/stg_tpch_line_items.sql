@@ -51,3 +51,4 @@ renamed as (
 )
 
 select * from renamed
+where return_flag not in ('A','R')
