@@ -21,6 +21,7 @@ renamed as (
         l_discount as discount_percentage,
         l_tax as tax_rate,
         'test' as test,
+        'test2' as test2,
         
         case 
             when l_returnflag in ('R') then 'returned'
