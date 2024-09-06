@@ -95,9 +95,9 @@ models:
         description: container of the part
       - name: retail_price
         description: '{{ doc("retail_price") }}'
-
+  
   - name: dim_suppliers
-    description: Suppliers dimensions table
+    description: Suppliers dimensions table, detailing each supplier's key attributes including geographic and financial information. 
     columns:
       - name: supplier_key
         description: primary key of the model
@@ -105,18 +105,18 @@ models:
           - unique
           - not_null
       - name: supplier_name
-        description: '{{ doc("supplier_name") }}'
+        description: name of the supplier
       - name: supplier_address
-        description: '{{ doc("supplier_address") }}'
+        description: address of the supplier
       - name: nation
-        description: nation name
+        description: name of the nation where the supplier is located
       - name: region
-        description: region name
+        description: name of the region including the supplier
       - name: phone_number
-        description: '{{ doc("phone_number") }}'
+        description: contact phone number of the supplier
       - name: account_balance
-        description: '{{ doc("account_balance") }}'
- 
+        description: balance in the supplier's account
+  
   - name: fct_order_items
     group: data_team
     access: public
@@ -232,7 +232,7 @@ models:
         description: '{{ doc("net_item_sales_amount") }}'
         data_tests:
           - not_null
-  
+
   - name: fct_orders
     description: orders fact table
     columns:
@@ -250,23 +250,45 @@ models:
               severity: error
       - name: order_date
         description: date of the order
+        data_tests:
+          - not_null
       - name: status_code
         description: status of the order
+        data_tests:
+          - not_null
       - name: priority_code
         description: code associated with the order
+        data_tests:
+          - not_null
       - name: clerk_name
         description: id of the clerk
+        data_tests:
+          - not_null
       - name: ship_priority
         description: numeric representation of the shipping priority, zero being the default
+        data_tests:
+          - not_null
       - name: order_count
         description: number of orders (includes returns)
+        data_tests:
+          - not_null
       - name: return_count
         description: How many line items have the return flag in this order?
+        data_tests:
+          - not_null
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
+        data_tests:
+          - not_null
       - name: item_discount_amount
         description: '{{ doc("item_discount_amount") }}'
+        data_tests:
+          - not_null
       - name: item_tax_amount
         description: '{{ doc("item_tax_amount") }}'
+        data_tests:
+          - not_null
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
+        data_tests:
+          - not_null
