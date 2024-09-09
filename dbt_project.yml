@@ -49,6 +49,8 @@ models:
   analytics:
     staging:
       +materialized: view
+      pre-hook:
+        - "{{select1()}}"
 
     marts:
       core:
