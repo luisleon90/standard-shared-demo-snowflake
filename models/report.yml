@@ -1,0 +1,16 @@
+models:
+  - name: report
+    columns:
+      - name: customer_key
+        tests:
+          - unique
+          - not_null
+      - name: lifetime_value
+        tests:
+          - not_null
+      - name: total_orders
+        tests:
+          - not_null
+      - name: days_as_customer
+        tests:
+          - not_null
