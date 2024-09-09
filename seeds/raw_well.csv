@@ -1,0 +1,3 @@
+well_id,well_name,location,drilling_company,created_date,last_updated_date
+W001,Alpha Well,Texas,DrillCo,2022-01-01,2023-01-01
+W002,Beta Well CA,California,DrillCorp,2022-02-15,2023-06-10
