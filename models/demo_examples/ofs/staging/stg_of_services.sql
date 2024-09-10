@@ -1,7 +1,7 @@
 -- models/stg_raw_of_services.sql
 with raw_services_data as (
     select
-        id,
+        id as service_id,
         well_id,
         service_type,
         service_date,
