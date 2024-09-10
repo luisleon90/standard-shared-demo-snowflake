@@ -54,5 +54,7 @@ select
     *
 from
     final
+
+    where region = 'AFRICA'
 order by
     customer_key
