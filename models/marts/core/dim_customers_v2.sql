@@ -14,7 +14,7 @@ nation as (
 
     select * from {{ ref('stg_tpch_nations') }}
 ),
--- my changes
+-- my changes test
 region as (
 
     select * from {{ ref('stg_tpch_regions') }}
