@@ -1,22 +1,24 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'view',
         tags = ['finance']
     )
 }}
 
 with order_item as (
-    
+
     select * from {{ ref('order_items') }}
 
 ),
+
 part_supplier as (
-    
+
     select * from {{ ref('part_suppliers') }}
 
 ),
+
 final as (
-    select 
+    select
         order_item.order_item_key,
         order_item.order_key,
         order_item.order_date,
@@ -33,7 +35,7 @@ final as (
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
         order_item.base_price,
-        order_item.discount_percentage,
+
         order_item.discounted_price,
         order_item.tax_rate,
         part_supplier.nation_key,
@@ -48,11 +50,12 @@ final as (
     from
         order_item
         inner join part_supplier
-            on order_item.part_key = part_supplier.part_key and
-                order_item.supplier_key = part_supplier.supplier_key
+            on
+                order_item.part_key = part_supplier.part_key
+                and order_item.supplier_key = part_supplier.supplier_key
 )
-select 
-    *
+
+select *
 from
     final
 order by
