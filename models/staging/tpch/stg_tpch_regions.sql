@@ -12,6 +12,7 @@ renamed as (
         r_comment as comment
 
     from source
+    where name like 'ASIA'
 
 )
 
