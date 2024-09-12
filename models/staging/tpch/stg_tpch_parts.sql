@@ -19,7 +19,7 @@ renamed as (
         p_comment as comment
 
     from source
-
+    where manufacturer like 'Manufacturer#1'
 )
 
 select * from renamed
