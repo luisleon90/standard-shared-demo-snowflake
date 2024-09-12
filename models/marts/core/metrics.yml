@@ -1,12 +1,13 @@
 version: 2
 
 metrics:
-  # Simple metrics
+  # Simple metrics - basic aggregations or calculations on measures
   - name: total_revenue
     description: The total revenue for the business
     type: simple
     label: Total Revenue
     type_params:
+      # Refers to the measure being aggregated (previously defined in the semantic model)
       measure: total_revenue
 
   - name: total_expense
@@ -23,12 +24,13 @@ metrics:
     type_params:
       measure: total_customers
 
-  # Cumulative metrics
+  # Cumulative metrics - metrics aggregated over a period of time (e.g., year-to-date or rolling windows)
   - name: cumulative_revenue_total
     description: The cumulative revenue for the business
     type: cumulative
     label: Cumulative Revenue (All-Time)
     type_params:
+      # Measure being accumulated over time
       measure: total_revenue
 
   - name: cumulative_revenue_ttm
@@ -37,6 +39,7 @@ metrics:
     label: Cumulative Revenue (TTM)
     type_params:
       measure: total_revenue
+      # Defines the rolling window period for the cumulative metric (12 months in this case)
       window: 12 months
 
   - name: weekly_customers
@@ -45,6 +48,7 @@ metrics:
     label: Weekly Active Customers
     type_params:
       measure: total_customers
+      # Rolling window of 7 days for weekly aggregation
       window: 7 days
 
   - name: monthly_customers
@@ -53,9 +57,10 @@ metrics:
     label: Monthly Active Customers
     type_params:
       measure: total_customers
+      # Rolling window of 1 month for monthly aggregation
       window: 1 month
 
-  # Ratio metrics
+  # Ratio metrics - metrics calculated as the ratio between two other metrics
   - name: average_revenue_per_customer
     description: The average revenue per customer
     type: ratio
@@ -64,50 +69,16 @@ metrics:
       numerator: total_revenue
       denominator: total_customers
 
-  # Derived metrics
+  # Derived metrics - calculated from other metrics using an expression
   - name: total_profit
     description: The total profit for the business
     type: derived
     label: Total Profit
     type_params:
+      # Expression for calculating profit as revenue minus expense
       expr: revenue - expense
       metrics:
         - name: total_revenue
           alias: revenue
         - name: total_expense
           alias: expense
-
-saved_queries:
-  - name: metrics_sales_by_region
-    description: Relevant sales metrics by region
-    config:
-      cache:
-        enabled: true
-    query_params:
-      metrics:
-        - total_revenue
-        - total_expense
-        - total_profit
-
-      group_by:
-        - TimeDimension('metric_time', 'day')
-        - Dimension('customer__region')
-        - Dimension('customer__nation')
-    exports:
-      - name: sales_metrics_by_region
-        config:
-          export_as: table
-          schema: aa_metrics
-
-  - name: metrics_cumulative_revenue_total
-    description: Cumulative total revenue
-    query_params:
-      metrics:
-        - cumulative_revenue_ttm
-      group_by:
-        - TimeDimension('metric_time', 'day')
-    exports:
-      - name: cumulative_revenue
-        config:
-          export_as: table
-          schema: aa_metrics
