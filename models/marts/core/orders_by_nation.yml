@@ -1,0 +1,51 @@
+models:
+  - name: orders_by_nation
+    description: The purpose of this model is to enrich order data with customer demographic information such as nation, market segment, and region. This facilitates more detailed analysis of sales performance across different customer segments and geographic areas.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date on which the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: A unique identifier for the customer who placed the order.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_tpch_customers')
+              field: customer_key
+      - name: status_code
+        description: The current status of the order.
+        tests:
+          - not_null
+      - name: priority_code
+        description: The priority level of the order.
+      - name: clerk_name
+        description: The name of the clerk who handled the order.
+      - name: ship_priority
+        description: The shipping priority for the order.
+      - name: order_count
+        description: The total number of items in the order.
+
+      - name: return_count
+        description: The number of items returned from the order.
+
+      - name: gross_item_sales_amount
+        description: The total gross sales amount for the items in the order.
+
+      - name: item_discount_amount
+        description: The total discount applied to the items in the order.
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+      - name: net_item_sales_amount
+        description: The total net sales amount for the items in the order, after discounts and taxes.
+      - name: nation
+        description: The nation where the customer is located.
+      - name: market_segment
+        description: The market segment to which the customer belongs.
+      - name: region
+        description: The region where the customer is located.
