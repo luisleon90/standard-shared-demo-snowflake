@@ -1,0 +1,46 @@
+models:
+  - name: orders_by_nation
+    description: This model combines order details with customer data to provide insights on orders segmented by customer nation, market segment, and region.
+    columns:
+      - name: order_key
+        description: Unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: Unique identifier for each customer.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_tpch_customers')
+              field: customer_key
+      - name: status_code
+        description: The status of the order.
+      - name: priority_code
+        description: The priority level assigned to the order.
+      - name: clerk_name
+        description: The name of the clerk managing the order.
+      - name: ship_priority
+        description: The shipping priority level of the order.
+      - name: order_count
+        description: The total number of items in the order.
+      - name: return_count
+        description: The count of returned items in the order.
+      - name: gross_item_sales_amount
+        description: The total gross sales amount of the items in the order.
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+      - name: net_item_sales_amount
+        description: The net sales amount after discount and tax.
+      - name: market_segment
+        description: The market segment the customer belongs to.
+      - name: region
+        description: The geographical region of the customer.
+      - name: nation
+        description: The nation of the customer.
