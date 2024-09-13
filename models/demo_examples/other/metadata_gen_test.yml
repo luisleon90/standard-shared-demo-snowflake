@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: metadata_gen_test
+    description: "This is the customer dimension table."
+    columns:
+      - name: customer_id
+        description: "Primary key for the customer dimension."
+      - name: customer_name
+        description: "Full name of the customer."
+      - name: customer_email
+        description: "Email address of the customer."
+      - name: customer_age
+        description: "Age of the customer."
+

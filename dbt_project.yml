@@ -1,13 +1,13 @@
 
 # Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
+# and underscores. A good project name should reflect your organization's
 # name or the intended use of these models
-name: 'tpch'
+name: 'analytics'
 version: '1.0.0'
 config-version: 2
 
 # This setting configures which "profile" dbt uses for this project.
-profile: 'tpch'
+profile: 'analytics'
 # These configurations specify where dbt should look for different types of files.
 # The `source-paths` config, for example, states that models in this project can be
 # found in the "models/" directory. You probably won't need to change these!
@@ -30,6 +30,19 @@ vars:
   start_date: '1999-01-01'
   test: 'false' # to trigger runs for unit testing - override in a CLI param in testing job
   fct_order_items: 'mock_source__fct_order_items' # this is a map for unit testing
+  models:
+    metadata_gen_test:
+        columns:
+          - name: customer_id
+            type: integer
+            is_primary_key: true
+          - name: customer_name
+            type: string
+          - name: customer_email
+            type: string
+          - name: customer_age
+            type: integer
+
   vars:
   'dbt_date:time_zone': 'America/Los_Angeles'
 
@@ -37,7 +50,7 @@ vars:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
-  tpch:
+  analytics:
     staging:
       +materialized: view
 
@@ -45,5 +58,16 @@ models:
       core:
         materialized: table
 
+<<<<<<< HEAD
+=======
+      
+seeds:
+  analytics:
+    snowflake_contract_rates:
+      +column_types:
+        effective_date: DATE
+        rate: NUMBER
+
+>>>>>>> caff6ac2d38be9c3a83e4c0e90ce879c95b3d3dc
 snapshots:
   +target_schema: snapshots_dev

@@ -1,4 +1,5 @@
 packages:
+<<<<<<< HEAD
 - package: dbt-labs/codegen
   version: 0.9.0
 - package: dbt-labs/dbt_utils
@@ -12,3 +13,18 @@ packages:
 - package: calogica/dbt_date
   version: 0.7.2
 sha1_hash: 6426eb588d7bc1ddc83c50072cabb2e187ec29a4
+=======
+  - package: dbt-labs/codegen
+    version: 0.9.0
+  - package: dbt-labs/dbt_utils
+    version: 1.1.0
+  - package: dbt-labs/dbt_external_tables
+    version: 0.8.4
+  - package: calogica/dbt_expectations
+    version: 0.8.4
+  - package: dbt-labs/audit_helper
+    version: 0.12.0
+  - package: calogica/dbt_date
+    version: 0.7.2
+sha1_hash: f689c071792c6c8a2c11fcc2fd3b3687b8db11c2
+>>>>>>> caff6ac2d38be9c3a83e4c0e90ce879c95b3d3dc
