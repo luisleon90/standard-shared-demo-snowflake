@@ -92,6 +92,7 @@ models:
   - name: stg_tpch_orders
     description: staging layer for orders data
     columns:
+      - name : status_description
       - name: order_key
         description: primary key of the model
         data_tests:
