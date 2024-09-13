@@ -22,6 +22,8 @@ rename as (
 
     from source
 
+    where o_orderstatus != 'F'
+
 )
 
 select * from rename
