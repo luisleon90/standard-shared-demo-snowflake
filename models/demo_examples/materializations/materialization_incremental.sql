@@ -1,14 +1,10 @@
 {{ config(materialized='incremental') }}
 
 with source as (
-
     select * from {{ source('tpch', 'customer') }}
-
 ),
 
-
 renamed as (
-
     select
         c_custkey as customer_key,
         c_name as name,
@@ -18,9 +14,7 @@ renamed as (
         c_acctbal as account_balance,
         c_mktsegment as market_segment,
         c_comment as comment
-
     from source
-
 )
 
 select * from renamed
