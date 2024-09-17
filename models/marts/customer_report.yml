@@ -1,0 +1,42 @@
+models:
+  - name: customer_report
+    description: The purpose of this model is to provide a comprehensive report on customer details, allowing for insights into customer demographics, contact information, account balance, market segmentation, and customer value categories.
+    columns:
+      - name: customer_key
+        description: Unique identifier for each customer.
+        data_tests:
+          - unique
+          
+
+      - name: region
+        description: The region where the customer resides.
+
+      - name: name
+        description: The name of the customer.
+
+      - name: address
+        description: The address of the customer.
+
+      - name: nation
+        description: The nation where the customer resides.
+
+      - name: phone_number
+        description: The contact phone number of the customer.
+
+      - name: account_balance
+        description: The current account balance of the customer.
+
+      - name: market_segment
+        description: The market segment to which the customer belongs.
+
+      - name: lifetime_value
+        description: The total value or revenue a customer generates over their entire relationship with the company.
+
+      - name: is_high_value
+        description: Indicator of whether the customer is classified as high value.
+
+      - name: is_mid_value
+        description: Indicator of whether the customer is classified as middle value.
+
+      - name: is_low_value
+        description: Indicator of whether the customer is classified as low value.
