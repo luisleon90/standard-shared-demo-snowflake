@@ -66,7 +66,7 @@ models:
         columns:
           - include: all
             exclude: [is_high_value,is_mid_value,is_low_value]
-        deprecation_date: 2024-8-31 00:00:00.00+00:00
+        deprecation_date: 2024-08-31 00:00:00.00+00:00
       - v: 2
         columns:
           - include: all
@@ -121,12 +121,12 @@ models:
     group: data_team
     access: public
     data_tests:
-    - dbt_expectations.expect_table_aggregation_to_equal_other_table:
-        name: orders_sales_amount_equals_order_item_sales_amount
-        expression: sum(net_item_sales_amount)
-        compare_model: ref("fct_orders")
-        compare_expression: sum(net_item_sales_amount)
-        group_by: [order_key]
+      - dbt_expectations.expect_table_aggregation_to_equal_other_table:
+          name: orders_sales_amount_equals_order_item_sales_amount
+          expression: sum(net_item_sales_amount)
+          compare_model: ref("fct_orders")
+          compare_expression: sum(net_item_sales_amount)
+          group_by: [order_key]
     description: order items fact table
     columns:
       - name: order_item_key
@@ -169,9 +169,9 @@ models:
       - name: tax_rate
         description: '{{ doc("tax_rate") }}'
       - name: nation_key
-        description: 'Nation key'
+        description: nation key
         data_tests:
-         - not_null
+          - not_null
       - name: order_item_count
         description: count of order items
       - name: quantity
@@ -188,7 +188,7 @@ models:
         description: '{{ doc("net_item_sales_amount") }}'
   
   - name: fct_orders
-    description: orders fact table
+    description: This model provides a holistic view of orders, consolidating key order details and financial attributes. It integrates order information from various sources and summarizes important metrics such as sales amount, discount amount, tax amount, average tax, and return counts.
     columns:
       - name: order_key
         description: primary key of the model
@@ -207,20 +207,20 @@ models:
       - name: status_code
         description: status of the order
       - name: priority_code
-        description: code associated with the order
+        description: code associated with the order priority
       - name: clerk_name
-        description: id of the clerk
+        description: name of the clerk handling the order
       - name: ship_priority
         description: numeric representation of the shipping priority, zero being the default
       - name: order_count
-        description: number of orders (includes returns)
+        description: fixed count representing a single order (always 1)
       - name: return_count
-        description: How many line items have the return flag in this order?
+        description: count of line items marked as returned and have net sales over 5000
       - name: gross_item_sales_amount
-        description: '{{ doc("gross_item_sales_amount") }}'
+        description: total gross sales amount for items in the order
       - name: item_discount_amount
-        description: '{{ doc("item_discount_amount") }}'
+        description: total discount amount applied to items in the order
       - name: item_tax_amount
-        description: '{{ doc("item_tax_amount") }}'
+        description: total tax amount applied to items in the order
       - name: net_item_sales_amount
-        description: '{{ doc("net_item_sales_amount") }}'
+        description: total net sales amount for items in the order after discounts and taxes
