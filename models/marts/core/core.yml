@@ -204,6 +204,8 @@ models:
               severity: error
       - name: order_date
         description: date of the order
+        data_tests:
+          - not_null
       - name: status_code
         description: status of the order
       - name: priority_code
@@ -214,13 +216,25 @@ models:
         description: numeric representation of the shipping priority, zero being the default
       - name: order_count
         description: number of orders (includes returns)
+        data_tests:
+          - not_null
       - name: return_count
         description: How many line items have the return flag in this order?
+        data_tests:
+          - not_null
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
+        data_tests:
+          - not_null
       - name: item_discount_amount
         description: '{{ doc("item_discount_amount") }}'
+        data_tests:
+          - not_null
       - name: item_tax_amount
         description: '{{ doc("item_tax_amount") }}'
+        data_tests:
+          - not_null
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
+        data_tests:
+          - not_null
