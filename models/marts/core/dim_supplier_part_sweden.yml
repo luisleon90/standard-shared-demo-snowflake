@@ -1,0 +1,8 @@
+version: 2
+
+models:
+ - name: dim_supplier_part_sweden
+   columns:
+     - name: PART_KEY
+       tests:
+         - unique
