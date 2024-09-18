@@ -4,6 +4,8 @@ with source as (
 
 ),
 
+-- dummy change
+
 renamed as (
 
     select
