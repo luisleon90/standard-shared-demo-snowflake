@@ -1,0 +1,42 @@
+models:
+  - name: customer_report
+    description: This model aggregates customer order data by month, calculating metrics for returned orders and return rates.
+    columns:
+      - name: customer_key
+        description: The unique identifier for the customer.
+
+      - name: region
+        description: The region associated with the customer.
+
+      - name: name
+        description: The customer's full name.
+
+      - name: address
+        description: The customer's address.
+
+      - name: nation
+        description: The nation in which the customer resides.
+
+      - name: phone_number
+        description: The customer's contact phone number.
+
+      - name: account_balance
+        description: The current balance of the customer's account.
+
+      - name: market_segment
+        description: The market segment to which the customer belongs.
+        data_tests:
+          - not_null
+          
+
+      - name: lifetime_value
+        description: The total value accrued from the customer over time.
+
+      - name: is_high_value
+        description: Indicates if the customer is classified as high value.
+
+      - name: is_mid_value
+        description: Indicates if the customer is classified as mid value.
+
+      - name: is_low_value
+        description: Indicates if the customer is classified as low value.
