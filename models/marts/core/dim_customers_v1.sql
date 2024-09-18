@@ -37,8 +37,8 @@ final as (
         customer.account_balance,
         customer.market_segment,
         customer_tier.lifetime_value,
-        customer_tier.tier_name
-        1 as 'my new column'
+        customer_tier.tier_name,
+        '1' as my_col
     from
         customer
         inner join nation
@@ -52,7 +52,7 @@ select
     *
 from
     final
-order by
 where region = 'EUROPE'
 
+order by
     customer_key
