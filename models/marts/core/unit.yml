@@ -1,0 +1,14 @@
+unit_tests:
+  - name: returns_are_either_accepted_or_rejected
+    given:
+      - input: source('tpch_now', 'lineitem')
+        rows:
+          - {l_linenumber: 1, l_returnflag: R}
+          - {l_linenumber: 2, l_returnflag: A}
+          - {l_linenumber: 3, l_returnflag: N}
+    expect:
+      rows:
+        - {line_number: 1, return_flag: "returned", is_return: T}
+        - {line_number: 2, return_flag: "accepted", is_return: F}
+        - {line_number: 3, return_flag: "accepted", is_return: F}
+    model: stg_tpch_line_items
