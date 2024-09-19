@@ -16,7 +16,7 @@ final as (
         name,
         brand,
         type,
-        size,
+        [size],
         container,
         retail_price
     from
