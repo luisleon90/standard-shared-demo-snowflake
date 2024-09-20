@@ -26,6 +26,8 @@ clean-targets:         # directories to be removed by `dbt clean`
     - "dbt_modules"
     - "dbt_packages"
 
+dbt-cloud:
+    project-id: 380673
 
 vars:
   start_date: '1999-01-01'
