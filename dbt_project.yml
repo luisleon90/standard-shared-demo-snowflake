@@ -50,12 +50,22 @@ models:
   analytics:
     staging:
       +materialized: view
-    aggregates:
-      +enabled: false
-
     marts:
+      aggregates:
+        +enabled: false
       core:
         materialized: table
+    demo_examples:
+      python:
+        +enabled: false
+      other:
+        +enabled: false
+
+exposures:
+  analytics:
+    marts:
+      aggregates:
+        +enabled: false
 
 tests:
   analytics:
