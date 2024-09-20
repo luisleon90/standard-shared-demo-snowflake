@@ -18,8 +18,7 @@ from
         'REG AIR',
         'FOB',
         'RAIL',
-        'MAIL',
-        'SHIP',
+      
         'TRUCK'
     )) as p 
 
