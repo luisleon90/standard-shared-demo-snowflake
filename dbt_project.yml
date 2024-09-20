@@ -29,6 +29,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 dbt-cloud:
     project-id: 380673
 
+
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: [athena_utils, dbt_utils]
+  - macro_namespace: dbt_expectations
+    search_order: [athena_utils, dbt_expectations]
+
 vars:
   start_date: '1999-01-01'
   test: 'false' # to trigger runs for unit testing - override in a CLI param in testing job
