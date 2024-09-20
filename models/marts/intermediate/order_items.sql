@@ -9,7 +9,8 @@ line_item as (
 
     select * from {{ ref('stg_tpch_line_items') }}
 
-)
+),
+join_cols as (
 select 
 
     line_item.order_item_key,
@@ -31,28 +32,46 @@ select
     line_item.ship_mode,
     line_item.extended_price,
     line_item.quantity,
-    
-    -- extended_price is actually the line item total,
-    -- so we back out the extended price per item
-    (line_item.extended_price/nullif(line_item.quantity, 0)){{ money() }} as base_price,
     line_item.discount_percentage,
-    (base_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_price,
-
     line_item.extended_price as gross_item_sales_amount,
-    (line_item.extended_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_item_sales_amount,
-    -- We model discounts as negative amounts
-    (-1 * line_item.extended_price * line_item.discount_percentage){{ money() }} as item_discount_amount,
-    line_item.tax_rate,
-    ((gross_item_sales_amount + item_discount_amount) * line_item.tax_rate){{ money() }} as item_tax_amount,
-    (
-        gross_item_sales_amount + 
-        item_discount_amount + 
-        item_tax_amount
-    ){{ money() }} as net_item_sales_amount
-
+    line_item.tax_rate
 from
     orders
 inner join line_item
         on orders.order_key = line_item.order_key
+),
+calc_cols1 as (
+    select
+        *,
+    -- extended_price is actually the line item total,
+    -- so we back out the extended price per item
+    (extended_price/nullif(quantity, 0)) as decimal(16,3)) as base_price,
+
+    -- We model discounts as negative amounts
+    cast((-1 * extended_price * discount_percentage) as decimal(16,3)) as item_discount_amount,
+    cast((extended_price * (1 - discount_percentage)) as decimal(16,3)) as discounted_item_sales_amount
+    from join_cols
+),
+calc_cols2 as (
+    select
+    *,
+    cast((base_price * (1 - discount_percentage)) as decimal(16,3)) as discounted_price,
+    cast(((gross_item_sales_amount + item_discount_amount) * tax_rate) as decimal(16,3)) as item_tax_amount
+    FROM calc_cols1
+),
+calc_cols3 as (
+    select
+    *,
+    cast(
+        (
+        gross_item_sales_amount + 
+        item_discount_amount + 
+        item_tax_amount
+    ) as decimal(16,3)) as net_item_sales_amount
+    from calc_cols2
+)
+select
+    * 
+from calc_cols3
 order by
-    orders.order_date
+    order_date
