@@ -45,7 +45,7 @@ calc_cols1 as (
         *,
     -- extended_price is actually the line item total,
     -- so we back out the extended price per item
-    (extended_price/nullif(quantity, 0)) as decimal(16,3)) as base_price,
+    cast( (extended_price / nullif(quantity, 0)) as decimal(16,3)) as base_price,
 
     -- We model discounts as negative amounts
     cast((-1 * extended_price * discount_percentage) as decimal(16,3)) as item_discount_amount,
