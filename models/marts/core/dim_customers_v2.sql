@@ -34,9 +34,9 @@ final as (
         --- Break the contract again
         -- region.region_key as region_key,
         region.name as region,
-        customer.phone_number,
+        customer.phone_number as phone_num,
         customer.account_balance,
-        customer.market_segment,
+        1,
         customer_flags.lifetime_value,
         customer_flags.is_high_value,
         customer_flags.is_mid_value,
