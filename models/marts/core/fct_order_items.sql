@@ -6,17 +6,19 @@
 }}
 
 with order_item as (
-    
+
     select * from {{ ref('order_items') }}
 
 ),
+
 part_supplier as (
-    
+
     select * from {{ ref('part_suppliers') }}
 
 ),
+
 final as (
-    select 
+    select
         order_item.order_item_key,
         order_item.order_key,
         order_item.order_date,
@@ -26,7 +28,7 @@ final as (
         order_item.order_item_status_code,
         order_item.is_return,
         order_item.line_number,
-        order_item.ship_date,
+
         order_item.commit_date,
         order_item.receipt_date,
         order_item.ship_mode,
@@ -48,11 +50,12 @@ final as (
     from
         order_item
         inner join part_supplier
-            on order_item.part_key = part_supplier.part_key and
-                order_item.supplier_key = part_supplier.supplier_key
+            on
+                order_item.part_key = part_supplier.part_key
+                and order_item.supplier_key = part_supplier.supplier_key
 )
-select 
-    *
+
+select *
 from
     final
 order by

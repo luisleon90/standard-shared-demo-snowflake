@@ -127,65 +127,65 @@ models:
         compare_model: ref("fct_orders")
         compare_expression: sum(net_item_sales_amount)
         group_by: [order_key]
-    description: order items fact table
+    description: The purpose of this model is to provide detailed information on individual order items, including sales amounts, discounts, and tax information. This model is useful for analyzing order item-level details and calculating derived financial metrics.
     columns:
       - name: order_item_key
-        description: '{{ doc("order_item_key") }}'
+        description: a unique identifier for the order item
         data_tests:
           - unique
           - not_null
       - name: order_key
-        description: foreign key for orders
+        description: foreign key referencing the parent order
       - name: order_date
-        description: date of the order
+        description: the date when the order was placed
       - name: customer_key
-        description: foreign key for customers
+        description: foreign key referencing the customer who placed the order
       - name: part_key
-        description: foreign key for part
+        description: foreign key referencing the part involved in the order item
       - name: supplier_key
-        description: foreign key for suppliers
+        description: foreign key referencing the supplier of the part
       - name: order_item_status_code
-        description: status of the order item
-      - name: return_flag
-        description: '{{ doc("return_flag") }}'
+        description: code representing the status of the order item
+      - name: is_return
+        description: flag indicating if the item has been returned
       - name: line_number
-        description: '{{ doc("line_number") }}'
+        description: the line number of the item in the order
       - name: ship_date
-        description: '{{ doc("ship_date") }}'
+        description: the date when the order item was shipped
       - name: commit_date
-        description: '{{ doc("commit_date") }}'
+        description: the date when the order item was committed
       - name: receipt_date
-        description: '{{ doc("receipt_date") }}'
+        description: the date when the order item was received by the customer
       - name: ship_mode
-        description: '{{ doc("ship_mode") }}'
+        description: the mode of shipment for the order item
       - name: supplier_cost
-        description: '{{ doc("cost") }}'
+        description: the cost from the supplier for the part
       - name: base_price
-        description: '{{ doc("base_price") }}'
+        description: the base price of the order item before any discounts
       - name: discount_percentage
-        description: '{{ doc("discount_percentage") }}'
+        description: the percentage of the discount applied to the order item
       - name: discounted_price
-        description: '{{ doc("discounted_price") }}'
+        description: the price of the order item after discounts
       - name: tax_rate
-        description: '{{ doc("tax_rate") }}'
+        description: the tax rate applicable to the order item
       - name: nation_key
-        description: 'Nation key'
+        description: foreign key referencing the nation associated with the supplier
         data_tests:
          - not_null
       - name: order_item_count
-        description: count of order items
+        description: the count of order items
       - name: quantity
-        description: total units
+        description: the total quantity of units ordered
       - name: gross_item_sales_amount
-        description: '{{ doc("gross_item_sales_amount") }}'
+        description: the total sales amount of the order item before discounts and taxes
       - name: discounted_item_sales_amount
-        description: '{{ doc("discounted_item_sales_amount") }}'
+        description: the total sales amount of the order item after discounts but before taxes
       - name: item_discount_amount
-        description: '{{ doc("item_discount_amount") }}'
+        description: the total discount amount applied to the order item
       - name: item_tax_amount
-        description: '{{ doc("item_tax_amount") }}'
+        description: the total tax amount applied to the order item
       - name: net_item_sales_amount
-        description: '{{ doc("net_item_sales_amount") }}'
+        description: the total sales amount of the order item after discounts and taxes
   
   - name: fct_orders
     description: orders fact table
