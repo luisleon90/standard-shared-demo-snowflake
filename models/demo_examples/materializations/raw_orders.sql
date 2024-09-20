@@ -16,8 +16,8 @@ union select
 
 -- -- add a new record
 union select
-    '3' as order_id,
-    '2' as customer_id,
+    3 as order_id,
+    2 as customer_id,
     'completed' as status,
     cast('2018-01-03' as date) as order_date,
     cast('2018-01-04' as date) as modified_at
