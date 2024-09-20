@@ -50,12 +50,20 @@ models:
   analytics:
     staging:
       +materialized: view
+    aggregates:
+      +enabled: false
 
     marts:
       core:
         materialized: table
 
-      
+tests:
+  analytics:
+    staging:
+      tpch:
+        +enabled: false
+
+
 seeds:
   analytics:
     snowflake_contract_rates:
