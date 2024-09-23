@@ -1,0 +1,15 @@
+models:
+  - name: inc_orders
+    description: This model incrementally loads order data from the raw_orders table, ensuring that only new or modified records are included in each run. This is useful for keeping the order data up-to-date without reprocessing the entire dataset.
+    columns:
+      - name: order_id
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: modified_at
+        description: The timestamp when the order was last modified.
+        tests:
+          - not_null
+      - name: other columns
+        description: Other columns from the raw_orders table are included as-is.

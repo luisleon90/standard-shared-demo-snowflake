@@ -6,17 +6,19 @@
 }}
 
 with order_item as (
-    
+
     select * from {{ ref('order_items') }}
 
 ),
+
 part_supplier as (
-    
+
     select * from {{ ref('part_suppliers') }}
 
 ),
+
 final as (
-    select 
+    select
         order_item.order_item_key,
         order_item.order_key,
         order_item.order_date,
@@ -38,7 +40,7 @@ final as (
         order_item.tax_rate,
         part_supplier.nation_key,
         1 as order_item_count,
-        order_item.quantity,
+
         order_item.gross_item_sales_amount,
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
@@ -48,11 +50,12 @@ final as (
     from
         order_item
         inner join part_supplier
-            on order_item.part_key = part_supplier.part_key and
-                order_item.supplier_key = part_supplier.supplier_key
+            on
+                order_item.part_key = part_supplier.part_key
+                and order_item.supplier_key = part_supplier.supplier_key
 )
-select 
-    *
+
+select *
 from
     final
 order by
