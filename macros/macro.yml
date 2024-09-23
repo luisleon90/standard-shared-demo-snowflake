@@ -21,13 +21,6 @@ macros:
         type: NUMBER
         description: Number of lookback days. Defaults to 7.
 
-  - name: money
-    description: A macro to convert a column to consistent precision
-    arguments:
-      - name: col
-        type: INTEGER
-        description: column getting converted to decimal(16,4)
-
   - name: create_udfs
     description: An example of how to create UDFs via macros
 

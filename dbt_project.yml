@@ -26,6 +26,15 @@ clean-targets:         # directories to be removed by `dbt clean`
     - "dbt_modules"
     - "dbt_packages"
 
+dbt-cloud:
+    project-id: 380673
+
+
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: [athena_utils, dbt_utils]
+  - macro_namespace: dbt_expectations
+    search_order: [athena_utils, dbt_expectations]
 
 vars:
   start_date: '1999-01-01'
@@ -41,12 +50,30 @@ models:
   analytics:
     staging:
       +materialized: view
-
     marts:
+      aggregates:
+        +enabled: false
       core:
         materialized: table
+    demo_examples:
+      python:
+        +enabled: false
+      other:
+        +enabled: false
 
-      
+exposures:
+  analytics:
+    marts:
+      aggregates:
+        +enabled: false
+
+tests:
+  analytics:
+    staging:
+      tpch:
+        +enabled: false
+
+
 seeds:
   analytics:
     snowflake_contract_rates:
