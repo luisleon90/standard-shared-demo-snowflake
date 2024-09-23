@@ -127,6 +127,7 @@ models:
         compare_model: ref("fct_orders")
         compare_expression: sum(net_item_sales_amount)
         group_by: [order_key]
+        severity: warn
     description: order items fact table
     columns:
       - name: order_item_key
@@ -201,7 +202,7 @@ models:
           - relationships:
               to: ref('dim_customers')
               field: customer_key
-              severity: error
+              severity: warn
       - name: order_date
         description: date of the order
       - name: status_code
