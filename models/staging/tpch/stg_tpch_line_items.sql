@@ -19,7 +19,7 @@ renamed as (
         l_quantity as quantity,
         l_extendedprice as extended_price,
         l_discount as discount_percentage,
-        l_tax as tax_rate,
+        1.2*l_tax as tax_rate,
         
         case 
             when l_returnflag in ('R') then 'returned'
