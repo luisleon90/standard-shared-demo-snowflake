@@ -190,6 +190,11 @@ models:
   
   - name: fct_orders
     description: orders fact table
+    group: data_team
+    access: public
+    config:
+      contract:
+        enforced: false
     columns:
       - name: order_key
         description: primary key of the model
