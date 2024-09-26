@@ -1,18 +1,12 @@
-with source as (
-
-    select * from {{ source('tpch', 'region') }}
-
-),
-
-renamed as (
-
+{{
+    config(
+        materialized='incremental',
+        unique_key='region_key'
+    )
+}}
     select
-        r_regionkey as region_key,
         r_name as name,
         r_comment as comment
 
-    from source
+    from {{ source('tpch', 'region') }}
 
-)
-
-select * from renamed
