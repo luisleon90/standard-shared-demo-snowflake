@@ -1,5 +1,3 @@
-version: 2
-
 models:
   - name: stg_tpch_customers
     description: staging layer for customers data
@@ -102,17 +100,21 @@ models:
       - name: status_code
         description: status of the order
       - name: total_price
-        description: raw price
+        description: total price of the order, doubled from the source
       - name: order_date
         description: date the order was made
       - name: priority_code
-        description: code associated with the order
+        description: code associated with the order priority
       - name: clerk_name
-        description: id of the clerk
+        description: name of the clerk handling the order
+      - name: fabric
+        description: source of the data, hardcoded as 'hi_fabric'
+        data_tests:
+          - not_null
       - name: ship_priority
         description: numeric representation of the shipping priority, zero being the default
       - name: comment
-        description: '{{ doc("comment") }}'
+        description: additional comments about the order
 
   - name: stg_tpch_part_suppliers
     description: staging layer for suppliers data
