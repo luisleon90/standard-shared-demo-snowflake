@@ -4,7 +4,7 @@ with source as (
 
 ),
 
--- dummy change 2
+-- dummy change
 
 renamed as (
 
