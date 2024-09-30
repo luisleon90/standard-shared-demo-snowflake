@@ -12,7 +12,7 @@ line_item as (
 )
 select 
 
-    line_item.order_item_key,
+    line_item.order_item_key as order_item_keys,
     orders.order_key,
     orders.customer_key,
     line_item.part_key,
