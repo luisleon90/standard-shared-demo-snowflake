@@ -54,6 +54,6 @@ select
     *
 from
     final
-where region = 'EUROPE'
+-- where region = 'EUROPE'
 order by
     customer_key
