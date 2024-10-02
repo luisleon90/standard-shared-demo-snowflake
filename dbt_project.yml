@@ -2,7 +2,7 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good project name should reflect your organization's
 # name or the intended use of these models
-name: 'analytics'
+name: 'analytics_athena'
 version: '1.0.0'
 config-version: 2
 
@@ -47,7 +47,7 @@ vars:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
-  analytics:
+  analytics_athena:
     staging:
       +materialized: view
     marts:
@@ -62,13 +62,13 @@ models:
         +enabled: false
 
 exposures:
-  analytics:
+  analytics_athena:
     marts:
       aggregates:
         +enabled: false
 
 tests:
-  analytics:
+  analytics_athena:
     staging:
       tpch:
         +enabled: false
