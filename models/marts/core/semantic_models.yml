@@ -74,7 +74,6 @@ semantic_models:
             when account_balance < 7500 then 'Medium'
             else 'High'
           end
-
       - name: nation
         description: The nation the customer belongs to
         type: categorical
