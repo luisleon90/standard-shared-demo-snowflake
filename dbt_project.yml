@@ -55,6 +55,9 @@ models:
         +enabled: false
       core:
         materialized: table
+        table_type: iceberg
+        format: parquet
+
     demo_examples:
       python:
         +enabled: false
@@ -83,3 +86,6 @@ seeds:
 
 snapshots:
   +target_schema: snapshots_dev
+
+flags:
+  enable_iceberg_materializations: True

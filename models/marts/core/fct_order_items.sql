@@ -1,6 +1,8 @@
 {{
     config(
         materialized = 'table',
+        table_type = 'iceberg',
+        format = 'parquet',
         tags = ['finance']
     )
 }}
