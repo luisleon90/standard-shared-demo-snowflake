@@ -71,14 +71,15 @@ WITH order_items AS (
 ), aggregate_1 AS (
   SELECT
     ORDER_KEY AS ORDER_KEY,
+    returned_order_flg AS returned_order_flg,
     SUM(GROSS_ITEM_SALES_AMOUNT) AS sum_GROSS_ITEM_SALES_AMOUNT,
     SUM(ITEM_DISCOUNT_AMOUNT) AS sum_ITEM_DISCOUNT_AMOUNT,
     SUM(ITEM_TAX_AMOUNT) AS sum_ITEM_TAX_AMOUNT,
-    SUM(NET_ITEM_SALES_AMOUNT) AS sum_NET_ITEM_SALES_AMOUNT,
-    SUM(returned_order_flg) AS sum_returned_order_flg
+    SUM(NET_ITEM_SALES_AMOUNT) AS sum_NET_ITEM_SALES_AMOUNT
   FROM formula_1
   GROUP BY
-    1
+    1,
+    2
 ), join_1 AS (
   SELECT
     stg_tpch_orders.ORDER_KEY,
