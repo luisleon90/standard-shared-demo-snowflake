@@ -6,7 +6,7 @@
 }}
 
 with orders as (
-    
+    -- test
     select * from {{ ref('stg_tpch_orders') }} 
 
 ),
