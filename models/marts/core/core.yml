@@ -1,14 +1,14 @@
 version: 2
 
 groups:
-  - name: data_team
+  - name: data_team_and_dave
     owner:
       name: Data Team, Dave
       email: data@acme.co, dave@acme.co
 
 models:
   - name: dim_customers
-    group: data_team
+    group: data_team_and_dave
     access: public
     config:
       contract:
