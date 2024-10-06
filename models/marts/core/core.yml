@@ -3,8 +3,8 @@ version: 2
 groups:
   - name: data_team
     owner:
-      name: Data Team
-      email: data@acme.co
+      name: Data Team, Dave
+      email: data@acme.co, dave@acme.co
 
 models:
   - name: dim_customers
