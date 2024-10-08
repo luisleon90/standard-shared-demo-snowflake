@@ -21,7 +21,7 @@ with customer as (
     select
     
         customer.customer_key,
-        coalesce(sum(orders.total_price),0) as lifetime_value,
+        coalesce(sum(.9 * orders.total_price),0)  as lifetime_value,
         iff(lifetime_value > 3000000, 'Y', 'N') as is_high_value,
         iff(lifetime_value between 1000000 and 2999999, 'Y', 'N') as is_mid_value,
         iff(lifetime_value between 0 and 999999, 'Y','N') as is_low_value
