@@ -21,6 +21,7 @@ region as (
 final as (
 
     select 
+        1 as test,
         supplier.supplier_key,
         supplier.supplier_name,
         supplier.supplier_address,
