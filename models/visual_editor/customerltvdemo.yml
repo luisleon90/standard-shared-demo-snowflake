@@ -1,0 +1,36 @@
+models:
+  - name: customerltv-demo
+    description: This model aggregates customer lifetime value and tier information by joining order data with customer tier data, providing insights into customer value segmentation.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+      - name: order_date
+        description: The date when the order was placed.
+      - name: order_time
+        description: The time when the order was placed.
+      - name: customer_key
+        description: A unique identifier for each customer.
+      - name: status_code
+        description: The status of the order.
+      - name: priority_code
+        description: The priority level of the order.
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+      - name: ship_priority
+        description: The shipping priority of the order.
+      - name: order_count
+        description: The total number of orders placed by the customer.
+      - name: return_count
+        description: The total number of orders returned by the customer.
+      - name: gross_item_sales_amount
+        description: The total gross sales amount for the items in the order.
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+      - name: net_item_sales_amount
+        description: The total net sales amount for the items in the order after discounts and taxes.
+      - name: lifetime_value
+        description: The total lifetime value of the customer.
+      - name: tier_name
+        description: The tier classification of the customer based on their lifetime value.
