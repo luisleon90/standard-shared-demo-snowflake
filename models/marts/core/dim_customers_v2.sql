@@ -10,6 +10,7 @@ with customer as (
     select * from {{ ref('stg_tpch_customers') }}
 
 ),
+-- changes
 nation as (
 
     select * from {{ ref('stg_tpch_nations') }}
