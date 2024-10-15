@@ -27,12 +27,14 @@ clean-targets:         # directories to be removed by `dbt clean`
     - "dbt_packages"
 
 on-run-start:
-  - "alter warehouse transforming set warehouse_size=small;"
   # - '{{create_udfs()}}' # comment / uncomment this line to build UDFs called in the create_udfs macro
 
 on-run-end:
+<<<<<<< HEAD
   - "alter warehouse transforming set warehouse_size=xsmall;"
   #- "{{ grant_all_on_schemas(schemas, 'transformer') }}"
+=======
+>>>>>>> a2dff8b2643987f58820b18853ad1ffc9e2f5a5f
 
 vars:
   start_date: '1999-01-01'
@@ -58,8 +60,9 @@ models:
 
     marts:
       core:
-        materialized: table
-
+        +materialized: table
+        +grants:  
+          select: ['dashboard_user']
       
 seeds:
   analytics:
