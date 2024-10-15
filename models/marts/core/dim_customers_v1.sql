@@ -10,22 +10,24 @@ with customer as (
     select * from {{ ref('stg_tpch_customers') }}
 
 ),
+
 nation as (
 
     select * from {{ ref('stg_tpch_nations') }}
 ),
+
 region as (
 
     select * from {{ ref('stg_tpch_regions') }}
 
 ),
-customer_tier as (
-  
-    select * from {{ ref('customer_tier') }}
 
+customer_tier as (
+    select * from  {{ ref('customer_tier') }}
 ),
+
 final as (
-    select 
+    select
         customer.customer_key,
         customer.name,
         customer.address,
@@ -47,8 +49,8 @@ final as (
         left join customer_tier
             on customer.customer_key = customer_tier.customer_key
 )
-select 
-    *
+
+select *
 from
     final
 order by

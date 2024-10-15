@@ -13,7 +13,7 @@ models:
     config:
       contract:
         enforced: true
-    description: Customer dimensions table
+    description: This model provides a comprehensive view of customer data, integrating information from various sources to offer insights into customer demographics, geographic distribution, and value segmentation.
     columns:
       - name: customer_key
         data_type: int
@@ -23,44 +23,44 @@ models:
           - not_null
       - name: region
         data_type: varchar(25)
-        description: region name
+        description: Name of the region associated with the customer
         data_tests:
           - accepted_values:
               values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
               severity: warn
       - name: name
         data_type: varchar(25)
-        description: customer id
+        description: Name of the customer
       - name: address
         data_type: varchar(40)
-        description: address of the customer
+        description: Address of the customer
       - name: nation
         data_type: varchar(25)
-        description: nation name
+        description: Name of the nation associated with the customer
       - name: phone_number
         data_type: varchar(15)
-        description: phone number of the customer
+        description: Phone number of the customer
       - name: account_balance
         data_type: number(38,0)
-        description: '{{ doc("account_balance") }}'
+        description: Current balance of the customer's account
       - name: market_segment
         data_type: varchar(10)
-        description: market segment of the customer
+        description: Market segment classification of the customer
       - name: lifetime_value
-        data_type: int
-        description: lifetime value for the customer
+        data_type: number(38,0)
+        description: Estimated lifetime value of the customer
       - name: tier_name
-        data_type: string
-        description: tier of the customer
+        data_type: varchar(10)
+        description: Tier classification of the customer based on value
       - name: is_high_value
         data_type: varchar(1)
-        description: high revenue account
+        description: Indicator if the customer is classified as high value
       - name: is_mid_value
         data_type: varchar(1)
-        description: mid revenue account
+        description: Indicator if the customer is classified as mid value
       - name: is_low_value
         data_type: varchar(1)
-        description: low revenue account
+        description: Indicator if the customer is classified as low value
     versions:
       - v: 1
         columns:
