@@ -90,7 +90,7 @@ models:
         description: additional commentary             
  
   - name: stg_tpch_orders
-    description: staging layer for orders data
+    description: staging layer for orders data, transforming raw order data into a structured format for analysis. it includes adjustments to total price based on order status.
     columns:
       - name: order_key
         description: primary key of the model
@@ -102,13 +102,15 @@ models:
       - name: status_code
         description: status of the order
       - name: total_price
-        description: raw price
+        description: adjusted total price based on order status
       - name: order_date
         description: date the order was made
+      - name: order_time
+        description: time the order was placed
       - name: priority_code
-        description: code associated with the order
+        description: code associated with the order's priority
       - name: clerk_name
-        description: id of the clerk
+        description: name of the clerk handling the order
       - name: ship_priority
         description: numeric representation of the shipping priority, zero being the default
       - name: comment
