@@ -34,7 +34,7 @@ final as (
 
         orders.order_key, 
         orders.order_date,
-        orders.order_time,
+        case orders.status_code when '0' THEN 'Completed' WHEN 'F' then 'Returned' when 'P' then 'Pending' END as status_description,
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
