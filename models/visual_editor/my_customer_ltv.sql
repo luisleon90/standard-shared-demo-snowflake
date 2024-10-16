@@ -57,8 +57,7 @@ WITH fct_orders AS (
     order_date,
     order_key,
     net_item_sales_amount,
-    return_count,
-    COALESCE(clerk_name, '') AS clerk_name
+    return_count
   FROM join_1
 ), order_1 AS (
   SELECT

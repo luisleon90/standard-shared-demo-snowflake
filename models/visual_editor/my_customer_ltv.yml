@@ -1,0 +1,63 @@
+models:
+  - name: my_customer_ltv
+    description: This model integrates customer lifetime value data with order details to provide insights into customer purchasing behavior and value segmentation. It helps in understanding the relationship between customer tiers and their order patterns, including sales amounts and discounts.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+        tests:
+          - not_null
+      - name: order_time
+        description: The time when the order was placed.
+        tests:
+          - not_null
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+      - name: status_code
+        description: The status of the order, indicating its current state in the processing cycle.
+        tests:
+          - not_null
+      - name: priority_code
+        description: The priority level assigned to the order, which may affect processing speed.
+        tests:
+          - not_null
+      - name: clerk_name
+        description: The name of the clerk who processed the order, if available.
+      - name: ship_priority
+        description: The shipping priority assigned to the order, influencing delivery speed.
+      - name: order_count
+        description: The total number of items included in the order.
+        tests:
+          - not_null
+      - name: return_count
+        description: The number of items returned from the order.
+      - name: gross_item_sales_amount
+        description: The total sales amount before discounts and taxes.
+        tests:
+          - not_null
+      - name: item_discount_amount
+        description: The total discount amount applied to the items in the order.
+      - name: item_tax_amount
+        description: The total tax amount applied to the items in the order.
+      - name: net_item_sales_amount
+        description: The total sales amount after discounts and taxes.
+        tests:
+          - not_null
+      - name: lifetime_value
+        description: The estimated total value a customer brings over their lifetime.
+        tests:
+          - not_null
+      - name: tier_name
+        description: The name of the customer tier, indicating their value segment.
+        tests:
+          - not_null
+      - name: customer_key_1
+        description: A duplicate of the customer key used for joining tables.
+        tests:
+          - not_null
