@@ -1,4 +1,8 @@
-
+{{
+    config(
+        materialized='incremental'
+    )
+}}
 
 with source as (
 
@@ -14,7 +18,7 @@ with source as (
         c_nationkey as nation_key,
         c_phone as phone_number,
         c_acctbal as account_balance,
-        c_mktsegment as market_segment,
+        c_mktsegment as market_segment_2,
         c_comment as comment
 
     from source
