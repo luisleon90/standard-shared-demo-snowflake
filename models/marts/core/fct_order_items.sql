@@ -31,19 +31,7 @@ final as (
         order_item.receipt_date,
         order_item.ship_mode,
         part_supplier.cost as supplier_cost,
-        {# ps.retail_price, #}
-        order_item.base_price,
-        order_item.discount_percentage,
-        order_item.discounted_price,
-        order_item.tax_rate,
-        part_supplier.nation_key,
-        1 as order_item_count,
-        order_item.quantity,
-        order_item.gross_item_sales_amount,
-        order_item.discounted_item_sales_amount,
-        order_item.item_discount_amount,
-        order_item.item_tax_amount,
-        order_item.net_item_sales_amount
+
 
     from
         order_item
