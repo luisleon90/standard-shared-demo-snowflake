@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'table',
-    pre_hook="ALTER SESSION SET QUERY_TAG = 'bani_table';",
+    pre_hook="ALTER SESSION SET QUERY_TAG = 'table';",
     post_hook="ALTER SESSION UNSET QUERY_TAG;",
 ) }}
 

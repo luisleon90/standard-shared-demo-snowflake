@@ -3,9 +3,8 @@
 {{ config(
     materialized = 'incremental',
     unique_key='order_item_key',
-    pre_hook="ALTER SESSION SET QUERY_TAG = 'bani_incremental';",
+    pre_hook="ALTER SESSION SET QUERY_TAG = 'analyse_incremental';",
     post_hook="ALTER SESSION UNSET QUERY_TAG;",
-    tags = ['finance']
 ) }}
 
 select * from {{ ref('fct_order_items') }}
