@@ -171,3 +171,22 @@ models:
         description: '{{ doc("item_tax_amount") }}'
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
+
+exposures:
+
+  - name: business_pulse_dashboard
+    label: 
+    type: dashboard
+    maturity: low
+    url: https://app.fabric.microsoft.com/groups/c21b482a-f215-4baa-8a3e-ab16db4932d1/reports/2de4dbcf-f2a5-4c1d-807a-359de991da44/556df81fc10609d032a0?experience=data-warehouse
+    description: >
+      Did someone say "exponential growth"?
+
+    depends_on:
+      - ref('fct_orders')
+      - ref('dim_customers')
+      - ref('fct_order_items')
+      
+    owner:
+      name: Callum McData
+      email: data@jaffleshop.com
