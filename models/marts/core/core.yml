@@ -119,6 +119,8 @@ models:
  
   - name: fct_order_items
     group: data_team
+    config:
+      event_time: order_date
     access: public
     data_tests:
     - dbt_expectations.expect_table_aggregation_to_equal_other_table:
