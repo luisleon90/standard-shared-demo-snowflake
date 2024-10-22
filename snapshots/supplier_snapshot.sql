@@ -1,4 +1,4 @@
-{% snapshot suppliers_snapshot %}
+{% snapshot suppliers %}
     {{
         config(
             unique_key='supplier_key',
