@@ -15,6 +15,8 @@ part_supplier as (
     select * from {{ ref('part_suppliers') }}
 
 ),
+
+-- changes
 final as (
     select 
         order_item.order_item_key,
