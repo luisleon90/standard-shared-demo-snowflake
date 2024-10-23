@@ -6,7 +6,7 @@
     event_time='order_date',
     begin='2018-03-22',
     batch_size='day',
-    pre_hook="ALTER SESSION SET QUERY_TAG = 'mp24_batch';",
+    pre_hook="ALTER SESSION SET QUERY_TAG = 'mp11_batch';",
     post_hook="ALTER SESSION UNSET QUERY_TAG;",
     lookback = 4,
 ) }}
