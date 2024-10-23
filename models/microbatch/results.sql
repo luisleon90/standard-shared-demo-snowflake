@@ -7,6 +7,6 @@ FROM
     SNOWFLAKE.ACCOUNT_USAGE.QUERY_HISTORY
 WHERE 
     START_TIME > DATEADD(minutes, -100, CURRENT_TIMESTAMP())
-    AND QUERY_TAG like '%analyse%'
+    AND QUERY_TAG like '%meetup_paris%'
 GROUP BY 
     1

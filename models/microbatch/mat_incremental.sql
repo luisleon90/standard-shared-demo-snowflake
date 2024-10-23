@@ -1,9 +1,9 @@
--- models/fact_order_items_incremental.sql
+
 
 {{ config(
     materialized = 'incremental',
     unique_key='order_item_key',
-    pre_hook="ALTER SESSION SET QUERY_TAG = 'analyse_incremental';",
+    pre_hook="ALTER SESSION SET QUERY_TAG = 'meetup_paris';",
     post_hook="ALTER SESSION UNSET QUERY_TAG;",
 ) }}
 
