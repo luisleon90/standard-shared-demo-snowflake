@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'incremental',
     unique_key='order_item_key',
-    pre_hook="ALTER SESSION SET QUERY_TAG = 'mp_inc';",
+    pre_hook="ALTER SESSION SET QUERY_TAG = 'mp24_inc';",
     post_hook="ALTER SESSION UNSET QUERY_TAG;",
 ) }}
 
