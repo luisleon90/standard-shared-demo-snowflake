@@ -6,3 +6,6 @@
       strategy: timestamp
       updated_at: modified_at
       invalidate_hard_deletes: true
+      snapshot_meta_column_names:
+        dbt_valid_from: start_date
+        dbt_valid_to: end_date
