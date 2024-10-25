@@ -74,7 +74,7 @@ models:
     latest_version: 2
     
   - name: dim_parts
-    description: Parts dimensions table
+    description: This model provides a detailed view of parts, including their key attributes such as manufacturer, brand, type, and pricing, which are essential for inventory and supply chain management.
     columns:
       - name: part_key
         description: primary key of the model
