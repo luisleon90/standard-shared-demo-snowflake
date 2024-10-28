@@ -93,26 +93,28 @@ models:
     description: staging layer for orders data
     columns:
       - name: order_key
-        description: primary key of the model
+        description: unique identifier for each order
         data_tests:
           - unique
           - not_null
       - name: customer_key
-        description: foreign key to stg_tpch_customers
+        description: identifier linking to the customer who placed the order
       - name: status_code
-        description: status of the order
+        description: current status of the order
       - name: total_price
-        description: raw price
+        description: total monetary value of the order
       - name: order_date
-        description: date the order was made
+        description: date when the order was placed
+      - name: order_time
+        description: time when the order was placed
       - name: priority_code
-        description: code associated with the order
+        description: code indicating the priority level of the order
       - name: clerk_name
-        description: id of the clerk
+        description: name of the clerk handling the order
       - name: ship_priority
-        description: numeric representation of the shipping priority, zero being the default
+        description: priority level for shipping the order
       - name: comment
-        description: '{{ doc("comment") }}'
+        description: additional comments or notes about the order
 
   - name: stg_tpch_part_suppliers
     description: staging layer for suppliers data
