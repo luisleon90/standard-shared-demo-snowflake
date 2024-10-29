@@ -13,7 +13,7 @@ renamed as (
         p_mfgr as manufacturer,
         p_brand as brand,
         p_type as type,
-        p_size as size,
+        1 as size,
         p_container as container,
         p_retailprice as retail_price,
         p_comment as comment
