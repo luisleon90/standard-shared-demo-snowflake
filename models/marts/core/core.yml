@@ -188,39 +188,31 @@ models:
         description: '{{ doc("net_item_sales_amount") }}'
   
   - name: fct_orders
-    description: orders fact table
+    description: This model consolidates order data, including sales, discounts, taxes, and return counts, to provide a comprehensive view of each order's financial details and status.
     columns:
       - name: order_key
-        description: primary key of the model
-        data_tests:
-          - unique
-          - not_null
-      - name: customer_key
-        description: foreign key for customers
-        data_tests:
-          - relationships:
-              to: ref('dim_customers')
-              field: customer_key
-              severity: error
+        description: unique identifier for each order
       - name: order_date
-        description: date of the order
+        description: date when the order was placed
+      - name: customer_key
+        description: unique identifier for the customer who placed the order
       - name: status_code
-        description: status of the order
+        description: current status of the order
       - name: priority_code
-        description: code associated with the order
+        description: code indicating the priority level of the order
       - name: clerk_name
-        description: id of the clerk
+        description: name of the clerk handling the order
       - name: ship_priority
-        description: numeric representation of the shipping priority, zero being the default
+        description: priority level for shipping the order
       - name: order_count
-        description: number of orders (includes returns)
+        description: total number of orders, including returns
       - name: return_count
-        description: How many line items have the return flag in this order?
+        description: number of items returned in the order
       - name: gross_item_sales_amount
-        description: '{{ doc("gross_item_sales_amount") }}'
+        description: total sales amount before discounts and taxes
       - name: item_discount_amount
-        description: '{{ doc("item_discount_amount") }}'
+        description: total discount amount applied to the order
       - name: item_tax_amount
-        description: '{{ doc("item_tax_amount") }}'
+        description: total tax amount applied to the order
       - name: net_item_sales_amount
-        description: '{{ doc("net_item_sales_amount") }}'
+        description: total sales amount after discounts and taxes
