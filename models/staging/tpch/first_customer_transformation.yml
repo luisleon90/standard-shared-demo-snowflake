@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: first_customer_transformation
+    description: Clean up some customer data and create new customer table
+    columns:
+      - name: kundnummer
+        data_tests:
+          - unique
+          - not_null
+      - name: namn
+        tests:
+          - not_null
+      - name: address
+        tests:
+          - not_null
