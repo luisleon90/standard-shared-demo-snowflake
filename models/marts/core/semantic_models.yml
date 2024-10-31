@@ -21,10 +21,10 @@ semantic_models:
     dimensions:
       - name: order_time_day
         type: time
-        expr: order_time_day_
+        expr: order_time_day
         is_partition: True
         type_params:
-          time_granularity: day
+          time_granularity: hour
       
       - name: order_status_code
         description: Indicates the status of the order
