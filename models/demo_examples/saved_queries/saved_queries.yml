@@ -9,10 +9,10 @@ saved_queries:
       metrics:
         - total_revenue
       group_by:
-        - TimeDimension('customer_order__order_time_day')
+        - TimeDimension('metric_time')
       where:
-        - "{{ TimeDimension('customer_order__order_time_day') }} <= current_timestamp"
-        - "{{ TimeDimension('customer_order__order_time_day') }} >= '2018-01-01'"
+        - "{{ TimeDimension('metric_time') }} <= current_timestamp"
+        - "{{ TimeDimension('metric_time') }} >= '2018-01-01'"
     exports:
       - name: orders
         config:

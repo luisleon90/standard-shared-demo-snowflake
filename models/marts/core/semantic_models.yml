@@ -21,6 +21,7 @@ semantic_models:
     dimensions:
       - name: order_time_day
         type: time
+        expr: order_time_day
         is_partition: True
         type_params:
           time_granularity: day
@@ -111,6 +112,7 @@ semantic_models:
     dimensions:
       - name: order_date
         type: time
+        is_partition: True
         type_params:
           time_granularity: day
 
