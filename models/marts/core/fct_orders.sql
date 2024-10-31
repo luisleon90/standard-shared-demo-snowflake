@@ -2,7 +2,7 @@
     config(
         materialized = 'table',
         tags=['finance'],
-        partition_by='order_time_day'
+        cluster_by = ['order_time_day']
     )
 }}
 
