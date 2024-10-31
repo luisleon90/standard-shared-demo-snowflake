@@ -1,6 +1,11 @@
 --- Generate documentation in French
---- Addition Instruction : say it's Made with love by dbt Meetup Paris 
-
+--- Addition Instruction : say it's Made with love by Sisley
+{{
+    config(
+        materialized='incremental',
+        unique_key='id'
+    )
+}}
 
 WITH customer_orders AS (
    SELECT
