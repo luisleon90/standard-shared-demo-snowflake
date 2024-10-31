@@ -17,5 +17,5 @@ saved_queries:
       - name: orders
         config:
           alias: orders
-          export_as: table
+          export_as: view
           schema: dbt_mwinkler
