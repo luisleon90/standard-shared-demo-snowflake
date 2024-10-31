@@ -8,11 +8,6 @@ saved_queries:
     query_params:
       metrics:
         - total_revenue
-      # group_by:
-      #   - "Dimension('customer__region')"
-      where:
-        - "{{ Dimension('orders__order_time', 'DAY') }} <= now()"
-        - "{{ Dimension('orders__order_time', 'DAY') }} >= '2023-01-01'"
     exports:
       - name: orders
         config:
