@@ -1,7 +1,8 @@
 {{
     config(
         materialized = 'table',
-        tags=['finance']
+        tags=['finance'],
+        partition_by='order_time_day'
     )
 }}
 
@@ -35,6 +36,7 @@ final as (
         orders.order_key, 
         orders.order_date,
         orders.order_time,
+        date_trunc(orders.order_time, 'day') as order_time_day,
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
