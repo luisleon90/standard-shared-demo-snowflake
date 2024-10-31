@@ -23,7 +23,7 @@ semantic_models:
         type: time
         is_partition: True
         type_params:
-          time_granularity: hour
+          time_granularity: day
       
       - name: order_status_code
         description: Indicates the status of the order
