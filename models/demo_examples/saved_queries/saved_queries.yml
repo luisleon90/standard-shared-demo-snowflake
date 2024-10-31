@@ -8,6 +8,8 @@ saved_queries:
     query_params:
       metrics:
         - total_revenue
+      group_by:
+        - TimeDimension('customer_order__order_time_day')
       where:
         - "{{ TimeDimension('customer_order__order_time_day') }} <= current_timestamp"
         - "{{ TimeDimension('customer_order__order_time_day') }} >= '2018-01-01'"
