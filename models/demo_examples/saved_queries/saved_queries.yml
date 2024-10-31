@@ -9,8 +9,8 @@ saved_queries:
       metrics:
         - total_revenue
       where:
-        - "{{ TimeDimension('orders__order_time', 'DAY') }} <= now()"
-        - "{{ TimeDimension('orders__order_time', 'DAY') }} >= '2023-01-01'"
+        - "{{ TimeDimension('customer_order__order_time', 'hour') }} <= now()"
+        - "{{ TimeDimension('customer_order__order_time', 'hour')) }} >= '2023-01-01'"
     exports:
       - name: orders
         config:
