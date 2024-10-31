@@ -21,6 +21,7 @@ semantic_models:
     dimensions:
       - name: order_time
         type: time
+        is_partition: True
         type_params:
           time_granularity: hour
       
