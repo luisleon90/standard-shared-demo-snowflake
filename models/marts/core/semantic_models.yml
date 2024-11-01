@@ -86,6 +86,12 @@ semantic_models:
         description: The region the customer belongs to
         type: categorical
         expr: region
+      
+      # make semantic layer aware of another dimension from the dim_customers model
+      - name: tier
+        description: The customer tier (1-4) the customer belongs to
+        type: categorical
+        expr: tier_name
   
   - name: order_items
     description: |
