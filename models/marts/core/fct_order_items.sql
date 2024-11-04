@@ -41,8 +41,7 @@ final as (
         order_item.quantity,
         order_item.gross_item_sales_amount,
         order_item.discounted_item_sales_amount,
-        order_item.item_discount_amount,
-        order_item.item_tax_amount
+        order_item.item_discount_amount
 
     from
         order_item
