@@ -1,0 +1,48 @@
+models:
+  - name: orders_by_nation
+    description: This model provides a comprehensive view of orders by integrating customer demographic information such as nation, region, and market segment with order details. It is useful for analyzing order distribution and customer segmentation across different geographical and market segments.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        tests:
+          - not_null
+          - unique
+          
+      - name: order_date
+        description: The date on which the order was placed.
+      - name: order_time
+        description: The exact timestamp when the order was placed.
+      - name: customer_key
+        description: A unique identifier for each customer.
+        tests:
+          - not_null
+          
+      - name: status_code
+        description: The current status of the order.
+        tests:
+          - not_null
+          
+      - name: priority_code
+        description: The priority level assigned to the order.
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+      - name: ship_priority
+        description: The shipping priority level for the order.
+      - name: order_count
+        description: The total number of items in the order.
+      - name: return_count
+        description: The number of items returned from the order.
+      - name: gross_item_sales_amount
+        description: The total sales amount before discounts and taxes.
+      - name: item_discount_amount
+        description: The total discount amount applied to the items.
+      - name: item_tax_amount
+        description: The total tax amount applied to the items.
+      - name: net_item_sales_amount
+        description: The total sales amount after discounts and taxes.
+      - name: nation
+        description: The nation associated with the customer.
+      - name: region
+        description: The region associated with the customer.
+      - name: market_segment
+        description: The market segment associated with the customer.
