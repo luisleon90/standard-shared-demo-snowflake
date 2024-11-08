@@ -1,0 +1,10 @@
+models:
+  - name: orders_table
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: full_name
+        data_tests:
+          - not_null
