@@ -1,0 +1,25 @@
+models:
+  - name: stg_nrt__stream_transactions
+    description: This model extracts and prepares streaming transaction data from the 'nrt' source, providing a structured view of transactions for further analysis.
+    columns:
+      - name: transaction_id
+        description: A unique identifier for each transaction.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: The identifier for the customer who made the transaction.
+        data_tests:
+          - not_null
+      - name: transaction_timestamp
+        description: The date and time when the transaction occurred.
+        data_tests:
+          - not_null
+      - name: amount
+        description: The total amount of the transaction.
+        data_tests:
+          - not_null
+      - name: product_category
+        description: The category of the product involved in the transaction.
+        data_tests:
+          - not_null

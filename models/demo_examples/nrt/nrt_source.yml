@@ -1,0 +1,6 @@
+sources:
+  - name: nrt
+    database: analytics
+    schema: raw
+    tables:
+      - name: stream_transactions
