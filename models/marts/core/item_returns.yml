@@ -1,0 +1,20 @@
+models:
+  - name: item_returns
+    description: This model provides a summary of returned items, including details about the manufacturer, part name, order date, and the count of returns. It is useful for analyzing return patterns and understanding product performance.
+    columns:
+      - name: manufacturer
+        description: The manufacturer of the returned part.
+        data_tests:
+          - not_null
+      - name: name
+        description: The name of the returned part.
+        data_tests:
+          - not_null
+      - name: order_date
+        description: The date on which the order was placed and subsequently returned.
+        data_tests:
+          - not_null
+      - name: return_count
+        description: The number of times the item was returned on the given order date.
+        data_tests:
+          - not_null
