@@ -1,4 +1,4 @@
- snapshots:
+snapshots:
   - name: orders_snapshot
     relation: ref('raw_orders')
     config:
