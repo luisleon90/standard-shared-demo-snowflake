@@ -57,3 +57,12 @@ from
     final
 order by
     customer_key
+
+{% if execute %}
+    {{ log("IDENTIFIER: "~ this.identifier, info=True) }}
+    {{ log("NAME: "~ this.name, info=True) }}
+    {{ log("DATABASE: "~ this.database, info=True) }}
+    {{ log("SCHEMA: "~ this.schema, info=True) }}
+
+{% endif %}
+
