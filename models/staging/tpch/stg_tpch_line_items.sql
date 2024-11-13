@@ -26,7 +26,7 @@ renamed as (
             when l_returnflag in ('A') then 'accepted'
             when l_returnflag in ('N') then 'negated'
             else 'unknown'
-        end as return_flag, 
+        end as return_flag,  
 
         case 
             when return_flag = 'accepted' then false
