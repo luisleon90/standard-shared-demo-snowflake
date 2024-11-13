@@ -1,0 +1,12 @@
+models:
+  - name: new_model_testl
+    description: This model aggregates the total net sales by month from the order items data.
+    columns:
+      - name: month
+        description: The month for which the sales data is aggregated, truncated to the first day of the month.
+        data_tests:
+          - not_null
+      - name: total_net_sales
+        description: The total net sales amount for the month, calculated by summing the net item sales amounts.
+        data_tests:
+          - not_null
