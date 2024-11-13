@@ -1,0 +1,12 @@
+models:
+  - name: cummins_new_model
+    description: This model aggregates total net sales by month, providing a monthly summary of sales performance.
+    columns:
+      - name: month
+        description: The month for which the sales data is aggregated, truncated to the first day of the month.
+        data_tests:
+          - not_null
+      - name: total_net_sales
+        description: The total net sales amount for the month, calculated by summing up the net item sales amounts.
+        data_tests:
+          - not_null
