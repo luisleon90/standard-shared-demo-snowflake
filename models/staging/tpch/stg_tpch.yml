@@ -1,6 +1,31 @@
 version: 2
 
 models:
+  - name: stg_null_order_ex
+    config:
+      contract:
+        enforced: true
+    description: show example of null order_id load
+    columns:
+      - name: order_id
+        data_type: integer
+        description: hello
+        constraints:
+          - type: not_null
+          - type: primary_key # not enforced  -- will warn & include
+          - type: check       # not supported -- will warn & skip
+            expression: "id > 0"
+        tests:
+          - unique  
+      - name: customer_id
+        data_type: int
+      - name: status
+        data_type: string
+      - name: order_date
+        data_type: date
+      - name: modified_at
+        data_type: date
+
   - name: stg_tpch_customers
     description: staging layer for customers data
     columns:
