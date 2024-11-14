@@ -1,0 +1,22 @@
+models:
+  - name: demo
+    columns:
+      - name: CUSTOMER_KEY
+        data_tests:
+          - unique
+          - not_null
+      - name: REGION
+        data_tests:
+          - not_null
+      - name: NAME
+        data_tests:
+          - not_null
+      - name: ADDRESS
+      - name: NATION
+      - name: PHONE_NUMBER
+      - name: ACCOUNT_BALANCE
+      - name: MARKET_SEGMENT
+      - name: LIFETIME_VALUE
+      - name: IS_HIGH_VALUE
+      - name: IS_MID_VALUE
+      - name: IS_LOW_VALUE
