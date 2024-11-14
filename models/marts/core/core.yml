@@ -216,6 +216,11 @@ models:
         description: number of orders (includes returns)
       - name: return_count
         description: How many line items have the return flag in this order?
+        tests:
+          - dbt_expectations.expect_column_mean_to_be_between:
+              min_value: 0 # (Optional)
+              max_value: 100 # (Optional)
+              group_by: [status_code] # (Optional)
       - name: gross_item_sales_amount
         description: '{{ doc("gross_item_sales_amount") }}'
       - name: item_discount_amount
