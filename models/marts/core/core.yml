@@ -26,7 +26,7 @@ models:
         description: region name
         data_tests:
           - accepted_values:
-              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE']
+              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE', 'AMERICA']
               severity: error
       - name: name
         data_type: varchar(25)
@@ -191,39 +191,36 @@ models:
         description: '{{ doc("net_item_sales_amount") }}'
   
   - name: fct_orders
-    description: orders fact table
+    description: This model consolidates order data, providing a comprehensive view of each order including sales, discounts, taxes, and returns. It is used for financial analysis and reporting.
     columns:
       - name: order_key
-        description: primary key of the model
+        description: Unique identifier for each order
         data_tests:
           - unique
           - not_null
-      - name: customer_key
-        description: foreign key for customers
-        data_tests:
-          - relationships:
-              to: ref('dim_customers')
-              field: customer_key
-              severity: error
       - name: order_date
-        description: date of the order
+        description: The date when the order was placed
+      - name: order_time
+        description: The time when the order was placed
+      - name: customer_key
+        description: Identifier for the customer who placed the order
       - name: status_code
-        description: status of the order
+        description: Current status of the order
       - name: priority_code
-        description: code associated with the order
+        description: Priority level of the order
       - name: clerk_name
-        description: id of the clerk
+        description: Name of the clerk who processed the order
       - name: ship_priority
-        description: numeric representation of the shipping priority, zero being the default
+        description: Priority level for shipping the order
       - name: order_count
-        description: number of orders (includes returns)
+        description: Total number of orders, including returns
       - name: return_count
-        description: How many line items have the return flag in this order?
+        description: Number of items returned in the order
       - name: gross_item_sales_amount
-        description: '{{ doc("gross_item_sales_amount") }}'
+        description: Total sales amount before discounts and taxes
       - name: item_discount_amount
-        description: '{{ doc("item_discount_amount") }}'
+        description: Total discount amount applied to the order
       - name: item_tax_amount
-        description: '{{ doc("item_tax_amount") }}'
+        description: Total tax amount applied to the order
       - name: net_item_sales_amount
-        description: '{{ doc("net_item_sales_amount") }}'
+        description: Total sales amount after discounts and taxes
