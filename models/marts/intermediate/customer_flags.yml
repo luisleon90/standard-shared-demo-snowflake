@@ -1,0 +1,28 @@
+models:
+  - name: customer_flags
+    description: This model identifies and categorizes customers based on their total spending, providing flags for high, mid, and low value customers. It helps in segmenting customers for targeted marketing and personalized services.
+    columns:
+      - name: customer_key
+        description: A unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+      - name: lifetime_value
+        description: The total amount spent by the customer over their lifetime.
+        data_tests:
+          - not_null
+      - name: is_high_value
+        description: Indicates if a customer is considered high value, based on a lifetime spending of over 3,000,000.
+        data_tests:
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_mid_value
+        description: Indicates if a customer is considered mid value, based on a lifetime spending between 1,000,000 and 2,999,999.
+        data_tests:
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_low_value
+        description: Indicates if a customer is considered low value, based on a lifetime spending between 0 and 999,999.
+        data_tests:
+          - accepted_values:
+              values: ['Y', 'N']
