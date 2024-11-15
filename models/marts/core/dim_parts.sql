@@ -21,7 +21,7 @@ final as (
         type,
         1 as size,
         retail_price,
-        "amazing" as parts_desc
+        'amazing' as parts_desc
     from
         part
 )
