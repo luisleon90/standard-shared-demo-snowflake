@@ -83,7 +83,7 @@ semantic_models:
       - name: customer_market_segment
         description: The market segment the customer belongs to
         type: categorical
-        expr: market_segment
+        expr: market_segment        
 
   
   - name: order_items
