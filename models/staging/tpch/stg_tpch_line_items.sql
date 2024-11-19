@@ -1,53 +1,49 @@
-with source as (
+WITH source AS (
 
-    select * from {{ source('tpch_now', 'lineitem') }}
-
-),
-
-renamed as (
-
-    select
-    
-        {{ dbt_utils.generate_surrogate_key(
-            ['l_orderkey', 
-            'l_linenumber']) }}
-                as order_item_key,
-        l_orderkey as order_key,
-        l_partkey as part_key,
-        l_suppkey as supplier_key,
-        l_linenumber as line_number,
-        l_quantity as quantity,
-        l_extendedprice as extended_price,
-        l_discount as discount_percentage,
-        l_tax as tax_rate,
-        
-        case 
-            when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A', 'N') then 'accepted'
-            else 'unknown'
-        end as return_flag, 
-
-        case 
-            when return_flag = 'accepted' then false
-            else true
-        end as is_return,
-
-        case l_linestatus 
-            when 'P' then 'returned'
-            when 'F' then 'billed'
-            when 'O' then 'shipped'
-            else null
-        end as status_code,
-        
-        l_shipdate as ship_date,
-        l_commitdate as commit_date,
-        l_receiptdate as receipt_date,
-        l_shipinstruct as ship_instructions,
-        l_shipmode as ship_mode,
-        l_comment as comment
-
-    from source
+    SELECT * FROM {{ source('tpch_now', 'lineitem') }}
 
 )
 
-select * from renamed
+, renamed AS (
+
+    SELECT
+
+        {{ dbt_utils.generate_surrogate_key(
+            ['l_orderkey', 
+            'l_linenumber']) }}
+            AS order_item_key
+        , l_orderkey AS order_key
+        , l_partkey AS part_key
+        , l_suppkey AS supplier_key
+        , l_linenumber AS line_number
+        , l_quantity AS quantity
+        , l_extendedprice AS extended_price
+        , l_discount AS discount_percentage
+        , l_tax AS tax_rate
+
+        , CASE
+            WHEN l_returnflag IN ('R') THEN 'returned'
+            WHEN l_returnflag IN ('A', 'N') THEN 'accepted'
+            ELSE 'unknown'
+        END AS return_flag
+
+        , NOT coalesce (return_flag = 'accepted', FALSE) AS is_return
+
+        , CASE l_linestatus
+            WHEN 'P' THEN 'returned'
+            WHEN 'F' THEN 'billed'
+            WHEN 'O' THEN 'shipped'
+        END AS status_code
+
+        , l_shipdate AS ship_date
+        , l_commitdate AS commit_date
+        , l_receiptdate AS receipt_date
+        , l_shipinstruct AS ship_instructions
+        , l_shipmode AS ship_mode
+        , l_comment AS comment
+
+    FROM source
+
+)
+
+SELECT * FROM renamed
