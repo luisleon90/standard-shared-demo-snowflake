@@ -1,0 +1,10 @@
+models:
+  - name: agg_daily_returned_orders
+    description: "The 'agg_daily_returned_orders' model is a summary table that provides daily aggregated data on returned orders. It is built from the 'fct_order_items' table in the 'ANALYTICS.dbt_markwan' schema. The model has two columns: 'ds' which represents the order date, and 'y' which represents the count of returned orders for each day. The count is calculated as a float value for more precise calculations in further analysis. The data is sorted in descending order by the order date."
+    columns:
+      - name: ds
+        description: This column represents the order date. It is derived from the 'order_date' column in the 'fct_order_items' table.
+        data_type: date
+      - name: y
+        description: This column represents the count of returned orders for each day. It is calculated by counting the number of 'order_item_key' where 'is_return' is true in the 'fct_order_items' table.
+        data_type: float
