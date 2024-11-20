@@ -1,0 +1,54 @@
+models:
+  - name: orders_by_month
+    description: This model aggregates order data by month, enriching it with customer demographic information such as nation, region, and market segment.
+    columns:
+      - name: order_key
+        data_type: number
+        description: "A unique identifier for each order."
+        tests:
+          - dbt_constraints.primary_key
+      - name: order_date
+        data_type: date
+        description: "The date on which the order was placed."
+      - name: order_time
+        data_type: timestamp_ntz
+        description: "The exact time the order was placed, without timezone information."
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        data_type: number
+        description: "A unique identifier for the customer who placed the order."
+        data_tests:
+          - not_null
+
+      - name: status_code
+        data_type: varchar
+        description: "The current status of the order, represented by a code."
+        data_tests:
+          - not_null
+
+      - name: priority_code
+        data_type: varchar
+        description: "A code indicating the priority level of the order."
+        data_tests:
+          - not_null
+
+      - name: clerk_name
+        data_type: varchar
+        description: "The name of the clerk who processed the order."
+        data_tests:
+          - not_null
+
+      - name: ship_priority
+        data_type: number
+        description: "A numeric value indicating the shipping priority of the order."
+        data_tests:
+          - not_null
+
+
+      - name: region
+        data_type: varchar
+        description: "The region associated with the customer."
+        data_tests:
+          - not_null

@@ -1,0 +1,115 @@
+models:
+  - name: orders_by_month
+    description: This model aggregates order data by month, enriching it with customer demographic information such as nation, region, and market segment.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_key
+        data_type: number
+        description: "A unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+        constraints:
+          - type: not_null
+          - type: primary_key # not enforced  -- will warn & include
+          - type: check       # not supported -- will warn & skip
+            expression: "id > 0"
+
+      - name: order_date
+        data_type: date
+        description: "The date on which the order was placed."
+        data_tests:
+          - not_null
+        constraints:
+          - type: not_null
+      - name: order_time
+        data_type: timestamp_ntz
+        description: "The exact time the order was placed, without timezone information."
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        data_type: number
+        description: "A unique identifier for the customer who placed the order."
+        data_tests:
+          - not_null
+
+      - name: status_code
+        data_type: varchar
+        description: "The current status of the order, represented by a code."
+        data_tests:
+          - not_null
+
+      - name: priority_code
+        data_type: varchar
+        description: "A code indicating the priority level of the order."
+        data_tests:
+          - not_null
+
+      - name: clerk_name
+        data_type: varchar
+        description: "The name of the clerk who processed the order."
+        data_tests:
+          - not_null
+
+      - name: ship_priority
+        data_type: number
+        description: "A numeric value indicating the shipping priority of the order."
+        data_tests:
+          - not_null
+
+      - name: order_count
+        data_type: number
+        description: "The total number of items included in the order."
+        data_tests:
+          - not_null
+
+      - name: return_count
+        data_type: number
+        description: "The number of items returned from the order."
+        data_tests:
+          - not_null
+
+      - name: gross_item_sales_amount
+        data_type: number
+        description: "The total sales amount before discounts and taxes."
+        data_tests:
+          - not_null
+
+      - name: item_discount_amount
+        data_type: number
+        description: "The total discount amount applied to the items in the order."
+        data_tests:
+          - not_null
+
+      - name: item_tax_amount
+        data_type: number
+        description: "The total tax amount applied to the items in the order."
+        data_tests:
+          - not_null
+
+      - name: net_item_sales_amount
+        data_type: number
+        description: "The total sales amount after discounts and taxes."
+        data_tests:
+          - not_null
+
+      - name: nation
+        data_type: varchar
+        description: "The nation associated with the customer."
+        data_tests:
+          - not_null
+
+      - name: region
+        data_type: varchar
+        description: "The region associated with the customer."
+        data_tests:
+          - not_null
+
+      - name: market_segment
+        data_type: varchar
+        description: "The market segment associated with the customer."
+        data_tests:
+          - not_null
