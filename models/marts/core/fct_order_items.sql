@@ -30,6 +30,7 @@ final as (
         order_item.commit_date,
         order_item.receipt_date,
         order_item.ship_mode,
+        'amazing' as description,
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
         order_item.base_price,
