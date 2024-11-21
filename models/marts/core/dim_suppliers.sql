@@ -26,8 +26,11 @@ final as (
         supplier.supplier_address,
         nation.name as nation,
         region.name as region,
-        supplier.phone_number,
-        supplier.account_balance
+        LEFT(supplier.phone_number,4) as phone_number,
+        supplier.account_balance,
+        case when supplier.account_balance > 100 then 'high' else 'low' end as account_balance_category,
+
+        'new column' as new_column
     from
         supplier
     inner join nation
