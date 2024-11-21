@@ -34,7 +34,7 @@ renamed as (
 
         case l_linestatus 
             when 'P' then 'returned'
-            when 'F' then 'billed'
+            when 'G' then 'billed'
             when 'O' then 'shipped'
             else null
         end as status_code,
