@@ -17,8 +17,7 @@ final as (
         part_key,
         manufacturer,
         name,
-        brand,
-        type,
+   
 
         container,
         retail_price
