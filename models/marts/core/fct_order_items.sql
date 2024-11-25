@@ -38,7 +38,6 @@ final as (
         order_item.tax_rate,
         part_supplier.nation_key,
         1 as order_item_count,
-        'description' as prod_desc,
         order_item.quantity,
         order_item.gross_item_sales_amount,
         order_item.discounted_item_sales_amount,
