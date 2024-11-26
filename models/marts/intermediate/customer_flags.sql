@@ -22,8 +22,8 @@ with customer as (
     
         customer.customer_key,
         coalesce(sum(orders.total_price),0) as lifetime_value,
-        if(coalesce(sum(orders.total_price),0) > 3000000, 'Y', 'N') as is_high_value,
-        if(coalesce(sum(orders.total_price),0) between 1000000 and 2999999, 'Y', 'N') as is_mid_value,
+        if(coalesce(sum(orders.total_price),0) > 4000000, 'Y', 'N') as is_high_value,
+        if(coalesce(sum(orders.total_price),0) between 1000000 and 3999999, 'Y', 'N') as is_mid_value,
         if(coalesce(sum(orders.total_price),0) between 0 and 999999, 'Y','N') as is_low_value
 
     from customer

@@ -1,0 +1,35 @@
+semantic_models:
+- name: customer_flags
+  description: This model identifies and categorizes customers based on their total
+    spending, providing flags for high, mid, and low value customers. It helps in
+    segmenting customers for targeted marketing and personalized services.
+  model: ref('customer_flags')
+  defaults:
+    agg_time_dimension: null
+  entities:
+  - name: customer
+    type: primary
+    expr: customer_key
+  dimensions:
+  - name: is_high_value
+    description: Indicates if a customer is considered high value, with total spending
+      over 4,000,000.
+    type: categorical
+  - name: is_mid_value
+    description: Indicates if a customer is considered mid value, with total spending
+      between 1,000,000 and 3,999,999.
+    type: categorical
+  - name: is_low_value
+    description: Indicates if a customer is considered low value, with total spending
+      between 0 and 999,999.
+    type: categorical
+  measures:
+  - name: lifetime_value
+    description: The total spending of a customer across all orders.
+    agg: sum
+    create_metric: true
+  - name: count_customer
+    agg: count
+    create_metric: true
+    expr: customer_key
+  primary_entity: customer
