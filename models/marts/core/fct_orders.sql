@@ -24,6 +24,7 @@ order_item_summary as (
         sum(item_tax_amount) as item_tax_amount,
         sum(net_item_sales_amount) as net_item_sales_amount,
         count_if( is_return = true ) as return_count
+        --
     from order_item
     group by
         1
@@ -34,7 +35,7 @@ final as (
 
         orders.order_key, 
         orders.order_date,
-        orders.order_time,
+        --orders.order_time,
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
