@@ -56,3 +56,4 @@ from
     final
 order by
     customer_key
+where region = 'AFRICA'
