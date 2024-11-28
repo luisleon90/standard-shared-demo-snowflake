@@ -1,0 +1,39 @@
+models:
+  - name: fct_orders_new
+    description: This model consolidates order and order item data to provide a comprehensive view of each order, including financial metrics and return counts, for analysis and reporting purposes.
+    columns:
+      - name: order_key
+        description: A unique identifier for each order.
+        data_tests:
+          - unique
+          - not_null
+      - name: order_date
+        description: The date when the order was placed.
+        data_tests:
+          - not_null
+      - name: order_time
+        description: The exact time when the order was placed.
+      - name: customer_key
+        description: A unique identifier for the customer who placed the order.
+        data_tests:
+          - not_null
+      - name: status_code
+        description: The current status of the order.
+      - name: priority_code
+        description: The priority level assigned to the order.
+      - name: clerk_name
+        description: The name of the clerk who processed the order.
+      - name: ship_priority
+        description: The shipping priority level for the order.
+      - name: order_count
+        description: A constant value representing the count of the order, always set to 1.
+      - name: return_count
+        description: The number of items in the order that were returned.
+      - name: gross_item_sales_amount
+        description: The total gross sales amount for all items in the order.
+      - name: item_discount_amount
+        description: The total discount amount applied to all items in the order.
+      - name: item_tax_amount
+        description: The total tax amount applied to all items in the order.
+      - name: net_item_sales_amount
+        description: The total net sales amount for all items in the order after discounts and taxes.
