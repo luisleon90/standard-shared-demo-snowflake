@@ -1,0 +1,23 @@
+models:
+  - name: lifetime_analysis
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: total_sales_amount
+        data_tests:
+          - not_null
+      - name: first_order_date
+        data_tests:
+          - not_null
+      - name: last_order_date
+        data_tests:
+          - not_null
+      - name: customer_lifetime_days
+        data_tests:
+          - not_null
+      - name: customer_segment
+        data_tests:
+          - accepted_values:
+              values: ['Low Value', 'Medium Value', 'High Value']
