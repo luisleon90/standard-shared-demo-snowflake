@@ -1,0 +1,6 @@
+sources:
+  - name: paypay
+    database: markw_workspace
+    schema: raw
+    tables:
+      - name: customer
