@@ -5,7 +5,7 @@ with source as (
 
 ),
 
-rename as (
+"rename" as (
 
     select
     
@@ -18,10 +18,10 @@ rename as (
         o_orderpriority as priority_code,
         o_clerk as clerk_name,
         o_shippriority as ship_priority,
-        o_comment as comment
+        o_comment as "comment"
 
     from source
 
 )
 
-select * from rename
+select * from "rename"
