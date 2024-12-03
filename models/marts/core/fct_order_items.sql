@@ -29,7 +29,6 @@ final as (
         order_item.ship_date,
         order_item.commit_date,
         order_item.receipt_date,
-        'awesome' as prod_desc,
         order_item.ship_mode,
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
