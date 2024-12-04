@@ -4,8 +4,8 @@ with fct_order_items as (
 
 final as (
     select
-        date_trunc(MONTH, fct_order_items.order_date) as order_month 
-        , count(case when is_return then order_item_key else null end) as returned_orders
+        MONTH(fct_order_items.order_date) as order_month 
+        , sum(is_return) as returned_orders
         , 1.0* returned_orders / nullif (
             count(order_item_key)
             , 0
@@ -13,7 +13,6 @@ final as (
         , count(*) as row_count
     from fct_order_items
     group by 1
-    order by 1 desc
 )
 
 select * from final  

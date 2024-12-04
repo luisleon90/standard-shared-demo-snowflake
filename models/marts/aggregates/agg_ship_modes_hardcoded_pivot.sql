@@ -2,7 +2,7 @@
 
 with merged as (
     select
-        date_part('year', order_date) as order_year,
+        year(order_date) as order_year,
         ship_mode,
         gross_item_sales_amount
     from {{ ref('fct_order_items') }}
@@ -23,4 +23,3 @@ from
         'TRUCK'
     )) as p 
 
-order by order_year
