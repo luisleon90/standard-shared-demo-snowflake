@@ -1,8 +1,6 @@
 {{
   config(
     materialized = "table",
-    table_format="iceberg",
-    external_volume="ICEBERGEXVOL",
   )
 }}
 
@@ -18,7 +16,7 @@ final as (
         manufacturer,
         name,
         brand,
-        type,
+        'type' as part_type,
         size,
         container,
         retail_price
@@ -27,4 +25,3 @@ final as (
 )
 select *
 from final  
-order by part_key
