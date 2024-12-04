@@ -7,11 +7,8 @@ with source as (
 renamed as (
 
     select
-    
-        {{ dbt_utils.generate_surrogate_key(
-            ['l_orderkey', 
-            'l_linenumber']) }}
-                as order_item_key,
+
+        hashrow(CONCAT(l_orderkey, '-', l_linenumber)) as order_item_key,       
         l_orderkey as order_key,
         l_partkey as part_key,
         l_suppkey as supplier_key,
@@ -28,8 +25,8 @@ renamed as (
         end as return_flag, 
 
         case 
-            when return_flag = 'accepted' then false
-            else true
+            when return_flag = 'accepted' then 'false'
+            else 'true'
         end as is_return,
 
         case l_linestatus 
@@ -44,7 +41,7 @@ renamed as (
         l_receiptdate as receipt_date,
         l_shipinstruct as ship_instructions,
         l_shipmode as ship_mode,
-        l_comment as comment
+        l_comment as "comment"
 
     from source
 
