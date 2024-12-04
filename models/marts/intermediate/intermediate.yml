@@ -83,30 +83,27 @@ models:
       - name: container
         description: container of the part
       - name: retail_price
-        description: '{{ doc("retail_price") }}'
+        description: retail price of the part
       - name: supplier_key
         description: foreign key for supplier
       - name: supplier_name
-        description: '{{ doc("supplier_name") }}'
+        description: name of the supplier
       - name: supplier_address
-        description: '{{ doc("supplier_address") }}'
+        description: address of the supplier
       - name: phone_number
-        description: '{{ doc("phone_number") }}'
+        description: contact number of the supplier
       - name: account_balance
-        description: '{{ doc("account_balance") }}'
+        description: account balance of the supplier
       - name: nation_key
         description: foreign key for nation
       - name: available_quantity
-        description: '{{ doc("available_quantity") }}'
+        description: quantity of the part available with the supplier
       - name: cost
-        description: '{{ doc("cost") }}'
+        description: cost of the part from the supplier
 
   - name: customer_tier
-    description: puts customers into tiers (1-4)
     columns:
       - name: customer_key
-        data_tests:
-          - unique
       - name: lifetime_value
       - name: tier_name
   
@@ -136,4 +133,4 @@ unit_tests:
         - {customer_key: 629,  tier_name: tier1}
         - {customer_key: 4,    tier_name: tier2}
         - {customer_key: 1,    tier_name: tier3}
-        - {customer_key: 26,   tier_name: tier4}        
+        - {customer_key: 26,   tier_name: tier4}

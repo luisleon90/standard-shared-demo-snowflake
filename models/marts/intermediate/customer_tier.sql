@@ -21,6 +21,7 @@ final as (
             when lifetime_value between 1000000 and 1999999 then 'tier3'
             when lifetime_value between 0 and 999999 then 'tier4' 
         end as tier_name
+        
     from customer
         inner join orders
             on customer.customer_key = orders.customer_key
@@ -28,3 +29,5 @@ final as (
 )
 
 select * from final
+
+
