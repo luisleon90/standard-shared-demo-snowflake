@@ -83,7 +83,7 @@ models:
       core:
         +materialized: table
         +grants:  
-          select: ['dashboard_user']
+          select: ['dbtlabs']
       
 seeds:
   analytics:

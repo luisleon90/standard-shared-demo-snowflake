@@ -22,9 +22,9 @@ with customer as (
     
         customer.customer_key,
         coalesce(sum(orders.total_price),0) as lifetime_value,
-        iff(lifetime_value > 3000000, 'Y', 'N') as is_high_value,
-        iff(lifetime_value between 1000000 and 2999999, 'Y', 'N') as is_mid_value,
-        iff(lifetime_value between 0 and 999999, 'Y','N') as is_low_value
+        case when lifetime_value > 3000000 then 'Y' ELSE 'N' end as is_high_value,
+        case when lifetime_value <= 2999999 AND lifetime_value > 1000000 then 'Y' ELSE 'N' end as is_mid_value,
+        case when lifetime_value <= 999999 AND lifetime_value > 0 then 'Y' ELSE 'N' end as is_low_value
 
     from customer
         inner join orders

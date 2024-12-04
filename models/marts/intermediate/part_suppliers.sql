@@ -24,7 +24,7 @@ final as (
     part.name as part_name,
     part.manufacturer,
     part.brand,
-    part.type as part_type,
+    'part.type' as part_type,
     part.size as part_size,
     part.container,
     part.retail_price,
@@ -46,8 +46,6 @@ inner join
 inner join
     supplier
         on part_supplier.supplier_key = supplier.supplier_key
-order by
-    part.part_key
 )
 
 select * from final
