@@ -83,8 +83,12 @@ models:
           - not_null
       - name: manufacturer
         description: manufacturer of the part
+        data_tests:
+          - not_null
       - name: name
         description: name of the part
+        data_tests:
+          - not_null
       - name: brand
         description: brand of the part
       - name: type
@@ -95,6 +99,8 @@ models:
         description: container of the part
       - name: retail_price
         description: '{{ doc("retail_price") }}'
+        data_tests:
+          - not_null
 
   - name: dim_suppliers
     description: Suppliers dimensions table
