@@ -1,0 +1,4 @@
+order_id,customer_id,status,order_date,modified_at
+1,1,'cancelled',2018-01-01,2018-01-01
+2,1,'completed',2018-01-02,2018-01-02
+3,2,'completed',2018-01-03,2018-01-04

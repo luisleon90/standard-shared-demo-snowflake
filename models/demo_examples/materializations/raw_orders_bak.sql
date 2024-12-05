@@ -1,4 +1,9 @@
-{{ config(materialized="table") }}
+{{ config(materialized="table",
+    enabled= false
+
+
+) 
+}}
 
 select
     1 as order_id,

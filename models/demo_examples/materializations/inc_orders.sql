@@ -2,7 +2,8 @@
     config(
         materialized='incremental',
         unique_key='order_id',
-        tags=["frequent_runs"]
+        tags=["frequent_runs"],
+        enabled= false,
     )
 }}
 

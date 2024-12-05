@@ -1,3 +1,9 @@
+{{
+    config(
+        enabled = false
+    )
+}}
+
 
 {{ dbt_utils.date_spine(
     datepart="day",
