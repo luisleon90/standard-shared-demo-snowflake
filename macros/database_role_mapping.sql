@@ -5,6 +5,7 @@
         'database_B': 'role_B',
         'database_C': 'role_C'
     } %}
+
     {% set database_name=relation.database %}
         {{ log("Database: " ~ relation.database) }}
         {{ log("Role Mapped: " ~role_mapping[database_name], info=True) }}
