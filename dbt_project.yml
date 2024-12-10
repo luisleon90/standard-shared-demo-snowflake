@@ -78,9 +78,7 @@ models:
   analytics:
     staging:
       +materialized: view
-      paypay:
-        +pre_hook: 'USE ROLE {{ database_role_mapping(this) }};'
-        +database: "MARKW_WORKSPACE"
+
 
     marts:
       core:

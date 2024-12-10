@@ -1,4 +1,4 @@
-{% materialization table_role, default %}
+{% materialization table_role123, default %}
     {{ log("USING TABLE_ROLE MATERIALISATION", info=True) }}
     {% set role_config = config.require('role') %}
     {% if role_config is not none %}
