@@ -1,0 +1,25 @@
+models:
+- name: fct_oilfield_services
+  description: This model aggregates oilfield service data, providing insights into
+    the types, costs, and dates of services performed on wells. It integrates service
+    records with well data to facilitate comprehensive analysis of service activities
+    over time.
+  columns:
+  - name: service_id
+    description: A unique identifier for each oilfield service performed.
+    data_tests:
+      - unique
+      - not_null
+  - name: service_type
+    description: The category or type of service performed on the oilfield.
+  - name: service_date
+    description: The date on which the oilfield service was performed.
+    data_tests:
+      - not_null
+  - name: service_cost
+    description: The cost associated with the oilfield service.
+  - name: well_surrogate_key
+    description: A surrogate key linking the service to a specific well, derived from
+      the well snapshot data.
+    data_tests:
+      - not_null

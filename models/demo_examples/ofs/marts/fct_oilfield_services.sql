@@ -1,7 +1,9 @@
 -- models/fct_oilfield_services.sql
+
+
 with fact_data as (
     select
-        os.id as service_id,
+        os.service_id,
         os.service_type,
         os.service_date,
         os.service_cost,

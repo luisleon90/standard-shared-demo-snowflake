@@ -1,0 +1,1 @@
+select * from {{ ref('python_correlation') }}
