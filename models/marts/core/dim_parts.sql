@@ -15,7 +15,7 @@ with part as (
 final as (
     select 
         part_key,
-        manufacturer,
+        manufacturer as manufacturer_name,
         name,
         brand,
         type,
@@ -28,4 +28,3 @@ final as (
 select *
 from final  
 order by part_key
---comment
