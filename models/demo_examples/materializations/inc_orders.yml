@@ -1,0 +1,21 @@
+# BEGIN SAMPLE YAML
+models:
+  - name: inc_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - not_null
+      - name: order_date
+        data_tests:
+          - not_null
+      - name: modified_at
+        data_tests:
+          - not_null
+# END SAMPLE YAML
