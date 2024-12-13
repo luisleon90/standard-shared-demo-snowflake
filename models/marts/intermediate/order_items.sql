@@ -22,6 +22,7 @@ select
     
     
     line_item.is_return,
+    --
     
     line_item.line_number,
     line_item.status_code as order_item_status_code,
