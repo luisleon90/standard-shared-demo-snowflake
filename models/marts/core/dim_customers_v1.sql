@@ -1,6 +1,5 @@
 {{
     config(
-        materialized = 'table',
         transient=false
     )
 }}
