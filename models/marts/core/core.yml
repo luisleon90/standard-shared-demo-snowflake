@@ -11,6 +11,7 @@ models:
     group: data_team
     access: public
     config:
+      materialized: ephemeral
       contract:
         enforced: true
     description: Customer dimensions table
