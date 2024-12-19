@@ -29,6 +29,7 @@ order_item_summary as (
         count_if(is_return = true) as return_count
         --
         --    
+        --
     from order_item
     group by
         1
