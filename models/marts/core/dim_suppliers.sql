@@ -24,7 +24,10 @@ final as (
         supplier.supplier_key,
         supplier.supplier_name,
         supplier.supplier_address,
-        region.name as region
+        nation.name as nation,
+        region.name as region,
+        supplier.phone_number,
+        supplier.account_balance
     from
         supplier
     inner join nation
