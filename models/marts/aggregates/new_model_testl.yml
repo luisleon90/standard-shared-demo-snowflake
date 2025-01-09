@@ -1,0 +1,14 @@
+version: 2
+models:
+- name: new_model_testl
+  description: This model aggregates the total net sales by month, providing a monthly
+    summary of sales performance.
+  columns:
+  - name: month
+    description: The month for which the sales data is aggregated.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for the month.
+    data_tests:
+      - not_null
