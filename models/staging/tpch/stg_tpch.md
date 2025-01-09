@@ -5,6 +5,8 @@
 
 {% docs order_item_key %} surrogate key for the model -- combo of order_key + line_number {% enddocs %}
 
+{% docs dim_customer_v1 %}  Older version {% enddocs %}
+
 {% docs line_number %} sequence of the order items within the order {% enddocs %}
 
 {% docs return_flag %} letter determining the status of the return (r is returned; a is accepted) {% enddocs %}
