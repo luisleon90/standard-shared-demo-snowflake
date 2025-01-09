@@ -2,6 +2,7 @@ with fct_order_items as (
     select * from {{ ref('fct_order_items') }}
 ),
 
+
 final as (
     select
         date_trunc(MONTH, fct_order_items.order_date) as order_month 
