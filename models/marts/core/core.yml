@@ -28,7 +28,7 @@ models:
         description: region name
         data_tests:
           - accepted_values:
-              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA'] 
+              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE'] 
               severity: error
       - name: name
         description: Customer name
