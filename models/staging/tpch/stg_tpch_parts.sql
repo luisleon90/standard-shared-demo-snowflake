@@ -1,3 +1,11 @@
+{{
+    config(
+        materialized='table',
+        database='xyz'
+    )
+}}
+
+
 with source as (
 
     select * from {{ source('tpch', 'part') }}
