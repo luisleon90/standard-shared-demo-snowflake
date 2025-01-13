@@ -1,0 +1,82 @@
+semantic_models:
+- name: fct_orders_microbatch
+  description: This model is designed to incrementally process and store order data
+    in microbatches, allowing for efficient handling of order events over time. It
+    pulls data from the 'fct_orders' table and processes it in daily batches, starting
+    from October 1, 2024, with a lookback period of 3 days.
+  model: ref('fct_orders_microbatch')
+  defaults:
+    agg_time_dimension: date
+  entities:
+  - name: order
+    type: primary
+    expr: order_key
+  - name: customer
+    type: foreign
+    expr: customer_key
+  dimensions:
+  - name: date
+    expr: order_date
+    type: time
+    type_params:
+      time_granularity: day
+  - name: time
+    expr: order_time
+    type: time
+    type_params:
+      time_granularity: day
+  - name: status_code
+    type: categorical
+  - name: priority_code
+    type: categorical
+  - name: clerk_name
+    type: categorical
+  - name: ship_priority
+    type: categorical
+  measures:
+  - name: order_count
+    description: The total number of items included in the order.
+    agg: sum
+    create_metric: true
+  - name: return_count
+    description: The number of items returned from the order.
+    agg: sum
+    create_metric: true
+  - name: gross_item_sales_amount
+    description: The total sales amount before discounts and taxes for the items in
+      the order.
+    agg: sum
+    create_metric: true
+  - name: item_discount_amount
+    description: The total discount amount applied to the items in the order.
+    agg: sum
+    create_metric: true
+  - name: item_tax_amount
+    description: The total tax amount applied to the items in the order.
+    agg: sum
+    create_metric: true
+  - name: net_item_sales_amount
+    description: The total sales amount after discounts and taxes for the items in
+      the order.
+    agg: sum
+    create_metric: true
+  - name: count_order
+    agg: count
+    create_metric: true
+    expr: order_key
+  - name: count_customer
+    agg: count_distinct
+    create_metric: true
+    expr: customer_key
+
+metrics:
+- name: gross_profit
+  description: Gross profit from each order.
+  label: Gross Profit
+  type: derived
+  type_params:
+    expr: gross_item_sales_amount - item_discount_amount - item_tax_amount
+    metrics:
+    - name: gross_item_sales_amount
+    - name: item_discount_amount
+    - name: item_tax_amount
