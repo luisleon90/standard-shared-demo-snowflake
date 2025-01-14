@@ -35,7 +35,7 @@ final as (
         -- region.region_key as region_key,
         region.name as region,
         customer.phone_number,
-        customer.account_balance,
+        '1' as account_balance,
         customer.market_segment,
         customer_flags.lifetime_value,
         customer_flags.is_high_value,
