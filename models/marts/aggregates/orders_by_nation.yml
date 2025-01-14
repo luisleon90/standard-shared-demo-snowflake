@@ -1,0 +1,42 @@
+version: 2
+models:
+- name: orders_by_nation
+  description: This model combines order data with customer demographic information
+    to provide insights into orders segmented by nation, market segment, and region.
+    It is useful for analyzing sales performance and customer distribution across
+    different geographical and market segments.
+  columns:
+  - name: order_key
+    description: A unique identifier for each order.
+  - name: order_date
+    description: The date on which the order was placed.
+  - name: order_time
+    description: The timestamp indicating the exact time the order was placed.
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: status_code
+    description: The current status of the order.
+  - name: priority_code
+    description: The priority level assigned to the order.
+  - name: clerk_name
+    description: The name of the clerk who processed the order.
+  - name: ship_priority
+    description: The shipping priority level for the order.
+  - name: order_count
+    description: The total number of items in the order.
+  - name: return_count
+    description: The number of items returned from the order.
+  - name: gross_item_sales_amount
+    description: The total sales amount before discounts and taxes.
+  - name: item_discount_amount
+    description: The total discount amount applied to the items.
+  - name: item_tax_amount
+    description: The total tax amount applied to the items.
+  - name: net_item_sales_amount
+    description: The total sales amount after discounts and taxes.
+  - name: market_segment
+    description: The market segment to which the customer belongs.
+  - name: nation
+    description: The nation where the customer is located.
+  - name: region
+    description: The region where the customer is located.
