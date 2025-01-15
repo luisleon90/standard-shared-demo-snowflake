@@ -1,0 +1,129 @@
+version: 2
+
+sources:
+  - name: poc
+    description: Source schema for the poc database.
+    tables:
+      - name: rdm_sys_dim
+        description: System dimension table.
+        columns:
+          - name: sys_skey
+            description: Surrogate key for the system.
+          - name: sys_id
+            description: Unique identifier for the system.
+          - name: actv_flg
+            description: Activity flag indicating whether the system is active.
+          - name: sts_cd
+            description: Status code for the system.
+          - name: cmpy_cd
+            description: Company code.
+
+      - name: rdm_mbr_dim
+        description: Member dimension table.
+        columns:
+          - name: mbr_skey
+            description: Surrogate key for the member.
+          - name: mbr_id
+            description: Unique identifier for the member.
+          - name: mbr_nm
+            description: Name of the member.
+
+      - name: rdm_mbr_cmpy_dim
+        description: Mapping table for members and companies.
+        columns:
+          - name: mbr_skey
+            description: Surrogate key for the member.
+          - name: sys_skey
+            description: Surrogate key for the system.
+          - name: cmpy_cd
+            description: Company code.
+          - name: mbr_sts_cd
+            description: Status code for the member.
+
+      - name: ds_data_submsn_ctrl
+        description: Data submission control table.
+        columns:
+          - name: submtg_mbr_id
+            description: Submitting member identifier.
+          - name: submtg_mbr_nm
+            description: Name of the submitting member.
+          - name: dds_only
+            description: Indicates whether DDS is applicable.
+
+      - name: distr_med_surg
+        description: Distributor medical and surgical table.
+        columns:
+          - name: mbr_id
+            description: Member identifier.
+          - name: dim_info
+            description: Dimensional information.
+
+      - name: stg_med_surg_mbr_mgmt
+        description: Staging table for member management in medical and surgical distributions.
+        columns:
+          - name: mbr_id
+            description: Member identifier.
+          - name: distr_submtg_mbr_id
+            description: Submitting member identifier for the distributor.
+          - name: assoc_w_submtg_mbr
+            description: Association with submitting member.
+          - name: distr_src_typ
+            description: Distributor source type.
+
+      - name: ds_mbr_note
+        description: Notes related to members for data submission.
+        columns:
+          - name: submtg_mbr_id
+            description: Submitting member identifier.
+          - name: note
+            description: Notes associated with the member.
+
+      - name: rdw_hco_loctn
+        description: Location table for healthcare organizations.
+        columns:
+          - name: hco_loctn_key
+            description: Primary key for the location.
+          - name: submtg_mbr_id
+            description: Submitting member identifier.
+          - name: hco_id
+            description: Healthcare organization identifier.
+          - name: hco_nm
+            description: Name of the healthcare organization.
+          - name: mbr_id
+            description: Member identifier.
+          - name: mbr_nm
+            description: Name of the member.
+          - name: crt_ts
+            description: Creation timestamp.
+          - name: crt_usr_nm
+            description: Name of the user who created the record.
+          - name: upd_ts
+            description: Update timestamp.
+          - name: upd_usr_nm
+            description: Name of the user who updated the record.
+
+      - name: ds_wrk_grp
+        description: Work group table for data submission.
+        columns:
+          - name: wrk_grp_key
+            description: Key for the work group.
+          - name: wrk_grp_desc
+            description: Description of the work group.
+
+      - name: ds_mbr_wrk_grp
+        description: Member work group mapping table.
+        columns:
+          - name: mbr_wrk_grp_id
+            description: Primary key for the member work group mapping.
+          - name: submtg_mbr_id
+            description: Submitting member identifier.
+          - name: wrk_grp_key
+            description: Work group key.
+          - name: crt_ts
+            description: Creation timestamp.
+          - name: crt_usr_nm
+            description: Name of the user who created the record.
+          - name: upd_ts
+            description: Update timestamp.
+          - name: upd_usr_nm
+            description: Name of the user who updated the record.
