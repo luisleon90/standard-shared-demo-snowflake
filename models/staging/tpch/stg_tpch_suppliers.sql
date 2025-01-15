@@ -1,3 +1,10 @@
+{{
+    config(
+        materialized='view',
+        schema='supplier'
+    )
+}}
+
 with source as (
 
     select * from {{ source('tpch', 'supplier') }}
