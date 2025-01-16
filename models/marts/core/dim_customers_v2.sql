@@ -1,6 +1,6 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'view',
         transient=false
     )
 }}
@@ -54,5 +54,6 @@ select
     *
 from
     final
+    where region = 'EUROPE'
 order by
     customer_key
