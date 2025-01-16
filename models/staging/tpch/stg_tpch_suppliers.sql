@@ -13,7 +13,8 @@ renamed as (
         s_address as supplier_address,
         s_nationkey as nation_key,
         s_phone as phone_number,
-        s_acctbal as account_balance,
+        -- update s_acctbal
+        0.5 * s_acctbal as account_balance,
         s_comment as comment
 
     from source
