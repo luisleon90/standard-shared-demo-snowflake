@@ -7,7 +7,7 @@
 
 with customer as (
 
-    select * from {{ ref('stg_tpch_customers') }}
+    select * from {{ ref('legacy_stg_tpch_customers') }}
 
 ),
 nation as (
@@ -37,7 +37,8 @@ final as (
         customer.account_balance,
         customer.market_segment,
         customer_tier.lifetime_value,
-        customer_tier.tier_name
+        customer_tier.tier_name,
+        region.name IN {{ var('emea_region') }} AS is_emea
     from
         customer
         inner join nation
