@@ -1,4 +1,3 @@
-
 with source as (
 
     select * from {{ source('tpch_now', 'orders') }}
@@ -8,7 +7,7 @@ with source as (
 rename as (
 
     select
-    
+
         o_orderkey as order_key,
         o_custkey as customer_key,
         o_orderstatus as status_code,
@@ -18,9 +17,16 @@ rename as (
         o_orderpriority as priority_code,
         o_clerk as clerk_name,
         o_shippriority as ship_priority,
-        o_comment as comment
+        o_comment as comment,
+        case o_orderstatus
+            when 'O' then 'Completed' when 'F' then 'Returned' when
+                'P'
+                then 'Pending'
+        end as status_description
 
     from source
+
+    where o_orderstatus != 'F'
 
 )
 
