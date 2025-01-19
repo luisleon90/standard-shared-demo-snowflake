@@ -1,40 +1,26 @@
-{{
-    config(
-        materialized='view'
-    )
-}}
-
-WITH customer_orders AS (
-    SELECT 
+with customer_orders as (
+    select 
         c.customer_key,
-        o.NET_ITEM_SALES_AMOUNT,
-        o.order_date
-    FROM 
+        o.NET_ITEM_SALES_AMOUNT
+    from 
         {{ ref('fct_orders') }} o
-    JOIN 
+    join 
         {{ ref('dim_customers') }} c
-    ON 
+    on 
         o.customer_key = c.customer_key
 ),
-
-customer_lifetime_sales AS (
-    SELECT 
+customer_lifetime_sales as (
+    select 
         customer_key,
-        SUM(NET_ITEM_SALES_AMOUNT) AS total_sales,
-        MIN(order_date) AS first_order_date,
-        MAX(order_date) AS last_order_date,
-        DATEDIFF('day', MIN(order_date), MAX(order_date)) AS customer_lifetime_days
-    FROM 
+        sum(NET_ITEM_SALES_AMOUNT) as total_sales
+    from 
         customer_orders
-    GROUP BY 
+    group by 
         customer_key
 )
 
-SELECT 
+select 
     customer_key,
-    total_sales,
-    first_order_date,
-    last_order_date,
-    customer_lifetime_days
-FROM 
+    total_sales
+from 
     customer_lifetime_sales
