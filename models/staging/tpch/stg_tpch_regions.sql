@@ -7,8 +7,8 @@ with source as (
 renamed as (
 
     select
-        r_regionkey as region_key,
-        r_name as name,
+        r_regionkey * 2 as region_key,
+        r_name as names,
         r_comment as comment
 
     from source
