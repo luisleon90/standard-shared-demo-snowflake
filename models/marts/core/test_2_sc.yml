@@ -1,0 +1,14 @@
+# BEGIN SAMPLE YAML
+models:
+  - name: test_2_sc
+    description: This model aggregates the total net sales for each month by truncating the order date to the month level and summing the net item sales amount. It provides a monthly summary of sales performance.
+    columns:
+      - name: month
+        description: The month for which the sales data is aggregated, derived by truncating the order date to the month level.
+        data_tests:
+          - not_null
+      - name: total_net_sales
+        description: The total net sales amount for the month, calculated by summing the net item sales amount for all orders in that month.
+        data_tests:
+          - not_null
+# END SAMPLE YAML
