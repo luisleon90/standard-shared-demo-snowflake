@@ -45,6 +45,7 @@ final as (
         order_item.item_tax_amount,
         order_item.net_item_sales_amount
         --
+        --
 
     from
         order_item
