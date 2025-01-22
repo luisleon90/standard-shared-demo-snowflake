@@ -1,0 +1,20 @@
+models:
+- name: dim_customer_loyalty
+  description: This model categorizes customers based on their total purchase amount
+    into different loyalty tiers and calculates loyalty points. It helps in understanding
+    customer loyalty levels and rewarding them accordingly.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: medallion_level
+    description: The loyalty tier of the customer based on their total purchase amount,
+      categorized as 'gold', 'silver', or 'bronze'.
+    data_tests:
+      - accepted_values:
+          values: ['gold', 'silver', 'bronze']
+  - name: points_amount
+    description: The number of loyalty points a customer has, calculated based on
+      their total purchase amount.
