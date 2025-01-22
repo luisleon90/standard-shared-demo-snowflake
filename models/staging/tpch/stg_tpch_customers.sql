@@ -1,4 +1,10 @@
-
+{{
+    config(
+        materialized = 'table',
+        table_type = 'iceberg',
+        external_volume = 'ICEBERGXVOL'
+    )
+}}
 
 with source as (
 
