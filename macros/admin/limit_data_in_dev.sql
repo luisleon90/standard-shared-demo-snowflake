@@ -1,4 +1,4 @@
-{% macro limit_data_in_dev(filter_column_name, lookback_days=7) %}
+{% macro limit_data_in_dev(filter_column_name, lookback_days=14) %}
 
 {% if target.name == default %}
 
