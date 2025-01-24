@@ -14,7 +14,7 @@ renamed as (
         s_nationkey as nation_key,
         s_phone as phone_number,
         --update account balance logic
-        0.8 * s_acctbal as account_balance,
+        s_acctbal as account_balance,
         s_comment as comment
 
     from source
