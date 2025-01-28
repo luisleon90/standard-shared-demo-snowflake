@@ -11,7 +11,7 @@ WITH stg_tpch_orders AS (
   SELECT
     *
   FROM stg_tpch_orders
-  LEFT JOIN stg_tpch_line_items
+  JOIN stg_tpch_line_items
     ON stg_tpch_orders.orders_order_key = stg_tpch_line_items.line_items_order_key
 ), aggregation_1 AS (
   SELECT
