@@ -19,8 +19,9 @@ final as (
         name,
         brand,
         type,
-        size,
+        1 as size,
         container,
+        'hello' as part_description,
         retail_price
     from
         part

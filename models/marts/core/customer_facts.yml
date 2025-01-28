@@ -1,0 +1,15 @@
+version: 2
+models:
+- name: customer_facts
+  description: This model aggregates customer data to provide insights into their
+    purchasing behavior, including total spending and number of orders.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: lifetime_amount
+    description: The total amount spent by the customer across all orders.
+  - name: lifetime_orders
+    description: The total number of orders placed by the customer.
