@@ -1,0 +1,17 @@
+WITH fct_orders AS (
+  SELECT
+    *
+  FROM {{ ref('fct_orders') }}
+), aggregation_1 AS (
+  SELECT
+    ORDER_DATE,
+    SUM(NET_ITEM_SALES_AMOUNT) AS sum_NET_ITEM_SALES_AMOUNT,
+    MAX(NET_ITEM_SALES_AMOUNT) AS max_NET_ITEM_SALES_AMOUNT,
+    AVG(ITEM_DISCOUNT_AMOUNT) AS avg_ITEM_DISCOUNT_AMOUNT
+  FROM fct_orders
+  GROUP BY
+    ORDER_DATE
+)
+SELECT
+  *
+FROM aggregation_1
