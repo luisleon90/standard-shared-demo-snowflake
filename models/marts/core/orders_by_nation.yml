@@ -1,0 +1,16 @@
+version: 2
+models:
+- name: orders_by_nation
+  description: This model combines order data with customer demographic information
+    to provide insights into orders segmented by nation, region, and market segment.
+    It is useful for analyzing sales performance and customer distribution across
+    different geographical and market segments.
+  columns:
+  - name: order_key
+    data_tests:
+      - unique
+      - not_null
+  - name: customer_key
+    data_tests:
+      - not_null
+
