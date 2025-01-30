@@ -17,7 +17,6 @@ select
     orders.customer_key,
     line_item.part_key,
     line_item.supplier_key,
-    orders.order_date,
     orders.status_code as order_status_code,
     
     
@@ -54,5 +53,3 @@ from
     orders
 inner join line_item
         on orders.order_key = line_item.order_key
-order by
-    orders.order_date
