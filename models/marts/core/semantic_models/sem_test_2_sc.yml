@@ -1,0 +1,21 @@
+semantic_models:
+- name: test_2_sc
+  description: This model aggregates the total net sales by month from the order items
+    data, providing a monthly summary of sales performance.
+  model: ref('fct_order_items')
+  defaults:
+    agg_time_dimension: month
+  dimensions:
+  - name: month
+    description: The month for which the sales data is aggregated, truncated to the
+      first day of the month.
+    type: time
+    type_params:
+      time_granularity: month
+  measures:
+  - name: total_net_sales
+    description: The total net sales amount for the month, calculated by summing the
+      net item sales amounts.
+    agg: sum
+    create_metric: true
+  primary_entity: test_2_sc
