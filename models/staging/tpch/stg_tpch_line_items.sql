@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('tpch_now', 'lineitem') }}
+    select * from {{ source('tpch_now', 'lineitem') }} -- this is a test
 
 ),
 
