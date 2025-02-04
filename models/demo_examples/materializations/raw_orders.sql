@@ -3,7 +3,7 @@
 select
     1 as order_id,
     1 as customer_id,
-    'cancelled' as status,
+    'whoops' as status,
     cast('2018-01-01' as date) as order_date,
     cast('2018-01-01' as date) as modified_at
 
