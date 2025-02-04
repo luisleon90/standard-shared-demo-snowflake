@@ -38,6 +38,7 @@ final as (
         customer.market_segment,
         customer_tier.lifetime_value,
         customer_tier.tier_name
+    
     from
         customer
         inner join nation
