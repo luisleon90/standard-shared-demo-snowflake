@@ -36,3 +36,10 @@ It provides macros to create/replace external tables and refresh their partition
 
 for more info, please check [dbt_external_tables](https://hub.getdbt.com/dbt-labs/dbt_external_tables/latest/)
 {% enddocs %}
+
+{% docs test_rfds %}
+| Status | Description   |
+|--------|---------------|
+| 1      | Status One    |
+| 2      | Status Two    |
+{% enddocs %}
