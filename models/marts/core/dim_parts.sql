@@ -12,6 +12,25 @@ with part as (
 
 ),
 
+parts_category as (
+    select
+        part_key,
+        manufacturer,
+        name,
+        brand,
+        type,
+        size,
+        container,
+        retail_price,
+        case
+            when size < 5 then 'Small'
+            when size between 5 and 20 then 'Medium'
+            else 'Large'
+        end as category
+    from
+        part
+),
+
 final as (
     select 
         part_key,
@@ -21,9 +40,10 @@ final as (
         type,
         size,
         container,
-        retail_price
+        retail_price,
+        category
     from
-        part
+        parts_category
 )
 select *
 from final  

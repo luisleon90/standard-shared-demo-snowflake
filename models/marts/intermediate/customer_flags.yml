@@ -1,0 +1,21 @@
+version: 2
+models:
+- name: customer_flags
+  description: This model identifies and categorizes customers based on their lifetime
+    purchase value. It joins customer data with order data to calculate the total
+    spending of each customer and flags them as high, mid, or low value based on predefined
+    thresholds.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: lifetime_value
+    description: The total amount spent by the customer across all orders.
+  - name: is_high_value
+    description: Indicates whether a customer is considered high value, based on a
+      lifetime value exceeding 3,000,000.
+  - name: is_mid_value
+    description: Indicates whether a customer is considered mid value, based on a
+      lifetime value between 1,000,000 and 2,999,999.
+  - name: is_low_value
+    description: Indicates whether a customer is considered low value, based on a
+      lifetime value between 0 and 999,999.
