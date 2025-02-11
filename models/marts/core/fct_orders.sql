@@ -7,6 +7,7 @@
         lookback=3,
         begin=microbatch_begin(),
         full_refresh=True,
+        concurrent_batches=false,
         tags = ['finance']
     )
 }}
