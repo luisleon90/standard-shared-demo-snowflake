@@ -1,0 +1,22 @@
+semantic_models:
+- name: sam_test_model
+  description: This model aggregates the total net sales for each month by truncating
+    the order date to the month level and summing the net item sales amount. It is
+    useful for analyzing monthly sales performance.
+  model: ref('fct_order_items')
+  defaults:
+    agg_time_dimension: month
+  dimensions:
+  - name: month
+    description: The month extracted from the order date, used for grouping sales
+      data.
+    type: time
+    type_params:
+      time_granularity: month
+  measures:
+  - name: total_net_sales
+    description: The total net sales amount for each month, calculated by summing
+      the net item sales amount.
+    agg: sum
+    create_metric: true
+  primary_entity: sam_test_model

@@ -1,0 +1,17 @@
+version: 2
+models:
+- name: sam_test_model
+  description: This model aggregates the total net sales for each month by truncating
+    the order date to the month level and summing the net item sales amount. It is
+    useful for analyzing monthly sales performance.
+  columns:
+  - name: month
+    description: The month extracted from the order date, used for grouping sales
+      data.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for each month, calculated by summing
+      the net item sales amount.
+    data_tests:
+      - not_null
