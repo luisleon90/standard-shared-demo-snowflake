@@ -43,7 +43,8 @@ final as (
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
         order_item.item_tax_amount,
-        order_item.net_item_sales_amount
+        order_item.net_item_sales_amount,
+        datediff(day, order_item.receipt_date, current_date) as days_between_receipt_and_today
 
 
     from
