@@ -77,11 +77,11 @@ dbt-cloud:
 models:
   analytics:
     staging:
-      +materialized: view
+      +materialized: table
 
     marts:
       core:
-        +materialized: table
+        +materialized: xyw
         +grants:  
           select: ['dashboard_user']
       
