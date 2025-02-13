@@ -19,9 +19,7 @@ final as (
         name,
         brand,
         type,
-        3 as size,
-        --retail_price,
-        'amazing' as parts_desc
+        3 as size
     from
         part
 )
