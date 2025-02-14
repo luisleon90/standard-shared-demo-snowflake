@@ -1,0 +1,24 @@
+jobs:
+  datamart_metrics:
+    account_id: 43791  # You'll need to update this
+    environment_id: 134459  # You'll need to update this
+    project_id: 176941  # You'll need to update this
+    name: "Restaurant Datamart Metrics Pipeline"
+    execute_steps:
+      - "dbt run --select datamart_restaurant__metrics_l6m_v2 --project-dir dbt_transformations_charts/"
+      - "dbt run --select top_chart_monthly_history --project-dir dbt_transformations_charts/"
+      - "dbt run --select export.engineering_platform.monthly --project-dir dbt_transformations_charts/"
+    execution:
+      timeout_seconds: 3600  # 1 hour timeout
+    generate_docs: false
+    run_generate_sources: true
+    schedule:
+      cron: "0 0 * * *"  # Daily at midnight, adjust as needed
+    settings:
+      target_name: production
+      threads: 4
+    state: 1
+    triggers:
+      git_provider_webhook: false
+      github_webhook: false
+      schedule: true
