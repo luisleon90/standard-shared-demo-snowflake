@@ -1,0 +1,26 @@
+WITH order_items AS (
+  SELECT
+    ORDER_KEY,
+    LINE_NUMBER
+  FROM {{ ref('order_items') }}
+), aggregation_1 AS (
+  SELECT
+    ORDER_KEY,
+    COUNT(LINE_NUMBER) AS LINE_ITEM_COUNT
+  FROM order_items
+  GROUP BY
+    ORDER_KEY
+), order_1 AS (
+  SELECT
+    *
+  FROM aggregation_1
+  ORDER BY
+    ORDER_KEY ASC
+), agg_line_items_per_order AS (
+  SELECT
+    *
+  FROM order_1
+)
+SELECT
+  *
+FROM agg_line_items_per_order
