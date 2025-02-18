@@ -23,8 +23,8 @@ parts_category as (
         container,
         retail_price,
         case
-            when size < 5 then 'Small'
-            when size between 5 and 20 then 'Medium'
+            when size < 10 then 'Small'
+            when size between 10 and 20 then 'Medium'
             else 'Large'
         end as category
     from
