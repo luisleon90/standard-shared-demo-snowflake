@@ -38,6 +38,7 @@ final as (
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
+        case orders.status_code when '0' THEN 'Completed' WHEN 'F' then 'Returned' when 'P' then 'Pending' END as status_description,
         orders.clerk_name,
         orders.ship_priority,     
         1 as order_count,
