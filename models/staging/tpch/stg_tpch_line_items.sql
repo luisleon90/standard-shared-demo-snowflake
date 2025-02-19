@@ -24,6 +24,7 @@ renamed as (
         case 
             when l_returnflag in ('R') then 'returned'
             when l_returnflag in ('A') then 'accepted'
+            -- this is a test--
             else 'unknown'
         end as return_flag, 
 
