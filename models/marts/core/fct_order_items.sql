@@ -29,7 +29,10 @@ final as (
         order_item.ship_date,
         order_item.commit_date,
         order_item.receipt_date,
-        order_item.ship_mode,
+        case 
+            when order_item.ship_mode = 'AIR' then 'plane'
+            else order_item.ship_mode
+        end as ship_mode,
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
         order_item.base_price,
