@@ -25,6 +25,7 @@ order_item_summary as (
         sum(net_item_sales_amount) as net_item_sales_amount,
         count_if( is_return = true ) as return_count,
         count_if (is_return = false) as non_return_count
+        --
     from order_item
     group by
         1
@@ -47,6 +48,7 @@ final as (
         order_item_summary.item_discount_amount,
         order_item_summary.item_tax_amount,
         order_item_summary.net_item_sales_amount
+        --
     from
         orders
         inner join order_item_summary
