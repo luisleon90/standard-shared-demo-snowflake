@@ -12,15 +12,17 @@ line_item as (
 )
 select 
 
-    line_item.order_item_key,
+    line_item.order_item_key as order_item_keyz,
     orders.order_key,
     orders.customer_key,
     line_item.part_key,
     line_item.supplier_key,
     orders.order_date,
     orders.order_time,
-    orders.status_code as order_status_code,
-    
+    case 
+        when orders.status_code = 'F' then 'Flag'
+        else orders.status_code
+    end as order_status_code,
     
     line_item.is_return,
     
