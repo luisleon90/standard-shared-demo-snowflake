@@ -1,0 +1,16 @@
+version: 2
+models:
+- name: agg_daily_returned_orders
+  description: This model aggregates daily returned orders, calculating a weighted
+    count of returned order items. It is useful for analyzing trends in product returns
+    over time.
+  columns:
+  - name: ds
+    description: The date of the order, used as a reference point for daily aggregation.
+    data_tests:
+      - not_null
+  - name: y
+    description: A weighted count of returned order items, calculated as 2.5 times
+      the number of returned items for the day.
+    data_tests:
+      - not_null
