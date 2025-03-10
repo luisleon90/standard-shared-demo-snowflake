@@ -28,11 +28,7 @@ final as (
         customer.customer_key,
         customer.name,
         customer.address,
-        --- Break the contract 
-        -- nation.nation_key as nation_key, 
         nation.name as nation,
-        --- Break the contract again
-        -- region.region_key as region_key,
         region.name as region,
         customer.phone_number,
         {{ cents_to_dollars('customer.account_balance') }} as account_balance,
