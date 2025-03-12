@@ -1,8 +1,4 @@
-{{
-    config(
-        post_hook="{{ grant_permissions(this) }}"
-    )
-}}
+
 SELECT 
     fct_orders.*,
     dim_customers.nation,
