@@ -25,7 +25,7 @@ customer_flags as (
 
 final as (
     select 
-        customer.customer_key,
+        customer.customer_key123,
         customer.name,
         customer.address,
         --- Break the contract 

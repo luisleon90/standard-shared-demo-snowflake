@@ -82,8 +82,7 @@ models:
     marts:
       core:
         +materialized: table
-        +grants:  
-          select: ['dashboard_user']
+        +schema: core
       
 seeds:
   analytics:
