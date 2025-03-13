@@ -1,6 +1,6 @@
 version: 2
 
-
+#Metrics: Take measures as input
 metrics:
   # Simple metrics
   - name: total_revenue

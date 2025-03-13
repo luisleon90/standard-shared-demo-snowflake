@@ -10,7 +10,7 @@ semantic_models:
     defaults:
       agg_time_dimension: order_time
 
-#These usually correspond to keys in the table
+#Entities: These usually correspond to keys in the table
     entities:
       - name: customer_order
         type: primary
@@ -19,7 +19,7 @@ semantic_models:
         type: foreign
         expr: customer_key
 
-#Either catgorical or time. The dimentions you want to group by 
+#Dimensions: Either catgorical or time. The dimentions you want to group by 
     dimensions:
       - name: order_time
         type: time
@@ -41,7 +41,7 @@ semantic_models:
         type: categorical
         expr: clerk_name
 
-#These are aggregrations on the columns in the table 
+#Measures: These are aggregrations on the columns in the table 
     measures:
       - name: total_revenue
         agg: sum
