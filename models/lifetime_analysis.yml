@@ -1,0 +1,10 @@
+models:
+  - name: lifetime_analysis
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: total_net_item_sales_amount
+        data_tests:
+          - not_null
