@@ -107,10 +107,13 @@ models:
     description: puts customers into tiers (1-4)
     columns:
       - name: customer_key
+        description: unique identifier for each customer.
         data_tests:
           - unique
       - name: lifetime_value
+        description: total spending of a customer across all orders, used to determine their tier.
       - name: tier_name
+        description: classification of customers into tiers (tier1 to tier4) based on their lifetime value.
   
 unit_tests:
   - name: tiers_are_working
