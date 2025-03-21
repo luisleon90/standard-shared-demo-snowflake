@@ -1,0 +1,18 @@
+nullversion: 2
+models:
+- name: suppliers_aggrgate_report
+  description: This model provides an aggregated report of suppliers, focusing on
+    their total account balance. It identifies suppliers with a high account balance,
+    which is useful for financial analysis and decision-making.
+  columns:
+  - name: supplier_key
+    description: A unique identifier for each supplier.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_account_balance
+    description: The total balance of accounts for a supplier, used to assess financial
+      standing.
+  - name: is_high_balance
+    description: Indicates whether a supplier's total account balance exceeds 3000,
+      useful for identifying key suppliers.
