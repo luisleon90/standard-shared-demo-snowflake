@@ -151,6 +151,16 @@ sources:
     description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset](https://docs.snowflake.com/en/user-guide/sample-data-tpch.html) to create a sample project to emulate what a production project might look like!
     database: raw
     schema: tpch_now
+    freshness:
+      warn_after:
+        count: 24
+        period: hour
+      error_after:
+        count: 48
+        period: hour
+    loaded_at_field: o_ordertime
+ 
+
     tables:
       - name: orders
         description: main order tracking table
@@ -185,8 +195,8 @@ sources:
           - name: o_comment
             description: '{{ doc("comment") }}'
       - name: lineitem
-        schema: tpch_now
         description: main lineitem table
+        freshness: null
         columns:
           - name: l_orderkey
             description: Foreign Key to O_ORDERKEY
@@ -239,3 +249,35 @@ sources:
             description: method of shipping
           - name: l_comment
             description: '{{ doc("comment") }}'
+
+  - name: movie_reviews
+    description: This data set contains the text of movies reviews from IMDB and the true sentiment score of each review.
+    database: analytics
+    schema: raw
+    tables:
+      - name: raw_movie_reviews
+        description: main review table
+        
+        columns:
+          - name: review_text
+            description: movie review text
+            data_tests: 
+              - not_null
+          - name: sentiment_value
+            description: sentiemnt score, either 0 or 1 where 0 is negative and 1 is positive
+            data_tests: 
+              - not_null
+              - accepted_values:
+                  values: [1,0]
+                  severity: warn
+          - name: id
+            description: primary key of the movie review table
+            data_tests: 
+              - not_null
+              - unique
+          - name: movie_id
+            description: foreign key identifying which movie the review is for
+            data_tests: 
+              - not_null
+          - name: response_time
+            description: Time the review was analyzed.
