@@ -7,7 +7,7 @@
 
 with customer as (
 
-    select 1, * from {{ ref('stg_tpch_customers') }}
+    select 2, * from {{ ref('stg_tpch_customers') }}
 
 ),
 nation as (
