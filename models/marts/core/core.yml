@@ -63,6 +63,8 @@ models:
         description: low revenue account
     versions:
       - v: 1
+        config: 
+          enabled: false
         columns:
           - include: all
             exclude: [is_high_value,is_mid_value,is_low_value]
