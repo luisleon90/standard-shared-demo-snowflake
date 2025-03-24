@@ -9,6 +9,7 @@ models:
     description: The date of the order, used as a reference point for daily aggregation.
     data_tests:
       - not_null
+      - unique
   - name: y
     description: A weighted count of returned order items, calculated as 2.5 times
       the number of returned items for the day.
