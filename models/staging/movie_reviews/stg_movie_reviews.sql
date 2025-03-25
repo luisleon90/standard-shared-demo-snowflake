@@ -11,7 +11,7 @@ renamed as (
     select
         id as movie_review_id,
         movie_id,
-        response_time as review_time,
+        response_time::date as review_time,
         review_text as review_txt,
     case 
         when sentiment_value = 0 then -1

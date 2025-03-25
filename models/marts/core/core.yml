@@ -22,29 +22,29 @@ models:
           - unique
           - not_null
       - name: region
-        data_type: varchar(25)
+        data_type: string
         description: region name
         data_tests:
           - accepted_values:
               values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
               severity: warn
       - name: name
-        data_type: varchar(25)
+        data_type: string
         description: customer id
       - name: address
-        data_type: varchar(40)
+        data_type: string
         description: address of the customer
       - name: nation
-        data_type: varchar(25)
+        data_type: string
         description: nation name
       - name: phone_number
-        data_type: varchar(15)
+        data_type: string
         description: phone number of the customer
       - name: account_balance
         data_type: number(38,0)
         description: '{{ doc("account_balance") }}'
       - name: market_segment
-        data_type: varchar(10)
+        data_type: string
         description: market segment of the customer
       - name: lifetime_value
         data_type: int
@@ -53,13 +53,13 @@ models:
         data_type: string
         description: tier of the customer
       - name: is_high_value
-        data_type: varchar(1)
+        data_type: string
         description: high revenue account
       - name: is_mid_value
-        data_type: varchar(1)
+        data_type: string
         description: mid revenue account
       - name: is_low_value
-        data_type: varchar(1)
+        data_type: string
         description: low revenue account
     versions:
       - v: 1
