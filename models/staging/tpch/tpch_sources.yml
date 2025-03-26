@@ -168,8 +168,6 @@ sources:
             description: raw price
           - name: o_orderdate
             description: date the order was made
-          - name: o_ordertime
-            description: time the order was made
           - name: o_orderpriority
             description: code associated with the order
           - name: o_clerk
