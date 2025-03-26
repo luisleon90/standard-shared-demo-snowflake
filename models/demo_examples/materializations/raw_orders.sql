@@ -9,7 +9,7 @@ select
 
 union select
     2 as order_id,
-    1 as customer_id,
+    1 as customer_id as customer,
     'completed' as status,
     cast('2018-01-02' as date) as order_date,
     cast('2018-01-02' as date) as modified_at
