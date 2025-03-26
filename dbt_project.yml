@@ -84,8 +84,9 @@ models:
     marts:
       core:
         +materialized: table
-        +grants:  
-          select: ['dashboard_user']
+        # Removing Grants until fixing it for BQ
+        # +grants:  
+          # select: ['dashboard_user']
       
 seeds:
   analytics:

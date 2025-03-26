@@ -1,19 +1,12 @@
-{{
-    config(
-        materialized = 'table',
-    )
-}}
+{{config(materialized='table')}}
 
 with days as (
-
-    {{
-        dbt_utils.date_spine(
-            'day',
-            "to_date('01/01/1990','mm/dd/yyyy')",
-            "to_date('01/01/2027','mm/dd/yyyy')"
-        )
+    {{dbt.date_spine(
+        'day',
+        "DATE(2000,01,01)",
+        "DATE(2025,01,01)"
+    )
     }}
-
 ),
 
 final as (
@@ -21,4 +14,8 @@ final as (
     from days
 )
 
-select * from final
+select *
+from final
+-- filter the time spine to a specific range
+where date_day > date_add(DATE(current_timestamp()), INTERVAL -4 YEAR)
+and date_day < date_add(DATE(current_timestamp()), INTERVAL 30 DAY)

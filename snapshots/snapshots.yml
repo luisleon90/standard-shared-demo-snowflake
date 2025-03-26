@@ -2,7 +2,7 @@
   - name: fct_orders_snapshot
     relation: ref('fct_orders')
     config:
-      unique_key: order_id
+      unique_key: order_key
       strategy: timestamp
-      updated_at: modified_at
+      updated_at: order_date
       invalidate_hard_deletes: true
