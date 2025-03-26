@@ -37,6 +37,12 @@ final as (
         orders.order_date,
         orders.customer_key,
         orders.status_code,
+        case 
+            when orders.status_code = '0' then 'complete'
+            when orders.status_code = 'F' then 'returned'
+            when orders.status_code = 'P' then 'pending'
+            else 'unknown'
+        end as status_description,
         orders.priority_code,
         orders.clerk_name,
         orders.ship_priority,     
