@@ -113,6 +113,8 @@ models:
         description: numeric representation of the shipping priority, zero being the default
       - name: comment
         description: '{{ doc("comment") }}'
+      - name: order_time
+        description: time the order was made
 
   - name: stg_tpch_part_suppliers
     description: staging layer for suppliers data
