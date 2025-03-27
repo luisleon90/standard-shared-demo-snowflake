@@ -3,8 +3,8 @@
 with days as (
     {{dbt.date_spine(
         'day',
-        "DATE(2000,01,01)",
-        "DATE(2025,01,01)"
+        "DATE(2015,01,01)",
+        "DATE(2026,01,01)"
     )
     }}
 ),
