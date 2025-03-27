@@ -63,3 +63,50 @@ semantic_models:
     agg: count_distinct
     create_metric: true
     expr: customer_key
+
+metrics:
+- name: total_revenue
+  description: Total revenue from all orders.
+  label: Total Revenue
+  type: simple
+  type_params:
+    measure:
+      name: total_revenue
+- name: total_customers
+  description: Total number of distinct customers.
+  label: Total Customers
+  type: simple
+  type_params:
+    measure:
+      name: total_customers
+- name: average_revenue_per_customer
+  description: Average revenue generated per customer.
+  label: Average Revenue per Customer
+  type: derived
+  type_params:
+    expr: total_revenue / total_customers
+    metrics:
+    - name: total_revenue
+    - name: total_customers
+
+- name: cumulative_revenue_ttm
+  description: Cumulative revenue for the trailing twelve months
+  type: cumulative
+  label: Cumulative Revenue (TTM)
+  type_params:
+    measure: total_revenue
+    window: 12 months
+
+saved_queries:
+  - name: metrics_cumulative_revenue_total
+    description: Cumulative total revenue
+    query_params:
+      metrics:
+        - cumulative_revenue_ttm
+      group_by:
+        - TimeDimension('metric_time', 'day')
+    exports:
+      - name: cumulative_revenue
+        config:
+          export_as: table
+          schema: aa_metrics
