@@ -29,10 +29,12 @@ semantic_models:
   - name: customer_tier
     type: categorical
   measures:
-  - name: total_gross_sales
-    description: Total sales before taxes/adjustments.
+  - name: total_revenue
     agg: sum
-    create_metric: true
+    expr: gross_item_sales_amount
+  - name: total_customers
+    agg: count_distinct
+    expr: customer_key
   - name: total_net_sales
     description: Total sales after adjustments.
     agg: sum
