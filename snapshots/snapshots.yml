@@ -4,5 +4,5 @@
     config:
       unique_key: order_key
       strategy: timestamp
-      updated_at: order_date
+      updated_at: timestamp(order_date)
       invalidate_hard_deletes: true
