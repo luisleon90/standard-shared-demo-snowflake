@@ -1,27 +1,20 @@
-{{
-    config(
-        materialized = 'table',
-    )
-}}
+{{ config(materialized='table') }}
 
 with hours as (
-
-    {{
-        dbt.date_spine(
-            'hour',
-            "DATE('01/01/2000','mm/dd/yyyy')",
-            "DATE('01/01/2025','mm/dd/yyyy')"
-        )
-    }}
-
+    {{ dbt.date_spine(
+        'hour',
+        "DATETIME(2000, 01, 01, 00, 00, 00)",
+        "DATETIME(2025, 01, 01, 00, 00, 00)"
+    ) }}
 ),
 
 final as (
-    select cast(date_hour as timestamp) as date_hour
+    select cast(date_hour as datetime) as date_hour
     from hours
 )
 
-select * from final
+select *
+from final
 -- filter the time spine to a specific range
-where date_day > dateadd(year, -4, current_timestamp()) 
-and date_hour < dateadd(day, 30, current_timestamp())
+where date_hour > datetime_sub(current_datetime(), interval 4 year)
+  and date_hour < datetime_add(current_datetime(), interval 30 day)

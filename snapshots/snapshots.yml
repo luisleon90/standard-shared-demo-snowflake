@@ -1,6 +1,6 @@
  snapshots:
-  - name: fct_orders_snapshot
-    relation: ref('fct_orders')
+  - name: order_snapshots
+    relation: ref('stg_tpch_orders')
     config:
       unique_key: order_key
       strategy: timestamp
