@@ -1,5 +1,5 @@
 {% macro money(col) -%}
-::decimal(16,3)
+::numeric(20,3)
 {%- endmacro %}
 
 
