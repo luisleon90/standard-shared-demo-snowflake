@@ -1,0 +1,30 @@
+semantic_models:
+- name: suppliers
+  description: Suppliers dimensions table
+  model: ref('dim_suppliers')
+  entities:
+  - name: supplier
+    type: primary
+    expr: supplier_key
+  dimensions:
+  - name: name
+    expr: supplier_name
+    type: categorical
+  - name: address
+    expr: supplier_address
+    type: categorical
+  - name: nation
+    type: categorical
+  - name: region
+    type: categorical
+  - name: phone_number
+    type: categorical
+  measures:
+  - name: account_balance
+    description: The account balance of the supplier.
+    agg: sum
+    create_metric: true
+  - name: count_supplier
+    agg: count
+    create_metric: true
+    expr: supplier_key
