@@ -18,6 +18,7 @@ select
     line_item.part_key,
     line_item.supplier_key,
     orders.order_date,
+    datediff('day', orders.order_date, current_date) as order_age,
     orders.status_code as order_status_code,
     
     
