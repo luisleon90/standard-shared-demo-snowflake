@@ -1,7 +1,7 @@
 {{
     config(
         materialized='model',
-        tags = ['ml', 'model']
+        tags = ['ml', 'model'],
         ml_config={
             'model_type': 'kmeans',
             'num_clusters': 4,
