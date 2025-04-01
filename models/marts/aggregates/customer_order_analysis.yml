@@ -1,0 +1,58 @@
+models:
+  - name: customer_order_analysis
+    columns:
+      - name: customer_key
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_name
+        data_tests:
+          - not_null
+      - name: region
+        data_tests:
+          - not_null
+      - name: market_segment
+        data_tests:
+          - not_null
+      - name: total_orders
+        data_tests:
+          - not_null
+      - name: total_spent
+        data_tests:
+          - not_null
+      - name: total_items_purchased
+        data_tests:
+          - not_null
+      - name: avg_order_value
+        data_tests:
+          - not_null
+      - name: last_order_date
+        data_tests:
+          - not_null
+      - name: first_order_date
+        data_tests:
+          - not_null
+      - name: return_count
+        data_tests:
+          - not_null
+      - name: unique_products_purchased
+        data_tests:
+          - not_null
+      - name: purchased_brands
+        data_tests:
+          - not_null
+      - name: customer_summary
+        data_tests:
+          - not_null
+      - name: spending_quartile
+        data_tests:
+          - not_null
+      - name: regional_rank
+        data_tests:
+          - not_null
+      - name: is_loyal_customer
+        data_tests:
+          - not_null
+      - name: spending_category
+        data_tests:
+          - not_null
