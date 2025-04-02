@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: llm_models
+    database: sales-demo-project-314714
+    schema: partner_ai_models
+    tables:
+      - name: gemini_pro
+        description: "Remote LLM model connecting to gemini-1.0-pro"
