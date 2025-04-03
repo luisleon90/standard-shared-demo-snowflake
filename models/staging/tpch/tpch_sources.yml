@@ -107,6 +107,11 @@ sources:
 
       - name: region
         description: region mapping
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/region_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1
         columns:
           - name: r_regionkey
             description: 5 regions are populated
@@ -231,3 +236,20 @@ sources:
           - name: l_comment
             description: '{{ doc("comment") }}'  
 
+
+  - name: tpch_gcs
+    description: TPCH tables from GCS external storage
+    tables:
+      - name: region
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/region_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1
+
+      - name: supplier
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/supplier_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1   
