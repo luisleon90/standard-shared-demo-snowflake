@@ -30,6 +30,7 @@ final as (
         customer.address,
         nation.name as nation,
         region.name as region,
+        customer.phone_number,
         {{ cents_to_dollars('customer.account_balance') }} as account_balance,
         customer.market_segment,
         customer_flags.lifetime_value,
