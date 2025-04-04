@@ -33,7 +33,6 @@ final as (
         nation.name as nation,
         {# region.region_key as region_key, #}
         region.name as region,
-        customer.phone_number,
         {{ cents_to_dollars('customer.account_balance') }} as account_balance,
         customer.market_segment,
         customer_tier.lifetime_value,
