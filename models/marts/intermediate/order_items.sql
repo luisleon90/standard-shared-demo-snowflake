@@ -19,6 +19,7 @@ select
     line_item.supplier_key,
     orders.order_date,
     orders.status_code as order_status_code,
+    1 as test_column,
     
     
     line_item.is_return,
