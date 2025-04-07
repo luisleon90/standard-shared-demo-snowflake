@@ -1,0 +1,22 @@
+nullversion: 2
+models:
+- name: fct_delivery_dates
+  description: This model calculates the estimated delivery dates for orders based
+    on their priority and formats the total price of the order. It helps in planning
+    and managing delivery schedules efficiently.
+  columns:
+  - name: order_key
+    description: A unique identifier for each order.
+    data_tests:
+      - unique
+      - not_null
+  - name: order_date
+    description: The date when the order was placed.
+    data_tests:
+      - not_null
+  - name: estimated_delivery_date
+    description: The calculated date when the order is expected to be delivered based
+      on its priority.
+  - name: formatted_total_price
+    description: The total price of the order formatted as a string with commas and
+      two decimal places.
