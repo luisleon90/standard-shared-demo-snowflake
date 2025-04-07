@@ -52,22 +52,15 @@ models:
       +materialized: view
 
     marts:
-      ml :
-        enabled : true
-        schema: ml
-        materialized : model
       core:
         +materialized: table
-        # Removing Grants until fixing it for BQ
-        # +grants:  
-          # select: ['dashboard_user']
-      
-seeds:
-  analytics:
-    snowflake_contract_rates:
-      +column_types:
-        effective_date: DATE
-        rate: NUMBER
+        +grants:  
+          roles/bigquery.dataViewer: [serviceAccount:dbt-cloud@sales-demo-project-314714.iam.gserviceaccount.com]
+    ml :
+      enabled : true
+      schema: ml
+      materialized : model
+
 
 snapshots:
   +target_schema: snapshots_dev
