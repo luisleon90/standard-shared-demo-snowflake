@@ -1,21 +1,22 @@
 SELECT
   text,
   label,
-  CONCAT('Please categorize this movie review as either Positive or Negative. Here is an example. Review: I dislike this movie, Sentiment: Negative',' Review: review Sentiment:') as prompt_template,
+  CONCAT('For the given movie review classify as either Positive or Negative. Here are two examples. Input Review: I dislike this movie, Output Sentiment: Negative Input Review: Outstanding movie!, Output Sentiment: Positive',' Review: review Sentiment:') as prompt_template,
   ml_generate_text_llm_result as llm_result
 FROM
   ML.GENERATE_TEXT(
     MODEL {{ source('llm_models', 'gemini_pro') }},
     (
     SELECT
-      CONCAT('Please categorize this movie review as either Positive or Negative. Here is an example. Review: I dislike this movie, Sentiment: Negative',' Review: ', text, ', Sentiment:') AS prompt,
+      CONCAT('For the given movie review classify as either Positive or Negative. Here are two examples. Input Review: I dislike this movie, Output Sentiment: Negative Input Review: Outstanding movie!, Output Sentiment: Positive', text, ', Sentiment:') AS prompt,
       text,
       label
     FROM
       {{ source('raw_ai', 'smallimdbreviews') }}
     LIMIT
-      10 ),
-    STRUCT(0.2 AS temperature,
+      40 ),
+    STRUCT(0.5 AS temperature,
       50 AS max_output_tokens,
-      0.8 AS top_p,
-      40 AS top_k, TRUE AS flatten_json_output))
+      1.0 AS top_p,
+      40 AS top_k, 
+      TRUE AS flatten_json_output))

@@ -1,0 +1,6 @@
+version: 2
+models:
+  - name: dataproc
+    config:
+      submission_method: serverless
+      dataproc_region: us-central1
