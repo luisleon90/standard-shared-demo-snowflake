@@ -3,7 +3,7 @@ select
     label,
     ml_generate_text_llm_result as llm_result,
     CONCAT(
-        'Please categorize this movie review as either Positive or Negative. Here is an example. Review: I dislike this movie, Sentiment: Negative',
+        'Please categorize this movie review as either Positive or Negative. Here is an example. Review: I dislike this movie, Sentiment: Negatif',
         ' Review: review Sentiment:'
     ) as prompt_template
 from
