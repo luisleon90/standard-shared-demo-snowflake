@@ -1,8 +1,9 @@
- #snapshots:
- # - name: order_snapshots
- #   relation: ref('stg_tpch_orders')
- #   config:
- #     unique_key: order_key
- #     strategy: timestamp
- #     updated_at: timestamp(order_date)
- #     invalidate_hard_deletes: true
+snapshots:
+  - name: order_snapshots
+    relation: ref('stg_tpch_orders')
+    config:
+      unique_key: order_key
+      strategy: check
+      check_cols:
+        - status_code
+      hard_deletes: invalidate
