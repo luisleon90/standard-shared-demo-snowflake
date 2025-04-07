@@ -1,0 +1,20 @@
+version: 2
+models:
+- name: customer_flags
+  description: This model identifies customer value segments based on their lifetime
+    purchase value. It categorizes customers into high, mid, and low value segments,
+    which can be used for targeted marketing and customer relationship management.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: lifetime_value
+    description: The total purchase value accumulated by a customer over their lifetime.
+  - name: is_high_value
+    description: Indicates if a customer is considered high value based on their lifetime
+      purchase value exceeding 3,001,000.
+  - name: is_mid_value
+    description: Indicates if a customer is considered mid value based on their lifetime
+      purchase value being between 1,000,000 and 2,999,999.
+  - name: is_low_value
+    description: Indicates if a customer is considered low value based on their lifetime
+      purchase value being between 0 and 999,999.
