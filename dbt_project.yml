@@ -28,6 +28,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 on-run-start:
   # - '{{create_udfs()}}' # comment / uncomment this line to build UDFs called in the create_udfs macro
+  - '{{ model_naming_standards_check() }}'
 
 on-run-end:
 
@@ -77,6 +78,8 @@ dbt-cloud:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
+  pre-hook:
+    - "{{ model_naming_standards_check() }}"
   analytics:
     staging:
       +materialized: view
