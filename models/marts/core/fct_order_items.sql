@@ -1,60 +1,60 @@
-{{
-    config(
-        materialized = 'table',
-        tags = ['finance']
-    )
-}}
-
-with order_item as (
-    
-    select * from {{ ref('order_items') }}
-
-),
-part_supplier as (
-    
-    select * from {{ ref('part_suppliers') }}
-
-),
-final as (
-    select 
-        order_item.order_item_key,
-        order_item.order_key,
-        order_item.order_date,
-        order_item.customer_key,
-        order_item.part_key,
-        order_item.supplier_key,
-        order_item.order_item_status_code,
-        order_item.is_return,
-        order_item.line_number,
-        order_item.ship_date,
-        order_item.commit_date,
-        order_item.receipt_date,
-        order_item.ship_mode,
-        part_supplier.cost as supplier_cost,
-        {# ps.retail_price, #}
-        order_item.base_price,
-        order_item.discount_percentage,
-        order_item.discounted_price,
-        order_item.tax_rate,
-        part_supplier.nation_key,
-        1 as order_item_count,
-        order_item.quantity,
-        order_item.gross_item_sales_amount,
-        order_item.discounted_item_sales_amount,
-        order_item.item_discount_amount,
-        order_item.item_tax_amount,
-        order_item.net_item_sales_amount
-
-    from
-        order_item
-        inner join part_supplier
-            on order_item.part_key = part_supplier.part_key and
-                order_item.supplier_key = part_supplier.supplier_key
-
-)
-select 
+WITH order_items AS (
+  SELECT
     *
-from
-    final
-order by
-    order_date
+  FROM {{ ref('order_items') }}
+), part_suppliers AS (
+  SELECT
+    *
+  FROM {{ ref('part_suppliers') }}
+), join_1 AS (
+  SELECT
+    part_suppliers.COST AS SUPPLIER_COST,
+    order_items.ORDER_ITEM_KEY,
+    order_items.ORDER_KEY,
+    order_items.ORDER_DATE,
+    order_items.CUSTOMER_KEY,
+    order_items.PART_KEY,
+    order_items.SUPPLIER_KEY,
+    order_items.ORDER_ITEM_STATUS_CODE,
+    order_items.IS_RETURN,
+    order_items.LINE_NUMBER,
+    order_items.SHIP_DATE,
+    order_items.COMMIT_DATE,
+    order_items.RECEIPT_DATE,
+    order_items.SHIP_MODE,
+    order_items.BASE_PRICE,
+    order_items.DISCOUNT_PERCENTAGE,
+    order_items.DISCOUNTED_PRICE,
+    order_items.TAX_RATE,
+    part_suppliers.NATION_KEY,
+    order_items.QUANTITY,
+    order_items.GROSS_ITEM_SALES_AMOUNT,
+    order_items.DISCOUNTED_ITEM_SALES_AMOUNT,
+    order_items.ITEM_DISCOUNT_AMOUNT,
+    order_items.ITEM_TAX_AMOUNT,
+    order_items.NET_ITEM_SALES_AMOUNT,
+    order_items.ORDER_STATUS_CODE
+  FROM order_items
+  JOIN part_suppliers
+    ON order_items.PART_KEY = part_suppliers.PART_KEY
+    AND order_items.SUPPLIER_KEY = part_suppliers.SUPPLIER_KEY
+), formula_1 AS (
+  SELECT
+    *,
+    1 AS ORDER_ITEM_COUNT,
+    GROSS_ITEM_SALES_AMOUNT - NET_ITEM_SALES_AMOUNT AS PROFIT
+  FROM join_1
+), order_1 AS (
+  SELECT
+    *
+  FROM formula_1
+  ORDER BY
+    ORDER_DATE ASC
+), fct_order_items AS (
+  SELECT
+    *
+  FROM order_1
+)
+SELECT
+  *
+FROM fct_order_items
