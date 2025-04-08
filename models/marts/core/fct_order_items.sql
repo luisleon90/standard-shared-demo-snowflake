@@ -43,7 +43,7 @@ final as (
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
         order_item.item_tax_amount,
-        'test column' as order_description         
+        order_item.net_item_sales_amount
 
     from
         order_item
