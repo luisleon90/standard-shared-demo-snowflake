@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('tpch', 'part') }}
+    select * from {{ source('tpch_sf001', 'part') }}
 
 ),
 

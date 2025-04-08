@@ -5,3 +5,4 @@ logs/
 
 env/
 fs_internal_packages/
+dbt.log
