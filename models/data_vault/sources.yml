@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: fabric_sa_demo
+    database: sa_demo
+    schema: dbt_dmorales
+    tables:
+      - name: accounts
+        identifier: SAMPLE_ACCOUNT
+        description: all company accounts
+          
+      - name: contacts
+        identifier: SAMPLE_CONTACT
+        description: all company contacts
+
+      - name: leads
+        identifier: SAMPLE_LEAD
+        description: company leads
+
+      - name: opportunites
+        identifier: SAMPLE_OPPORTUNITY
+        description: company opportunites
