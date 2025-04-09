@@ -1,15 +1,15 @@
 {{
     config(
-        materialized='incremental',
-        unique_key=['h_account_hk', 'effective_from']
+        materialized='table'
     )
 }}
 
+{% set stg_model_ref = ref('stg_salesforce_accounts') %}
+
 {%- set yaml_metadata -%}
-source_model: ref('stg_salesforce_accounts') 
-src_pk: h_account_hk        
+src_pk: h_account_hk
 src_hashdiff:
-  columns:                    
+  columns:
     - COMPANY_NAME
     - ACCOUNT_TYPE
     - BILLING_STREET
@@ -34,8 +34,8 @@ src_hashdiff:
     - ACTIVE_C
     - NUMBEROF_LOCATIONS_C
     - UPSELL_OPPORTUNITY_C
-  alias: s_account_hashdiff    
-src_payload:                 
+  alias: s_account_hashdiff
+src_payload:
     - COMPANY_NAME
     - ACCOUNT_TYPE
     - BILLING_STREET
@@ -60,18 +60,16 @@ src_payload:
     - ACTIVE_C
     - NUMBEROF_LOCATIONS_C
     - UPSELL_OPPORTUNITY_C
-    - OWNER_ID                
+    - OWNER_ID
     - PARENT_ID
-    - CREATED_DATE            
+    - CREATED_DATE
     - LAST_MODIFIED_DATE
-src_eff: dbt_load_ts          
-src_ldts: dbt_load_ts         
-src_source: record_source     
+src_eff: dbt_load_ts
+src_ldts: dbt_load_ts
+src_source: record_source
 {%- endset -%}
 
-
 {% set metadata_dict = fromyaml(yaml_metadata) %}
-
 
 {{ satellite(
     src_pk=metadata_dict.src_pk,
@@ -80,14 +78,5 @@ src_source: record_source
     src_eff=metadata_dict.src_eff,
     src_ldts=metadata_dict.src_ldts,
     src_source=metadata_dict.src_source,
-    source_model=metadata_dict.source_model
+    source_model=stg_model_ref
 ) }}
-
-
-{% if is_incremental() %}
-
-WHERE ({{ config.get('unique_key') | join(', ') }}) NOT IN (
-         SELECT {{ config.get('unique_key') | join(', ') }}
-         FROM {{ this }}
-     )
-{% endif %}

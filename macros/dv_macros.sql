@@ -14,15 +14,15 @@
 {%- set hub_table_name = source_model.name | replace('stg_salesforce__', '') %}
 {%- set hub_pk_name = 'h_' ~ hub_table_name ~ '_hk' %}
 
-{# Prepare business keys for hashing (handle NULLs, trim, uppercase, cast) #}
+{# Prepare business keys for hashing using CONCAT #}
 {%- set bk_casts = [] %}
 {%- for bk in business_keys -%}
-    {#-- Use CONCAT_WS for safer concatenation that handles NULLs gracefully if available, else fallback --#}
-    {#-- For Fabric T-SQL, simple concatenation with || or + might work, but casting helps --#}
+    {# Cast and handle NULLs within the CONCAT function #}
     {%- do bk_casts.append("UPPER(TRIM(COALESCE(CAST(" ~ bk ~ " AS VARCHAR(255)), '-1')))") -%}
 {%- endfor %}
-{#-- Adjust separator if needed, ensure consistent handling --#}
-{%- set concat_bk_sql = bk_casts | join(" || '|' || ") %}
+{# Use CONCAT function with a separator, joining the list of prepared columns #}
+{# The join filter now adds ', '|', ' between items for CONCAT syntax #}
+{%- set concat_bk_sql = "CONCAT(" ~ (bk_casts | join(", '|', ")) ~ ")" %}
 
 
 WITH SourceData AS (
@@ -71,14 +71,18 @@ WHERE rn = 1
         source_model (string): Reference to the source dbt model (e.g., ref('stg_salesforce__account')).
 #}
 
-{# Prepare payload columns for hashdiff (handle NULLs, trim, uppercase, cast) #}
+{# Prepare payload columns for hashdiff using CONCAT #}
 {%- set hashdiff_columns = src_hashdiff.columns %}
 {%- set hashdiff_alias = src_hashdiff.alias %}
 {%- set payload_casts = [] %}
 {%- for col in hashdiff_columns -%}
+     {# Cast and handle NULLs within the CONCAT function #}
     {%- do payload_casts.append("UPPER(TRIM(COALESCE(CAST(" ~ col ~ " AS VARCHAR(1000)), '-1')))") -%}
 {%- endfor %}
-{%- set concat_payload_sql = payload_casts | join(" || '|' || ") %}
+{# Use CONCAT function with a separator, joining the list of prepared columns #}
+{# The join filter now adds ', '|', ' between items for CONCAT syntax #}
+{%- set concat_payload_sql = "CONCAT(" ~ (payload_casts | join(", '|', ")) ~ ")" %}
+
 
 WITH SourceData AS (
     SELECT * FROM {{ source_model }}
@@ -105,13 +109,9 @@ HashedData AS (
 ),
 
 ChangesOnly AS (
-    -- Simplified SCD2: Select records from the latest batch only.
-    -- Assumes source provides delta or current state.
-    -- A full implementation would join HashedData with {{ this }} (target table)
-    -- and compare hashdiff values to insert only *new* versions.
     SELECT
         {{ src_pk }},
-        {{ hashdiff_alias }},
+        {{ hashdiff_alias }}, -- Keep hashdiff calculation in HashedData CTE
         effective_from,
         {{ src_ldts }},
         record_source,
@@ -122,11 +122,20 @@ ChangesOnly AS (
     WHERE rn_per_pk_batch = 1
 )
 
-SELECT * FROM ChangesOnly
+SELECT
+    {{ src_pk }},
+    CAST({{ hashdiff_alias }} AS VARCHAR(32)) as {{ hashdiff_alias }}, -- Explicit CAST here
+    effective_from,
+    {{ src_ldts }},
+    record_source,
+    {% for col in src_payload -%}
+    {{ col }}{% if not loop.last %},{% endif %}
+    {% endfor -%}
+FROM ChangesOnly
 
 {% endmacro %}
 
-{# -- Dispatcher Macros REMOVED/COMMENTED for debugging Fabric type issue --
+{# -- Dispatcher Macros REMOVED/COMMENTED for debugging Fabric issues --
 {% macro hub(business_keys, src_ldts, src_source, source_model) %}
   {{ return(adapter.dispatch('hub', 'dbtvault')(business_keys=business_keys, src_ldts=src_ldts, src_source=src_source, source_model=source_model)) }}
 {% endmacro %}
