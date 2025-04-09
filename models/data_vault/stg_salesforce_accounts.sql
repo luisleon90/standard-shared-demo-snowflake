@@ -2,82 +2,72 @@ with
 
 source as (
 
-    select * from {{ source('fabric_sa_demo', 'accounts') }}
+    select * from {{ source('fabric_sa_demo', 'accounts') }} -- Use your defined source
 
 ),
 
 renamed as (
 
     select
-        ID AS ACCOUNT_ID,
-        IS_DELETED,
-        MASTER_RECORD_ID,
+        -- Business Key
+        ID AS ACCOUNT_ID, 
+
+        -- Attributes for Satellite Payload / Hashdiff
         NAME AS COMPANY_NAME,
-        TYPE,
-        PARENT_ID,
+        TYPE AS ACCOUNT_TYPE,
         BILLING_STREET,
         BILLING_CITY,
         BILLING_STATE,
         BILLING_POSTAL_CODE,
         BILLING_COUNTRY,
-        BILLING_LATITUDE,
-        BILLING_LONGITUDE,
-        BILLING_GEOCODE_ACCURACY,
-        SHIPPING_STREET,
-        SHIPPING_CITY,
-        SHIPPING_STATE,
-        SHIPPING_POSTAL_CODE,
-        SHIPPING_COUNTRY,
-        SHIPPING_LATITUDE,
-        SHIPPING_LONGITUDE,
-        SHIPPING_GEOCODE_ACCURACY,
         PHONE,
         FAX,
         ACCOUNT_NUMBER,
         WEBSITE,
-        PHOTO_URL,
         SIC,
         INDUSTRY,
         ANNUAL_REVENUE,
         NUMBER_OF_EMPLOYEES,
         OWNERSHIP,
-        TICKER_SYMBOL,
-        DESCRIPTION,
-        RATING,
-        SITE,
-        OWNER_ID,
-        CREATED_DATE,
-        CREATED_BY_ID,
-        LAST_MODIFIED_DATE,
-        LAST_MODIFIED_BY_ID,
-        SYSTEM_MODSTAMP,
-        LAST_ACTIVITY_DATE,
-        LAST_VIEWED_DATE,
-        LAST_REFERENCED_DATE,
-        JIGSAW,
-        JIGSAW_COMPANY_ID,
-        CLEAN_STATUS,
+        DESCRIPTION AS ACCOUNT_DESCRIPTION,
+        RATING AS ACCOUNT_RATING,
         ACCOUNT_SOURCE,
-        DUNS_NUMBER,
-        TRADESTYLE,
-        NAICS_CODE,
-        NAICS_DESC,
-        YEAR_STARTED,
-        SIC_DESC,
-        DANDB_COMPANY_ID,
-        OPERATING_HOURS_ID,
         CUSTOMER_PRIORITY_C,
         SLA_C,
         ACTIVE_C,
         NUMBEROF_LOCATIONS_C,
         UPSELL_OPPORTUNITY_C,
-        SLASERIAL_NUMBER_C,
-        SLAEXPIRATION_DATE_C,
-        DELETED_DATETIMESTAMP,
+
+        -- Other useful columns (maybe not in hashdiff but in payload)
+        OWNER_ID,
+        PARENT_ID, 
+
+        -- Metadata from source
+        IS_DELETED,
+        CREATED_DATE,
+        LAST_MODIFIED_DATE,
+        SYSTEM_MODSTAMP,
         CREATED_DATETIMESTAMP,
-        MODIFIED_DATETIMESTAMP
+        MODIFIED_DATETIMESTAMP,
+
+        -- Calculated DV Columns ---------------
+
+        -- 1. Load Timestamp (using modification date as a proxy)
+        COALESCE(MODIFIED_DATETIMESTAMP, CREATED_DATETIMESTAMP, GETDATE()) AS dbt_load_ts,
+
+        -- 2. Record Source
+        'Salesforce Accounts' as record_source,
+
+        -- 3. Hub Hash Key (ensure casting and null handling)
+        CAST(HASHBYTES('MD5',
+             UPPER(TRIM(COALESCE(CAST(ID AS VARCHAR(255)), '-1')))
+            ) AS BINARY(16)
+        ) AS h_account_hk
+
+        ---------------------------------------
 
     from source
+    WHERE IS_DELETED = 0 OR IS_DELETED IS NULL -- Exclude deleted records
 
 )
 
