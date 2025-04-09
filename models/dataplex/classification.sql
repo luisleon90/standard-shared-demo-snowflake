@@ -1,7 +1,7 @@
 {{
     config(
         materialized = "table",
-        labels = {'owner': 'central_team', 'classification': 'has_pii'}
+        labels = {'owner': 'central_team', 'classification': 'has_pii', 'team': 'wildcats'}
     )
 }}
 

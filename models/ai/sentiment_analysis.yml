@@ -1,0 +1,15 @@
+models:
+  - name: sentiment_analysis
+    columns:
+      - name: text
+        data_tests:
+          - not_null
+      - name: label
+        data_tests:
+          - not_null
+      - name: prompt_template
+        data_tests:
+          - not_null
+      - name: llm_result
+        data_tests:
+          - not_null

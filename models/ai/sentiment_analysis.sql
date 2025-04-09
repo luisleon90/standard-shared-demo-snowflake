@@ -20,3 +20,4 @@ FROM
       1.0 AS top_p,
       40 AS top_k, 
       TRUE AS flatten_json_output))
+
