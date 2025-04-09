@@ -2,7 +2,7 @@
 
 {% macro hub(business_keys, src_ldts, src_source, source_model) %}
 {#
-    Generates a Hub table for Data Vault.
+    Generates a Hub table for Data Vault compatible with Fabric SQL Endpoint.
     Args:
         business_keys (list): List of column names making up the business key(s).
         src_ldts (string): Column name for the load date timestamp in the source model.
@@ -17,8 +17,11 @@
 {# Prepare business keys for hashing (handle NULLs, trim, uppercase, cast) #}
 {%- set bk_casts = [] %}
 {%- for bk in business_keys -%}
+    {#-- Use CONCAT_WS for safer concatenation that handles NULLs gracefully if available, else fallback --#}
+    {#-- For Fabric T-SQL, simple concatenation with || or + might work, but casting helps --#}
     {%- do bk_casts.append("UPPER(TRIM(COALESCE(CAST(" ~ bk ~ " AS VARCHAR(255)), '-1')))") -%}
 {%- endfor %}
+{#-- Adjust separator if needed, ensure consistent handling --#}
 {%- set concat_bk_sql = bk_casts | join(" || '|' || ") %}
 
 
@@ -31,7 +34,8 @@ HashedData AS (
         {{ business_keys | join(', ') }},
         {{ src_ldts }},
         {{ src_source }} AS record_source,
-        CAST(HASHBYTES('MD5', {{ concat_bk_sql }}) AS BINARY(16)) AS {{ hub_pk_name }},
+        -- Convert binary hash to VARCHAR hexadecimal string (Style 2: no 0x prefix)
+        CONVERT(VARCHAR(32), HASHBYTES('MD5', {{ concat_bk_sql }}), 2) AS {{ hub_pk_name }},
         ROW_NUMBER() OVER (
             PARTITION BY {{ business_keys | join(', ') }}
             ORDER BY {{ src_ldts }} ASC
@@ -56,7 +60,7 @@ WHERE rn = 1
 
 {% macro satellite(src_pk, src_hashdiff, src_payload, src_eff, src_ldts, src_source, source_model) %}
 {#
-    Generates a Satellite table for Data Vault with simplified SCD2 logic.
+    Generates a Satellite table for Data Vault compatible with Fabric SQL Endpoint.
     Args:
         src_pk (string): Column name of the Hub's hash key (Primary Key).
         src_hashdiff (dict): Contains 'columns' (list) for hashdiff calculation and 'alias' (string) for the hashdiff column name.
@@ -83,18 +87,19 @@ WITH SourceData AS (
 HashedData AS (
     SELECT
         {{ src_pk }},
-        CAST(HASHBYTES('MD5', {{ concat_payload_sql }}) AS BINARY(16)) AS {{ hashdiff_alias }},
+        -- Convert binary hash to VARCHAR hexadecimal string (Style 2: no 0x prefix)
+        CONVERT(VARCHAR(32), HASHBYTES('MD5', {{ concat_payload_sql }}), 2) AS {{ hashdiff_alias }},
         {% for col in src_payload -%}
         {{ col }},
         {% endfor -%}
         {{ src_eff }} AS effective_from,
         {{ src_ldts }},
         {{ src_source }} AS record_source,
-        -- Deduplicate within the batch for the same PK, keep latest based on ldts
-        ROW_NUMBER() OVER (
-            PARTITION BY {{ src_pk }}
-            ORDER BY {{ src_ldts }} DESC
-        ) as rn_per_pk_batch
+         -- Deduplicate within the batch for the same PK, keep latest based on ldts
+         ROW_NUMBER() OVER (
+             PARTITION BY {{ src_pk }}
+             ORDER BY {{ src_ldts }} DESC
+         ) as rn_per_pk_batch
     FROM SourceData
     WHERE {{ src_pk }} IS NOT NULL
 ),
@@ -102,6 +107,8 @@ HashedData AS (
 ChangesOnly AS (
     -- Simplified SCD2: Select records from the latest batch only.
     -- Assumes source provides delta or current state.
+    -- A full implementation would join HashedData with {{ this }} (target table)
+    -- and compare hashdiff values to insert only *new* versions.
     SELECT
         {{ src_pk }},
         {{ hashdiff_alias }},
@@ -119,12 +126,12 @@ SELECT * FROM ChangesOnly
 
 {% endmacro %}
 
-{# -- Dispatcher Macros REMOVED for debugging --
+{# -- Dispatcher Macros REMOVED/COMMENTED for debugging Fabric type issue --
 {% macro hub(business_keys, src_ldts, src_source, source_model) %}
-{{ return(adapter.dispatch('hub', 'dbtvault')(business_keys=business_keys, src_ldts=src_ldts, src_source=src_source, source_model=source_model)) }}
+  {{ return(adapter.dispatch('hub', 'dbtvault')(business_keys=business_keys, src_ldts=src_ldts, src_source=src_source, source_model=source_model)) }}
 {% endmacro %}
 
 {% macro satellite(src_pk, src_hashdiff, src_payload, src_eff, src_ldts, src_source, source_model) %}
-{{ return(adapter.dispatch('satellite', 'dbtvault')(src_pk=src_pk, src_hashdiff=src_hashdiff, src_payload=src_payload, src_eff=src_eff, src_ldts=src_ldts, src_source=src_source, source_model=source_model)) }}
+  {{ return(adapter.dispatch('satellite', 'dbtvault')(src_pk=src_pk, src_hashdiff=src_hashdiff, src_payload=src_payload, src_eff=src_eff, src_ldts=src_ldts, src_source=src_source, source_model=source_model)) }}
 {% endmacro %}
 #}
