@@ -26,7 +26,6 @@ customer_flags as (
 final as (
     select 
         customer.customer_key,
-        customer.name,
         customer.address,
         nation.name as nation,
         region.name as region,
