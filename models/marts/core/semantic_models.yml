@@ -46,6 +46,10 @@ semantic_models:
       - name: total_customers
         agg: count_distinct
         expr: customer_key
+      - name: turnover_total
+        agg: sum
+        expr: gross_item_sales_amount
+        create_metric: True
 
   - name: customers
     description: |
@@ -117,3 +121,7 @@ semantic_models:
       - name: total_expense
         agg: sum
         expr: supplier_cost
+      - name: quantity_total
+        agg: sum
+        expr: order_item_count
+        create_metric: True

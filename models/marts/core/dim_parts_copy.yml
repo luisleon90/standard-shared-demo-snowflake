@@ -1,0 +1,39 @@
+version: 2
+models:
+- name: dim_parts_copy
+  description: This model provides a detailed view of parts, including key attributes
+    such as manufacturer, brand, type, and retail price. It is designed to facilitate
+    analysis of part-related data, supporting inventory management and procurement
+    processes.
+  columns:
+  - name: part_key
+    description: A unique identifier for each part.
+    data_tests:
+      - unique
+      - not_null
+  - name: manufacturer
+    description: The company that produces the part.
+    data_tests:
+      - not_null
+  - name: name
+    description: The name of the part.
+    data_tests:
+      - not_null
+  - name: brand
+    description: The brand under which the part is sold.
+    data_tests:
+      - not_null
+  - name: type
+    description: The category or classification of the part, xyz
+    data_tests:
+      - not_null
+  - name: size
+    description: The size specification of the part.
+    data_tests:
+      - not_null
+  - name: container
+    description: The packaging or container type for the part.
+  - name: retail_price
+    description: The retail price of the part.
+    data_tests:
+      - not_null

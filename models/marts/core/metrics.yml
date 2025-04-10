@@ -65,6 +65,24 @@ metrics:
       numerator: total_revenue
       denominator: total_customers
 
+  - name: average_order_price
+    label: "Avg Price"
+    description: "Average price"
+    type: ratio
+    type_params:
+      numerator: turnover_total
+      denominator: quantity_total
+
+  - name: average_order_price_positive
+    label: "Avg Price Positive"
+    description: "Average price, but only for orders with positive average price"
+    type: ratio
+    type_params:
+      numerator: turnover_total
+      denominator: quantity_total
+    filter: |
+      {{ Metric('average_order_price', group_by=['customer_order']) }} > 0
+
   # Derived metrics
   - name: total_profit
     description: The total profit for the business
@@ -77,6 +95,8 @@ metrics:
           alias: revenue
         - name: total_expense
           alias: expense
+
+
 
 saved_queries:
   - name: metrics_sales_by_region

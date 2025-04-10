@@ -21,7 +21,8 @@ final as (
         type,
         size,
         container,
-        retail_price
+        retail_price,
+        current_timestamp as loaded_at
     from
         part
 )
