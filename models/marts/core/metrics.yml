@@ -24,6 +24,41 @@ metrics:
     type_params:
       measure: total_customers
 
+  - name: total_supplier_revenue
+    description: The total net revenue by supplier
+    type: simple
+    label: Total Supplier Revenue
+    type_params:
+      measure: supplier_revenue
+
+  - name: total_supplier_gross_revenue
+    description: The total gross revenue by supplier
+    type: simple
+    label: Total Supplier Gross Revenue
+    type_params:
+      measure: supplier_gross_revenue
+
+  - name: total_items_sold
+    description: The total number of items sold
+    type: simple
+    label: Total Items Sold
+    type_params:
+      measure: total_items_sold
+
+  - name: total_gross_sales
+    description: The total gross sales amount
+    type: simple
+    label: Total Gross Sales
+    type_params:
+      measure: total_gross_sales
+
+  - name: average_gross_sales
+    description: The average gross sales amount
+    type: simple
+    label: Average Gross Sales
+    type_params:
+      measure: average_gross_sales
+
   # Cumulative metrics
   - name: cumulative_revenue_total
     description: The cumulative revenue for the business
@@ -65,6 +100,7 @@ metrics:
       numerator: total_revenue
       denominator: total_customers
 
+<<<<<<< HEAD
   - name: average_order_price
     label: "Avg Price"
     description: "Average price"
@@ -82,6 +118,15 @@ metrics:
       denominator: quantity_total
     filter: |
       {{ Metric('average_order_price', group_by=['customer_order']) }} > 0
+=======
+  - name: average_items_per_sale
+    description: The average number of items per sale
+    type: ratio
+    label: Average Items per Sale
+    type_params:
+      numerator: total_items_sold
+      denominator: total_gross_sales
+>>>>>>> 96b389b6e73148957f8691a0bc37204db24566a9
 
   # Derived metrics
   - name: total_profit
