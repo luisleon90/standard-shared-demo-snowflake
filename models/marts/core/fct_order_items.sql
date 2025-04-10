@@ -1,6 +1,5 @@
 {{
     config(
-        materialized='incremental',
         tags = ['finance']
     )
 }}
@@ -45,19 +44,13 @@ final as (
         order_item.item_discount_amount,
         order_item.item_tax_amount,
         order_item.net_item_sales_amount
-        --
 
     from
         order_item
         inner join part_supplier
             on order_item.part_key = part_supplier.part_key and
                 order_item.supplier_key = part_supplier.supplier_key
-
-    {% if is_incremental() %}
-    -- this filter will only be applied on an incremental run
-    where order_date > (select max(order_date) from {{this}} )
-
-    {% endif %}                
+             
 )
 select 
     *
