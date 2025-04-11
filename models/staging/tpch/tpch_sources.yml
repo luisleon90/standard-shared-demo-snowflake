@@ -2,7 +2,7 @@ version: 2
 
 
 sources:
-  - name: tpch
+  - name: tpch_sf001
     description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset](https://docs.snowflake.com/en/user-guide/sample-data-tpch.html) to create a sample project to emulate what a production project might look like!
     database: raw
     schema: tpch_sf001
@@ -51,7 +51,7 @@ sources:
             description: Foreign Key to R_REGIONKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'region')
+                  to: source('tpch_sf001', 'region')
                   field: r_regionkey
           - name: n_comment
             description: '{{ doc("comment") }}'
@@ -90,13 +90,13 @@ sources:
             description: Foreign Key to P_PARTKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'part')
+                  to: source('tpch_sf001', 'part')
                   field: p_partkey
           - name: ps_suppkey
             description: Foreign Key to S_SUPPKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'supplier')
+                  to: source('tpch_sf001', 'supplier')
                   field: s_suppkey
           - name: ps_availqty
             description: raw available quantity
@@ -138,7 +138,7 @@ sources:
             description: Foreign Key to N_NATIONKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'nation')
+                  to: source('tpch_sf001', 'nation')
                   field: n_nationkey
           - name: s_phone
             description: phone number of the supplier
@@ -166,7 +166,7 @@ sources:
             description: Foreign Key to C_CUSTKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'customer')
+                  to: source('tpch_sf001', 'customer')
                   field: c_custkey
           - name: o_orderstatus
             description: status code of the order
@@ -198,13 +198,13 @@ sources:
             description:  Foreign key to P_PARTKEY, first part of the compound Foreign Key to (PS_PARTKEY,PS_SUPPKEY) with L_SUPPKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'part')
+                  to: source('tpch_sf001', 'part')
                   field: p_partkey
           - name: l_suppkey
             description: Foreign key to S_SUPPKEY, second part of the compound Foreign Key to (PS_PARTKEY, PS_SUPPKEY) with L_PARTKEY
             data_tests:
               - relationships:
-                  to: source('tpch', 'supplier')
+                  to: source('tpch_sf001', 'supplier')
                   field: s_suppkey
           - name: l_linenumber
             description: sequence of the order items within the order
