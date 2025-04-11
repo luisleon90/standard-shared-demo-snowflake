@@ -1,0 +1,27 @@
+nullversion: 2
+models:
+- name: sams_test_model
+  description: This model aggregates the total net sales by month from the order items
+    data. It is useful for analyzing monthly sales trends and performance.
+  columns:
+  - name: month
+    description: The month for which the sales data is aggregated.
+  - name: total_net_sales
+    description: The total net sales amount for the month.
+  - name: product_id
+    description: The unique identifier for the product.
+    data_tests:
+      - unique
+      - not_null
+  - name: product_name
+    description: The name of the product.
+  - name: product_type
+    description: The category or type of the product.
+  - name: product_description
+    description: A detailed description of the product.
+  - name: product_price
+    description: The price of the product.
+  - name: is_food_item
+    description: Indicates whether the product is a food item.
+  - name: is_drink_item
+    description: Indicates whether the product is a drink item.
