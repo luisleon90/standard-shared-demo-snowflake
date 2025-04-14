@@ -11,5 +11,4 @@
 with data as ( select * from {{ ref('movie_review_sentiment_analysis_eval') }} )
 
 select *
-from   data 
-where  eval_score <= '{{ var("eval_accuracy_threshold") }}'
+from   data

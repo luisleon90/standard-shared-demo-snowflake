@@ -12,7 +12,7 @@ rename as (
         movie_id,
         review_time,
         review_txt,
-        SNOWFLAKE.CORTEX.SENTIMENT(review_txt) as sentiment_score,
+      --  SNOWFLAKE.CORTEX.SENTIMENT(review_txt) as sentiment_score,
         actual_sentiment
 
     from source
