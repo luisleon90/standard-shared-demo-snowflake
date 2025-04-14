@@ -185,7 +185,6 @@ sources:
           - name: o_comment
             description: '{{ doc("comment") }}'
       - name: lineitem
-        schema: tpch_now
         description: main lineitem table
         columns:
           - name: l_orderkey
