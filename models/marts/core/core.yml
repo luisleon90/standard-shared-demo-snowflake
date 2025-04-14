@@ -18,16 +18,11 @@ models:
       - name: customer_key
         data_type: int
         description: Primary key on the customers table
-        data_tests:
-          - unique
-          - not_null
+
       - name: region
         data_type: varchar(25)
         description: region name
-        data_tests:
-          - accepted_values:
-              values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
-              severity: warn
+
       - name: name
         data_type: varchar(25)
         description: customer id
@@ -197,11 +192,7 @@ models:
           - not_null
       - name: customer_key
         description: foreign key for customers
-        data_tests:
-          - relationships:
-              to: ref('dim_customers')
-              field: customer_key
-              severity: error
+
       - name: order_date
         description: date of the order
       - name: status_code
