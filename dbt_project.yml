@@ -26,10 +26,6 @@ clean-targets:         # directories to be removed by `dbt clean`
     - "dbt_modules"
     - "dbt_packages"
 
-on-run-start:
-  # - '{{create_udfs()}}' # comment / uncomment this line to build UDFs called in the create_udfs macro
-
-on-run-end:
 
 vars:
   start_date: '1999-01-01'
@@ -49,7 +45,7 @@ dbt-cloud:
 
   # SA Demo Account (North America) - Data Analytics
   account-host: "cloud.getdbt.com"
-  project-id: "206289"
+  project-id: 206289
 
   # # SA Demo Account (EMEA) - Data Analytics
   # account-host: "emea.dbt.com"
