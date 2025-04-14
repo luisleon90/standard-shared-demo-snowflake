@@ -1,9 +1,11 @@
 models:
   - name: time_spine_hourly
+    description: This model generates an hourly time spine from January 1, 1990, to January 1, 2027. It is used to create a continuous sequence of hourly timestamps, which can be useful for time series analysis and reporting.
     time_spine:
       standard_granularity_column: date_hour
     columns:
       - name: date_hour
+        description: The timestamp representing the start of each hour in the time spine, used for hourly granularity in time-based analyses.
         granularity: hour
   - name: time_spine_daily
     time_spine:
