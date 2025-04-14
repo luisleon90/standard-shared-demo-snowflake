@@ -1,0 +1,22 @@
+version: 2
+models:
+- name: lifeitme_analysis
+  description: This model analyzes customer lifetime and segments customers based
+    on their duration with the company. It calculates the first and last order dates
+    for each customer, determines the duration of their relationship with the company,
+    and categorizes them into segments such as 'new', 'established', or 'loyal'. This
+    helps in understanding customer retention and targeting marketing strategies.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: net_item_sales_amount
+    description: The total sales amount for items purchased by the customer.
+  - name: customer_segment
+    description: The classification of customers based on their lifetime duration
+      with the company, categorized as 'new', 'established', or 'loyal'.
+    data_tests:
+      - accepted_values:
+          values: ['new', 'established', 'loyal']
