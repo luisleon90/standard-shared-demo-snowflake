@@ -40,8 +40,7 @@ final as (
         customer.phone_number,
         customer.account_balance,
         customer.market_segment,
-        customer_tier.lifetime_value,
-        customer_tier.tier_name
+        customer_tier.lifetime_value
     from
         customer
         inner join nation
