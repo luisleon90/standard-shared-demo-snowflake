@@ -18,15 +18,15 @@ order_item as (
 order_item_summary as (
 
     select 
-        order_key,
-        sum(gross_item_sales_amount) as gross_item_sales_amount,
-        sum(item_discount_amount) as item_discount_amount,
-        sum(item_tax_amount) as item_tax_amount,
-        sum(net_item_sales_amount) as net_item_sales_amount,
-        count_if( is_return = true ) as return_count
+        order_key,  -- The unique identifier for each order
+        sum(gross_item_sales_amount) as gross_item_sales_amount,  -- Total gross sales amount for items in the order
+        sum(item_discount_amount) as item_discount_amount,  -- Total discount amount applied to items in the order
+        sum(item_tax_amount) as item_tax_amount,  -- Total tax amount applied to items in the order
+        sum(net_item_sales_amount) as net_item_sales_amount,  -- Total net sales amount for items in the order after discounts and taxes
+        count_if( is_return = true ) as return_count  -- Count of items in the order that were returned
     from order_item
     group by
-        1
+        1  -- Grouping by order_key to aggregate the data for each order
 ),
 final as (
 
