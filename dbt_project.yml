@@ -79,11 +79,17 @@ dbt-cloud:
 models:
   analytics:
     staging:
-      +materialized: view
+      +materialized: 'table'
+      table_format: 'iceberg'
+      catalog: 'SNOWFLAKE'
+      external_volume: 'icebergexvol'
 
     marts:
       core:
         +materialized: table
+        table_format: 'iceberg'
+        catalog: 'SNOWFLAKE'
+        external_volume: 'icebergexvol'
         +grants:  
           select: ['dashboard_user']
       
