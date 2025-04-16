@@ -19,7 +19,7 @@ final as (
         name,
         brand,
         type,
-        5 as size
+        3 as size
     from
         part
 )
