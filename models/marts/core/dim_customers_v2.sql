@@ -26,7 +26,6 @@ customer_flags as (
 final as (
     select 
         customer.customer_key,
-        customer.address,
         nation.name as nation,
         region.name as region,
         {{ cents_to_dollars('customer.account_balance') }} as account_balance,
