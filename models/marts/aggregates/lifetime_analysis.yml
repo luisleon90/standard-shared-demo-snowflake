@@ -1,0 +1,28 @@
+version: 2
+models:
+- name: lifetime_analysis
+  description: this model analyzes customer lifetime value by calculating the total
+    net sales amount and categorizing customers into segments based on their duration
+    with the company. it helps in understanding customer loyalty and sales contribution
+    over time.
+  columns:
+  - name: customer_key
+    description: a unique identifier for each customer.
+    data_tests:
+      - unique :
+          severity : warn
+      - not_null
+  - name: total_net_item_sales_amount
+    description: the total net sales amount in dollars for each customer.
+    data_tests:
+      - not_null
+  - name: lifetime_duration_days
+    description: the number of days since the customer's first order.
+    data_tests:
+      - not_null
+  - name: customer_segment
+    description: categorizes customers as 'new', 'established', or 'loyal' based on
+      their lifetime duration in days.
+    data_tests:
+      - accepted_values:
+          values: ['new', 'established', 'loyal']
