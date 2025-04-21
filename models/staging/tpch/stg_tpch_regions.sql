@@ -16,3 +16,4 @@ renamed as (
 )
 
 select * from renamed
+WHERE name like 'AFRICA'
