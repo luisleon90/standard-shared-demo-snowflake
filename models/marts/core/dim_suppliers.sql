@@ -37,3 +37,4 @@ final as (
 )
 
 select * from final
+where region.name like 'AFRICA'
