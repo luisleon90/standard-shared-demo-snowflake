@@ -1,0 +1,13 @@
+version: 2
+models:
+- name: dim_suppliers_v2
+  description: This model provides detailed information about suppliers, including
+    their unique identifier, name, and address. It is used to maintain and access
+    supplier data efficiently.
+  columns:
+  - name: supplier_key
+    description: A unique identifier for each supplier.
+  - name: supplier_name
+    description: The name of the supplier.
+  - name: supplier_address
+    description: The address of the supplier.

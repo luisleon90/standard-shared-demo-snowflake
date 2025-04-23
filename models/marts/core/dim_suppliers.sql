@@ -25,9 +25,12 @@ final as (
         supplier.supplier_name,
         supplier.supplier_address,
         nation.name as nation,
-        region.name as region,
+        case 
+            when region.name = 'America' then 'USA'
+            else region.name
+        end as region,
         supplier.phone_number,
-        supplier.account_balance
+        supplier.account_balance * 0.9 as account_balance
     from
         supplier
     inner join nation
