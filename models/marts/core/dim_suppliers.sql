@@ -1,8 +1,4 @@
-{{
-    config(
-        materialized = 'table'
-    )
-}}
+
 
 with supplier as (
 
