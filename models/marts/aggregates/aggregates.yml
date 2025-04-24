@@ -19,6 +19,10 @@ models:
       - name: order_month
         data_tests:
           - unique
+          - not_null
+      - name: gross_revenue
+        data_tests:
+          - not_null
 
 exposures:
   - name: returned_orders
