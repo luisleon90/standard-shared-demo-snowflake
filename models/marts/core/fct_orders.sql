@@ -57,5 +57,24 @@ select
 from
     final
 
+union all
+
+select 
+    -1 as order_key,
+    null as order_date,
+    null as order_age,
+    null as order_time,
+    null as customer_key,
+    null as status_code,
+    null as priority_code,
+    null as clerk_name,
+    null as ship_priority,
+    null as order_count,
+    null as return_count,
+    null as gross_item_sales_amount,
+    null as item_discount_amount,
+    null as item_tax_amount,
+    null as net_item_sales_amount
+
 order by
     order_date
