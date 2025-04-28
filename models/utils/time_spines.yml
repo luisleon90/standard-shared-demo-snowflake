@@ -7,6 +7,9 @@ models:
       - name: date_hour
         description: The timestamp representing the start of each hour in the time spine, used for hourly granularity in time-based analyses.
         granularity: hour
+        data_tests:
+          - unique
+          - not_null
   - name: time_spine_daily
     time_spine:
       standard_granularity_column: date_day 
