@@ -29,7 +29,6 @@ final as (
         nation.name as nation,
         region.name as region,
         {{ cents_to_dollars('customer.account_balance') }} as account_balance,
-        customer.market_segment,
         customer_flags.lifetime_value,
         customer_flags.is_high_value,
         customer_flags.is_mid_value,
