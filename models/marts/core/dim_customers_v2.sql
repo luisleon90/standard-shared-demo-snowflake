@@ -23,6 +23,8 @@ customer_flags as (
     select * from {{ ref('customer_flags') }}
 ),
 
+
+
 final as (
     select 
         customer.customer_key,

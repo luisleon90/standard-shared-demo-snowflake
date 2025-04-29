@@ -3,3 +3,4 @@ select
     , sum(fct_order_items.gross_item_sales_amount) + 1 as gross_revenue
 from {{ ref('fct_order_items') }}
 group by 1
+
