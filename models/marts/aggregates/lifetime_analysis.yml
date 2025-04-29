@@ -1,0 +1,25 @@
+version: 2
+models:
+- name: lifetime_analysis
+  description: 'This model analyzes customer sales data to determine the total net
+    sales amount and the duration of a customer''s relationship with the company.
+    It categorizes customers into segments based on their lifetime duration: ''new'',
+    ''established'', or ''loyal''. This helps in understanding customer behavior and
+    tailoring marketing strategies accordingly.'
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_net_item_sales_amount
+    description: The total net sales amount for items purchased by the customer.
+  - name: customer_lifetime_duration
+    description: The number of days since the customer's first order.
+  - name: customer_segment
+    description: 'The segment of the customer based on their lifetime duration: ''new'',
+      ''established'', or ''loyal''.'
+    data_tests:
+      - accepted_values:
+          values: ['new', 'established', 'loyal']
+          severity : warn
