@@ -10,6 +10,7 @@ models:
   - name: dim_customers
     group: data_team
     access: public
+    deprecation_date: 2024-8-31 00:00:00.00+00:00
     config:
       contract:
         enforced: true
@@ -63,6 +64,7 @@ models:
         description: low revenue account
     versions:
       - v: 1
+        description: askdlfja
         columns:
           - include: all
             exclude: [is_high_value,is_mid_value,is_low_value]
@@ -186,6 +188,10 @@ models:
         description: '{{ doc("item_tax_amount") }}'
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
+      - name: is_return
+        description: Indicates whether the item was returned.
+      - name: new_column
+        description: A placeholder for future data or calculations.
   
   - name: fct_orders
     description: orders fact table
