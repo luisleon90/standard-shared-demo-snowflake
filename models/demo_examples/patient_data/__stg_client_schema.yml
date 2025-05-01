@@ -1,25 +1,32 @@
 models:
   - name: stg_client1
+    description: This model processes and standardizes patient data from the client_1_source_data. It extracts the year of birth, standardizes height to inches, and weight to pounds, providing a consistent format for patient information.
     columns:
       - name: patient_id
+        description: A unique identifier for each patient.
         data_tests:
           - unique
           - not_null
       - name: patient_name
+        description: The full name of the patient.
         meta:
           masking_policy: pii_patient_name_md5
         data_tests:
           - not_null
       - name: birth_year
+        description: The year the patient was born, extracted from the birth date.
         data_tests:
           - not_null
       - name: height_in
+        description: The height of the patient in inches, standardized from centimeters.
         data_tests:
           - not_null
       - name: weight_lbs
+        description: The weight of the patient in pounds, standardized from kilograms.
         data_tests:
           - not_null
       - name: provider
+        description: The healthcare provider associated with the patient.
         data_tests:
           - relationships:
               to: ref('provider_reference_data')
