@@ -1,0 +1,4 @@
+PatientID,FullName,BirthDate,HeightCM,WeightKG,Provider
+101,Alice Johnson,1990-05-14,165,68,Provider_A
+102,Bob Smith,1985-11-23,180,85,Provider_A
+103,Charlie Davis,1992-07-30,175,78,Provider_A

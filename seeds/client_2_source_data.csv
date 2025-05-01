@@ -1,0 +1,4 @@
+patient_id,full_name,birth_date,height_in,weight_lbs,provider
+201,David Martinez,06/10/1987,68,160,Provider_B
+202,Emma Stone,09/25/1991,64,140,Provider_B
+203,Frank Wright,03/17/1983,72,210,Provider_B

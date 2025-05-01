@@ -1,0 +1,108 @@
+models:
+  - name: stg_client1
+    data_tests:
+      - dbt_expectations.expression_between:
+          min_value: 0  # (Optional)
+          max_value: 125 # (Optional)
+          row_condition: "patient_id is not null" # (Optional)
+          strictly: false # (Optional. Default is 'false'. Adds an 'or equal to' to the comparison operator for min/max)
+          expression:  DATEDIFF(YEAR, birth_date, CURRENT_DATE)
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_name
+        meta:
+          masking_policy: pii_patient_name_md5
+        data_tests:
+          - not_null
+      - name: birth_date
+        data_tests:
+          - not_null
+      - name: height_in
+        data_tests:
+          - not_null
+      - name: weight_lbs
+        data_tests:
+          - not_null
+      - name: provider
+        data_tests:
+          - relationships:
+              to: ref('provider_reference_data')
+              field: provider
+  - name: stg_client2
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_name
+        meta:
+          masking_policy: pii_patient_name_md5        
+        data_tests:
+          - not_null
+      - name: birth_date
+        data_tests:
+          - not_null
+      - name: height_in
+        data_tests:
+          - not_null
+      - name: weight_lbs
+        data_tests:
+          - not_null
+      - name: provider
+        data_tests:
+          - relationships:
+              to: ref('provider_reference_data')
+              field: provider
+  - name: stg_client3
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_name
+        meta:
+          masking_policy: pii_patient_name_md5
+        data_tests:
+          - not_null
+      - name: birth_date
+        data_tests:
+          - not_null
+      - name: height_in
+        data_tests:
+          - not_null
+      - name: weight_lbs
+        data_tests:
+          - not_null
+      - name: provider
+        data_tests:
+          - relationships:
+              to: ref('provider_reference_data')
+              field: provider
+  - name: stg_client4
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+      - name: patient_name
+        meta:
+          masking_policy: pii_patient_name_md5
+        data_tests:
+          - not_null
+      - name: birth_date
+        data_tests:
+          - not_null
+      - name: height_in
+        data_tests:
+          - not_null
+      - name: weight_lbs
+        data_tests:
+          - not_null
+      - name: provider
+        data_tests:
+          - relationships:
+              to: ref('provider_reference_data')
+              field: provider
