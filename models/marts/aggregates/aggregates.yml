@@ -60,14 +60,3 @@ exposures:
     owner:
       name: Business Operations Team 
       email: bizops@dbtlabs.com
-
-  - name: yearly_part_rollup
-    description: Rollup of orders
-    type: dashboard 
-    url: https://example.com
-    maturity: high
-    owner:
-      name: DBT User Bob
-      email: dbtuserbob@getdbt.com
-    depends_on:
-        - ref('agg_ship_modes_dynamic_pivot')
