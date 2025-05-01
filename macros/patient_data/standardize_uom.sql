@@ -24,15 +24,15 @@
     {% endif %}
 {% endmacro %}
 
-{% macro standardize_date(date_column, format) %}
+{% macro extract_year(date_column, format) %}
     {% if format == 'MM/DD/YYYY' %}
-        TO_DATE({{ date_column }}, 'MM/DD/YYYY' ) AS birth_date  
+        EXTRACT(YEAR FROM TO_DATE({{ date_column }}, 'MM/DD/YYYY' )) AS birth_year 
     {% elif format == 'DD-MM-YYYY' %}
-        TO_DATE({{ date_column }}, 'DD-MM-YYYY')  AS birth_date  
+        EXTRACT(YEAR FROM TO_DATE({{ date_column }}, 'DD-MM-YYYY'))  AS birth_year  
     {% elif format == 'YYYY-DD-MM' %}
-        {{ date_column }} AS birth_date  
+        EXTRACT(YEAR FROM {{ date_column }}) AS birth_year  
     {% elif format == 'MM-DD-YYYY' %}
-        TO_DATE({{ date_column }}, 'MM-DD-YYYY')  AS birth_date  
+        EXTRACT(YEAR FROM TO_DATE({{ date_column }}, 'MM-DD-YYYY')) AS birth_year  
     {% else %}
         {{ exceptions.raise_compiler_error("Invalid date format: " ~ format ~ ". Expected 'MM/DD/YYYY' or 'DD-MM-YYYY or 'YYYY-DD-MM' .") }}
     {% endif %}

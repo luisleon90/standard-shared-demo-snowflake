@@ -2,7 +2,7 @@ WITH source AS (
     SELECT
         patient_id,
         full_name AS patient_name,
-        {{ standardize_date('birth_date', 'MM/DD/YYYY') }},
+        {{ extract_year('birth_date', 'MM/DD/YYYY') }},
         {{ standardize_height('height_in', 'in') }},
         {{ standardize_weight('weight_lbs', 'lbs') }},
         provider
