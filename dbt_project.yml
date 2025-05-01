@@ -37,7 +37,6 @@ vars:
   fct_order_items: 'mock_source__fct_order_items' # this is a map for unit testing
   eval_prompt: "evaluate the accuracy of the response ' || sentiment_score || ' which was AI generated  against the value ' || actual_sentiment || ' which is the true sentiment score. Please return a single accuracy score on a scale of 0 and 100 with 100 being the highest accuracy. Please return only the single accuracy score and no other text or explanation"
   eval_accuracy_threshold: '75'
-  use_force_applying_masking_policy: "True"
   vars:
   'dbt_date:time_zone': 'America/Los_Angeles'
 
@@ -78,10 +77,6 @@ dbt-cloud:
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
 models:
-  pre-hook:
-   - "{{ dbt_snow_mask.create_masking_policy('models')}}"
-  post-hook: 
-    - "{{ dbt_snow_mask.apply_masking_policy('models') }}"
   analytics:
     staging:
       +materialized: view
