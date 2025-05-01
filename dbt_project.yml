@@ -78,6 +78,12 @@ dbt-cloud:
 
 models:
   analytics:
+    demo_examples:
+        patient_data:
+          pre-hook:
+          - "{{ dbt_snow_mask.create_masking_policy('models')}}"
+          post-hook: 
+            - "{{ dbt_snow_mask.apply_masking_policy('models') }}"            
     staging:
       +materialized: view
 
