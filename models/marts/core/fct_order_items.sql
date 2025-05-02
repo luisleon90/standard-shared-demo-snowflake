@@ -26,15 +26,14 @@ final as (
         order_item.order_item_status_code,
         order_item.is_return,
         order_item.line_number,
-        order_item.ship_date,
-        order_item.commit_date,
+     
         order_item.receipt_date,
         order_item.ship_mode,
         part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
         order_item.base_price,
         order_item.discount_percentage,
-        order_item.discounted_price,
+        cast(order_item.discounted_price as numeric),
         order_item.tax_rate,
         part_supplier.nation_key,
         1 as order_item_count,
