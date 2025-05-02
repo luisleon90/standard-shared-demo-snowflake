@@ -33,7 +33,7 @@ final as (
         nation.name as nation,
         --- Break the contract again
         -- region.region_key as region_key,
-        region.name as region,
+        cast(region.name as text) as region,
         customer.phone_number,
         customer.account_balance,
         customer.market_segment,
