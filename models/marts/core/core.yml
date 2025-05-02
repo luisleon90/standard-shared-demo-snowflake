@@ -16,12 +16,14 @@ models:
     description: Customer dimensions table
     columns:
       - name: customer_key
+        description: Primary key on the customers table
         data_type: int
         description: Primary key on the customers table
         data_tests:
           - unique
           - not_null
       - name: region
+        description: Region name, filtered to 'AMERICA'
         data_type: varchar(25)
         description: region name
         data_tests:
@@ -29,36 +31,46 @@ models:
               values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
               severity: warn
       - name: name
+        description: Customer name
         data_type: varchar(25)
         description: customer id
       - name: address
+        description: Address of the customer
         data_type: varchar(40)
         description: address of the customer
       - name: nation
+        description: Nation name associated with the customer
         data_type: varchar(25)
         description: nation name
       - name: phone_number
+        description: Phone number of the customer
         data_type: varchar(15)
         description: phone number of the customer
       - name: account_balance
+        description: Current account balance of the customer
         data_type: number(38,0)
         description: '{{ doc("account_balance") }}'
       - name: market_segment
+        description: Market segment of the customer
         data_type: varchar(10)
         description: market segment of the customer
       - name: lifetime_value
+        description: Lifetime value for the customer
         data_type: int
         description: lifetime value for the customer
       - name: tier_name
         data_type: string
         description: tier of the customer
       - name: is_high_value
+        description: Indicates if the customer is a high revenue account
         data_type: varchar(1)
         description: high revenue account
       - name: is_mid_value
+        description: Indicates if the customer is a mid revenue account
         data_type: varchar(1)
         description: mid revenue account
       - name: is_low_value
+        description: Indicates if the customer is a low revenue account
         data_type: varchar(1)
         description: low revenue account
     versions:
