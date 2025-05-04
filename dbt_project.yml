@@ -76,14 +76,18 @@ dbt-cloud:
 
 models:
   analytics:
+    +persist_docs:
+      relation: true
+      columns: true
+    
     staging:
       +materialized: view
 
     marts:
       core:
         +materialized: table
-        +grants:  
-          select: ['dashboard_user']
+        # +grants:  
+        #   select: ['dashboard_user']
       
 seeds:
   analytics:

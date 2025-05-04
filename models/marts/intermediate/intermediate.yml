@@ -102,14 +102,17 @@ models:
         description: '{{ doc("cost") }}'
 
   - name: customer_tier
-    description: puts customers into tiers (1-4)
+    description: "Assigns customers to tiers (1-4) based on their lifetime value."
     columns:
       - name: customer_key
+        description: "Unique identifier for each customer."
         data_tests:
           - unique
       - name: lifetime_value
+        description: "Total value of purchases made by the customer."
       - name: tier_name
-  
+        description: "Name of the customer tier (e.g., Tier 1, Tier 2, etc.)."
+
 unit_tests:
   - name: tiers_are_working
     description: "check if the logic for tiering is working correctly"

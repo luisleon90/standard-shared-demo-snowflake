@@ -9,7 +9,7 @@ line_item as (
 
     select * from {{ ref('stg_tpch_line_items') }}
 
-)
+), x as (
 select 
 
     line_item.order_item_key,
@@ -34,25 +34,37 @@ select
     
     -- extended_price is actually the line item total,
     -- so we back out the extended price per item
-    (line_item.extended_price/nullif(line_item.quantity, 0)){{ money() }} as base_price,
+    cast(line_item.extended_price/nullif(line_item.quantity, 0) as {{ money() }}) as base_price,
     line_item.discount_percentage,
-    (base_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_price,
+    cast(line_item.extended_price/nullif(line_item.quantity, 0) as {{ money() }}) * (1 - line_item.discount_percentage) as discounted_price,
 
     line_item.extended_price as gross_item_sales_amount,
-    (line_item.extended_price * (1 - line_item.discount_percentage)){{ money() }} as discounted_item_sales_amount,
+    cast(line_item.extended_price * (1 - line_item.discount_percentage) as {{ money() }}) as discounted_item_sales_amount,
     -- We model discounts as negative amounts
-    (-1 * line_item.extended_price * line_item.discount_percentage){{ money() }} as item_discount_amount,
+    cast(-1 * line_item.extended_price * line_item.discount_percentage as {{ money() }}) as item_discount_amount,
     line_item.tax_rate,
-    ((gross_item_sales_amount + item_discount_amount) * line_item.tax_rate){{ money() }} as item_tax_amount,
-    (
-        gross_item_sales_amount + 
-        item_discount_amount + 
-        item_tax_amount
-    ){{ money() }} as net_item_sales_amount
-
+    cast((line_item.extended_price + cast(-1 * line_item.extended_price * line_item.discount_percentage as {{ money() }})) * line_item.tax_rate as {{ money() }}) as item_tax_amount
 from
     orders
 inner join line_item
         on orders.order_key = line_item.order_key
+), y as (
+
+select
+    order_item_key,
+    cast(
+        gross_item_sales_amount + 
+        item_discount_amount + 
+        item_tax_amount
+    as {{ money() }}) as net_item_sales_amount
+from x
+
+)
+
+select x.*, y.net_item_sales_amount
+
+from x
+left join y using (order_item_key)
+
 order by
-    orders.order_date
+    order_date

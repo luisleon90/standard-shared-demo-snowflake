@@ -9,8 +9,8 @@ with days as (
     {{
         dbt_utils.date_spine(
             'day',
-            "to_date('01/01/1990','mm/dd/yyyy')",
-            "to_date('01/01/2027','mm/dd/yyyy')"
+            "date(1990, 1, 1)",
+            "date(2027, 1, 1)"
         )
     }}
 
