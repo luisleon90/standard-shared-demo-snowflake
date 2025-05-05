@@ -35,6 +35,7 @@ final as (
         orders.order_key, 
         orders.order_date,
         orders.order_time,
+        datediff(day, orders.order_date, current_date) as order_age,
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
