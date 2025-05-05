@@ -1,0 +1,4 @@
+version: 2
+models:
+  - name: agg_returned_orders_by_month
+    description: This table's description
