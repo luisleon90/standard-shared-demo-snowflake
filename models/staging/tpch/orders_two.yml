@@ -1,0 +1,21 @@
+models:
+  - name: orders_two
+    description: This model extracts and presents key order details, including the order identifier, customer identifier, status, and total price, from the staging orders table. It is useful for analyzing order information and customer interactions.
+    columns:
+      - name: order_key
+        description: Unique identifier for each order.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        description: Identifier for the customer associated with the order.
+        data_tests:
+          - not_null
+      - name: status_code
+        description: Code representing the current status of the order.
+        data_tests:
+          - not_null
+      - name: total_price
+        description: Total price of the order.
+        data_tests:
+          - not_null

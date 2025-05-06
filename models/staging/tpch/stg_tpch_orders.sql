@@ -9,9 +9,12 @@ rename as (
 
     select
     
-        o_orderkey as order_keyz,
+        o_orderkey as order_key,
         o_custkey as customer_key,
-        o_orderstatus as status_code,
+        case 
+            when o_orderstatus = 'O' then 'open'
+            else o_orderstatus
+        end as status_code,
         o_totalprice as total_price,
         o_orderdate as order_date,
         o_ordertime as order_time,
