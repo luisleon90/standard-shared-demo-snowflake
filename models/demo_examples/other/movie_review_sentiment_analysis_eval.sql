@@ -14,7 +14,7 @@ rename as (
         sentiment_score,
         actual_sentiment,
         '{{ var("eval_prompt") }}' as prompt,
-        SNOWFLAKE.CORTEX.COMPLETE('snowflake-llama-3.3-70b', prompt) as eval_score
+        SNOWFLAKE.CORTEX.COMPLETE('claude-3-5-sonnet', prompt) as eval_score
     from source
 
 )
