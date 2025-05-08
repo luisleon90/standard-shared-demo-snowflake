@@ -1,0 +1,59 @@
+version: 2
+models:
+- name: new_model
+  description: This model provides a comprehensive analysis of customer purchasing
+    behavior, including order frequency, spending habits, and product preferences.
+    It categorizes customers based on their spending patterns and loyalty, offering
+    insights into customer segmentation and regional spending trends.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: customer_name
+    description: The name of the customer.
+    data_tests:
+      - not_null
+  - name: region
+    description: The geographical region where the customer is located.
+    data_tests:
+      - not_null
+  - name: market_segment
+    description: The market segment to which the customer belongs.
+    data_tests:
+      - not_null
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: total_spent
+    description: The total amount spent by the customer on all items.
+  - name: total_items_purchased
+    description: The total quantity of items purchased by the customer.
+  - name: avg_order_value
+    description: The average value of the customer's orders.
+  - name: last_order_date
+    description: The date of the most recent order placed by the customer.
+  - name: first_order_date
+    description: The date of the first order placed by the customer.
+  - name: return_count
+    description: The number of orders returned by the customer.
+  - name: unique_products_purchased
+    description: The approximate number of unique products purchased by the customer.
+  - name: purchased_brands
+    description: An array of distinct brands purchased by the customer.
+  - name: customer_summary
+    description: An object summarizing key metrics for the customer, including total
+      orders, total spent, average order value, and last order date.
+  - name: spending_quartile
+    description: The spending quartile of the customer based on total spent, with
+      1 being the highest.
+  - name: regional_rank
+    description: The rank of the customer within their region based on total spent.
+  - name: rolling_3_month_purchases
+    description: The rolling sum of purchases over the last 3 months for the customer.
+  - name: is_loyal_customer
+    description: Indicates whether the customer is considered loyal based on their
+      presence in spending patterns.
+  - name: spending_category
+    description: The spending category of the customer, ranging from 'High Spender'
+      to 'Low Spender' based on their spending quartile.
