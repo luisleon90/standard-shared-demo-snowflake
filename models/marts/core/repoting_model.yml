@@ -1,0 +1,17 @@
+version: 2
+models:
+- name: repoting_model
+  description: This model aggregates net sales by month, providing a monthly summary
+    of total net sales from order items. It is useful for analyzing sales trends over
+    time.
+  columns:
+  - name: month
+    description: The month for which the net sales are aggregated, truncated to the
+      first day of the month.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for the month, calculated by summing the
+      net sales of order items.
+    data_tests:
+      - not_null
