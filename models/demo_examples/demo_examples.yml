@@ -1,9 +1,6 @@
 version: 2
 
 models:
-  - name: actual_and_forecasted_returns
-    description: Actual and forecasted returned orders; forecast generated using Prophet predictive model
-
   - name: materialization_incremental
     description: demo to show incremental model
     columns:
