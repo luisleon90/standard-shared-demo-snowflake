@@ -1,0 +1,68 @@
+WITH fct_orders AS (
+  SELECT
+    CUSTOMER_KEY,
+    ORDER_DATE
+  FROM {{ ref('fct_orders') }}
+), aggregate_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    MIN(ORDER_DATE) AS FIRST_ORDER_DATE,
+    MAX(ORDER_DATE) AS LAST_ORDER_DATE
+  FROM fct_orders
+  GROUP BY
+    CUSTOMER_KEY
+), join_1 AS (
+  SELECT
+    fct_orders.CUSTOMER_KEY,
+    fct_orders.NET_ITEM_SALES_AMOUNT,
+    fct_orders.ORDER_KEY,
+    fct_orders.RETURN_COUNT,
+    aggregate_1.LAST_ORDER_DATE,
+    aggregate_1.FIRST_ORDER_DATE
+  FROM fct_orders
+  LEFT JOIN aggregate_1
+    ON fct_orders.CUSTOMER_KEY = aggregate_1.CUSTOMER_KEY
+), formula_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    NET_ITEM_SALES_AMOUNT AS TOTAL_SPENT,
+    ORDER_KEY AS TOTAL_ORDERS,
+    RETURN_COUNT AS TOTAL_RETURNS,
+    DATEDIFF(DAY, FIRST_ORDER_DATE, LAST_ORDER_DATE) AS LIFETIME_DURATION_DAYS
+  FROM join_1
+), aggregate_2 AS (
+  SELECT
+    CUSTOMER_KEY,
+    FIRST_ORDER_DATE,
+    LAST_ORDER_DATE,
+    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_SPENT,
+    COUNT(ORDER_KEY) AS TOTAL_ORDERS,
+    SUM(RETURN_COUNT) AS TOTAL_RETURNS
+  FROM formula_1
+  GROUP BY
+    CUSTOMER_KEY,
+    FIRST_ORDER_DATE,
+    LAST_ORDER_DATE
+), formula_2 AS (
+  SELECT
+    CUSTOMER_KEY,
+    TOTAL_SPENT,
+    TOTAL_ORDERS,
+    TOTAL_RETURNS,
+    LIFETIME_DURATION_DAYS,
+    CASE
+      WHEN TOTAL_SPENT > 1000000
+      THEN 'high'
+      WHEN TOTAL_SPENT BETWEEN 500000 AND 1000000
+      THEN 'medium'
+      ELSE 'low'
+    END AS LIFETIME_VALUE_CATEGORY
+  FROM aggregate_2
+), generated AS (
+  SELECT
+    *
+  FROM formula_2
+)
+SELECT
+  *
+FROM generated
