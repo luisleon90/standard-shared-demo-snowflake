@@ -1,0 +1,13 @@
+version: 2
+models:
+- name: monthly_gross_revenue
+  description: This model calculates the total gross revenue generated each month
+    from order items. It aggregates the gross sales amount for each order item by
+    month, providing insights into monthly revenue trends.
+  columns:
+  - name: order_month
+    description: The month in which the orders were placed, truncated to the first
+      day of the month.
+  - name: gross_revenue
+    description: The total gross revenue generated from order items in the specified
+      month.
