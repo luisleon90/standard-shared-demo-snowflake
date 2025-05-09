@@ -24,6 +24,7 @@ metrics:
     type_params:
       measure: total_customers
 
+
   - name: total_supplier_revenue
     description: The total net revenue by supplier
     type: simple
