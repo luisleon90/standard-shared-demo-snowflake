@@ -1,53 +1,49 @@
-with source as (
-
-    select * from {{ source('tpch_now', 'lineitem') }}
-
-),
-
-renamed as (
-
-    select
-    
-        {{ dbt_utils.generate_surrogate_key(
-            ['l_orderkey', 
-            'l_linenumber']) }}
-                as order_item_key,
-        l_orderkey as order_key,
-        l_partkey as part_key,
-        l_suppkey as supplier_key,
-        l_linenumber as line_number,
-        l_quantity as quantity,
-        l_extendedprice as extended_price,
-        l_discount as discount_percentage,
-        l_tax as tax_rate,
-        
-        case 
-            when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A') then 'accepted'
-            else 'unknown'
-        end as return_flag, 
-
-        case 
-            when return_flag = 'accepted' then false
-            else true
-        end as is_return,
-
-        case l_linestatus 
-            when 'P' then 'returned'
-            when 'F' then 'billed'
-            when 'O' then 'shipped'
-            else null
-        end as status_code,
-        
-        l_shipdate as ship_date,
-        l_commitdate as commit_date,
-        l_receiptdate as receipt_date,
-        l_shipinstruct as ship_instructions,
-        l_shipmode as ship_mode,
-        l_comment as comment
-
-    from source
-
+WITH lineitem AS (
+  SELECT
+    *
+  FROM {{ source('tpch_now', 'lineitem') }}
+), formula_c995 AS (
+  SELECT
+    ORDER_KEY,
+    PART_KEY,
+    SUPPLIER_KEY,
+    LINE_NUMBER,
+    QUANTITY,
+    EXTENDED_PRICE,
+    DISCOUNT_PERCENTAGE,
+    TAX_RATE,
+    SHIP_DATE,
+    COMMIT_DATE,
+    RECEIPT_DATE,
+    SHIP_INSTRUCTIONS,
+    SHIP_MODE,
+    COMMENT,
+    {{ dbt_utils.generate_surrogate_key(
+                ['l_orderkey', 
+                'l_linenumber']) }} AS ORDER_ITEM_KEY,
+    CASE
+      WHEN L_RETURNFLAG IN ('R')
+      THEN 'returned'
+      WHEN L_RETURNFLAG IN ('A')
+      THEN 'accepted'
+      ELSE 'unknown'
+    END AS RETURN_FLAG,
+    CASE WHEN RETURN_FLAG = 'accepted' THEN FALSE ELSE TRUE END AS IS_RETURN,
+    CASE L_LINESTATUS
+      WHEN 'P'
+      THEN 'returned'
+      WHEN 'F'
+      THEN 'billed'
+      WHEN 'O'
+      THEN 'shipped'
+      ELSE NULL
+    END AS STATUS_CODE
+  FROM lineitem
+), stg_tpch_line_items AS (
+  SELECT
+    *
+  FROM formula_c995
 )
-
-select * from renamed
+SELECT
+  *
+FROM stg_tpch_line_items
