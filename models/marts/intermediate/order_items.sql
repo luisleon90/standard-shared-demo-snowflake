@@ -18,7 +18,7 @@ select
     line_item.part_key,
     line_item.supplier_key,
     orders.order_date,
-    orders.status_code as order_status_code,
+    cast(orders.status_code as varchar) as order_status_code,
     
     
     line_item.is_return,

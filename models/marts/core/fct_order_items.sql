@@ -34,7 +34,7 @@ final as (
         {# ps.retail_price, #}
         order_item.base_price,
         order_item.discount_percentage,
-        order_item.discounted_price,
+       
         order_item.tax_rate,
         part_supplier.nation_key,
         1 as order_item_count,
