@@ -1,4 +1,10 @@
 
+{{
+    config(
+        materialized='table'
+    )
+}}
+
 with orders as (
     
     select * from {{ ref('stg_tpch_orders') }}
@@ -26,7 +32,7 @@ select
     line_item.line_number,
     line_item.status_code as order_item_status_code,
     line_item.ship_date,
-    line_item.commit_date,
+  
     line_item.receipt_date,
     line_item.ship_mode,
     line_item.extended_price,
