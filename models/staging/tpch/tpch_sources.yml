@@ -154,7 +154,20 @@ sources:
     tables:
       - name: orders
         description: main order tracking table
-        
+
+        tests:
+          - dbt_expectations.expect_table_columns_to_match_set:
+              column_list:
+                - o_orderkey
+                - o_custkey
+                - o_orderstatus
+                - o_totalprice
+                - o_orderdate
+                - o_ordertime
+                - o_orderpriority
+                - o_shippriority
+                - o_comment
+              severity: warn
         columns:
           - name: o_orderkey
             description: SF*1,500,000 are sparsely populated
@@ -178,8 +191,6 @@ sources:
             description: time the order was made
           - name: o_orderpriority
             description: code associated with the order
-          - name: o_clerk
-            description: id of the clerk
           - name: o_shippriority
             description: numeric representation of the shipping priority, zero being the default
           - name: o_comment
