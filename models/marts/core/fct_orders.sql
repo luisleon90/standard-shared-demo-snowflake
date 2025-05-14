@@ -34,7 +34,8 @@ final as (
 
         orders.order_key, 
         orders.order_date,
-        orders.order_time,
+        datediff(day, orders.order_date, current_date) as order_age,
+        convert_timezone('UTC', 'America/Chicago', orders.order_time) as order_time,
         orders.customer_key,
         orders.status_code,
         orders.priority_code,
@@ -50,6 +51,26 @@ final as (
         orders
         inner join order_item_summary
             on orders.order_key = order_item_summary.order_key
+
+    union all
+
+    select 
+
+        -1 as order_key, 
+        null as order_date,
+        null as order_age,
+        null as order_time,
+        null as customer_key,
+        null as status_code,
+        null as priority_code,
+        null as clerk_name,
+        null as ship_priority,     
+        null as order_count,
+        null as return_count,             
+        null as gross_item_sales_amount,
+        null as item_discount_amount,
+        null as item_tax_amount,
+        null as net_item_sales_amount
 )
 select 
     *
