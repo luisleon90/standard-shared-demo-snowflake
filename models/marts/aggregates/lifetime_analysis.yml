@@ -1,0 +1,19 @@
+version: 2
+models:
+- name: lifetime_analysis
+  description: This model calculates the total net sales amount for each customer,
+    providing insights into customer lifetime value. It aggregates sales data from
+    orders and joins it with customer information to deliver a comprehensive view
+    of customer spending.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer, used to join customer data
+      with their respective orders.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_net_item_sales_amount
+    description: The total net sales amount for each customer, representing their
+      lifetime value in terms of sales.
+    data_tests:
+      - not_null
