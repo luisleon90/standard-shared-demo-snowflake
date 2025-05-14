@@ -54,5 +54,6 @@ select
     *
 from
     final
+    where region = 'ASIA'
 order by
     customer_key
