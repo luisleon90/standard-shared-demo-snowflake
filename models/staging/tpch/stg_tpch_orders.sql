@@ -16,10 +16,8 @@ rename as (
         o_orderdate as order_date,
         o_ordertime as order_time,
         o_orderpriority as priority_code,
-        o_clerk as clerk_name,
         o_shippriority as ship_priority,
-        o_comment as comment,
-        *
+        o_comment as comment
 
     from source
 
