@@ -1,7 +1,8 @@
 {{
     config(
-        materialized = 'table',
-        tags=['finance']
+        materialized = 'incremental',
+        tags=['finance'],
+        unique_key='order_key',
     )
 }}
 
@@ -49,3 +50,7 @@ from
     orders
     inner join order_item_summary
         on orders.order_key = order_item_summary.order_key
+
+{% if is_incremental() %}
+where order_time >= (select max(order_time) from {{ this }})
+{% endif %}

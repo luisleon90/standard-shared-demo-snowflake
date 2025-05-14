@@ -167,6 +167,7 @@ sources:
                 - o_orderpriority
                 - o_shippriority
                 - o_comment
+                - o_clerk
               severity: warn
         columns:
           - name: o_orderkey
@@ -195,6 +196,8 @@ sources:
             description: numeric representation of the shipping priority, zero being the default
           - name: o_comment
             description: '{{ doc("comment") }}'
+          - name: o_clerk
+            description: "The name of the salesperson"
       - name: lineitem
         schema: tpch_now
         description: main lineitem table
