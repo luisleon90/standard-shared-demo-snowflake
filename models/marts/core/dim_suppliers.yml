@@ -1,0 +1,35 @@
+version: 2
+models:
+- name: dim_suppliers
+  description: This model provides a comprehensive view of suppliers, integrating
+    data from suppliers, nations, and regions. It standardizes region names, particularly
+    converting 'America' to 'USA', and includes key supplier details such as name,
+    address, and contact information. This model is useful for analyzing supplier
+    distribution and regional affiliations.
+  columns:
+  - name: supplier_key
+    description: A unique identifier for each supplier.
+    data_tests:
+      - unique
+      - not_null
+  - name: supplier_name
+    description: The name of the supplier.
+    data_tests:
+      - not_null
+  - name: supplier_address
+    description: The address of the supplier.
+    data_tests:
+      - not_null
+  - name: nation
+    description: The nation where the supplier is located.
+    data_tests:
+      - not_null
+  - name: region
+    description: The region where the supplier is located, with 'America' standardized
+      to 'USA'.
+    data_tests:
+      - not_null
+  - name: phone_number
+    description: The contact phone number of the supplier.
+  - name: account_balance
+    description: The current account balance of the supplier.
