@@ -26,6 +26,10 @@ final as (
         supplier.supplier_address,
         nation.name as nation,
         region.name as region,
+        case 
+            when region.name = 'AMERICA' then 'USA'
+            else region.name
+        end as region,
         supplier.phone_number,
         supplier.account_balance
     from
