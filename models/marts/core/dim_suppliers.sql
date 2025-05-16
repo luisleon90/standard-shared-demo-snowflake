@@ -25,7 +25,7 @@ final as (
         supplier.supplier_name,
         supplier.supplier_address,
         nation.name as nation,
-        region.name as region,
+        --region.name as region,
         case 
             when region.name = 'AMERICA' then 'USA'
             else region.name
