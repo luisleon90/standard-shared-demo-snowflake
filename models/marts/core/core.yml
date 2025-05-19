@@ -29,6 +29,7 @@ models:
               values: ['AFRICA','MIDDLE EAST','ASIA','EUROPE','AMERICA']
               severity: warn
           - not_null
+          - unique
       - name: name
         data_type: varchar(25)
         description: customer id
