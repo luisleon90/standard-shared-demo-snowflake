@@ -1,0 +1,33 @@
+WITH monthly_gross_revenue AS (
+  SELECT
+    *
+  FROM {{ ref('monthly_gross_revenue') }}
+), formula_1 AS (
+  SELECT
+    GROSS_ITEM_SALES_AMOUNT AS GROSS_REVENUE,
+    DATE_TRUNC('MONTH', ORDER_DATE) AS ORDER_MONTH
+  FROM monthly_gross_revenue
+), aggregate_1 AS (
+  SELECT
+    ORDER_MONTH,
+    SUM(GROSS_ITEM_SALES_AMOUNT) AS GROSS_REVENUE
+  FROM formula_1
+  GROUP BY
+    ORDER_MONTH
+), formula_2 AS (
+  SELECT
+    ORDER_MONTH,
+    GROSS_REVENUE,
+    LAG(GROSS_REVENUE) OVER (ORDER BY ORDER_MONTH) AS PREVIOUS_MONTH_REVENUE,
+    (
+      GROSS_REVENUE - LAG(GROSS_REVENUE) OVER (ORDER BY ORDER_MONTH)
+    ) / LAG(GROSS_REVENUE) OVER (ORDER BY ORDER_MONTH) AS REVENUE_GROWTH_RATE
+  FROM aggregate_1
+), untitled_sql AS (
+  SELECT
+    *
+  FROM formula_2
+)
+SELECT
+  *
+FROM untitled_sql
