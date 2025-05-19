@@ -45,14 +45,13 @@ flags:
   enable_iceberg_materializations: True
 
 dbt-cloud:
+    project-id: 175956220183441
   # Project details sourced from https://www.notion.so/dbtlabs/SA-Demo-Assets-fa6e16d0a9de4c07ba7511165958eea5?pvs=4#647e3924ef57460f9ab2b0eb3479c153
 
   # SA Demo Account (North America) - Data Analytics
   #account-host: "cloud.getdbt.com"
 
 
-  account-host: "uo112.eu2.dbt.com"
-  project-id: 175956220183441
   # # SA Demo Account (EMEA) - Data Analytics
   # account-host: "emea.dbt.com"
   # project-id: "921"
