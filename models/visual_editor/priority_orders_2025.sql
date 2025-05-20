@@ -4,50 +4,45 @@ WITH input_1 AS (
   FROM {{ ref('analytics', 'stg_tpch_orders') }}
 ), input_2 AS (
   SELECT
-    *
+    ORDER_ITEM_KEY,
+    ORDER_KEY,
+    CUSTOMER_KEY,
+    PART_KEY,
+    SUPPLIER_KEY,
+    ORDER_DATE,
+    ORDER_STATUS_CODE,
+    IS_RETURN,
+    LINE_NUMBER,
+    ORDER_ITEM_STATUS_CODE,
+    SHIP_DATE,
+    COMMIT_DATE,
+    RECEIPT_DATE,
+    SHIP_MODE,
+    EXTENDED_PRICE,
+    QUANTITY,
+    BASE_PRICE
   FROM {{ ref('analytics', 'order_items') }}
 ), join_1 AS (
   SELECT
-    input_1.ORDER_KEY,
-    input_1.CUSTOMER_KEY,
-    input_1.STATUS_CODE,
-    input_1.TOTAL_PRICE,
-    input_1.ORDER_DATE,
-    input_1.ORDER_TIME,
-    input_1.PRIORITY_CODE,
-    input_2.ORDER_ITEM_KEY,
-    input_2.ORDER_KEY AS ORDER_KEY_1,
-    input_2.CUSTOMER_KEY AS CUSTOMER_KEY_1,
-    input_2.PART_KEY,
-    input_2.SUPPLIER_KEY,
-    input_2.EXTENDED_PRICE,
-    input_2.QUANTITY,
-    input_2.BASE_PRICE
+    *
   FROM input_1
   JOIN input_2
     ON input_1.CUSTOMER_KEY = input_2.CUSTOMER_KEY
-), formula_1 AS (
+), formula AS (
   SELECT
     *,
-    CASE WHEN PRIORITY_CODE IN ('1-URGENT', '2-HIGH') THEN TRUE ELSE FALSE END AS PRIORITY_ORDER,
-    DATE_PART(YEAR, ORDER_DATE) AS ORDER_YEAR
+    CASE WHEN PRIORITY_CODE IN ('1-URGENT', '2-HIGH') THEN TRUE ELSE FALSE END AS PRIORITY_ORDER
   FROM join_1
-), filter_1 AS (
+), "order" AS (
   SELECT
     *
-  FROM formula_1
-  WHERE
-    PRIORITY_ORDER = 'true' AND ORDER_YEAR = '2025'
-), order_1 AS (
-  SELECT
-    *
-  FROM filter_1
+  FROM formula
   ORDER BY
-    EXTENDED_PRICE DESC
+    TOTAL_PRICE ASC
 ), priority_orders_2025_sql AS (
   SELECT
     *
-  FROM order_1
+  FROM "order"
 )
 SELECT
   *
