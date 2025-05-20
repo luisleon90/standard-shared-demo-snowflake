@@ -5,7 +5,13 @@
         strategy = 'delete+insert'
     )
 }}
+
+-- This model calculates customer segments based on their total sales amount and the duration of their relationship.
+-- It is materialized incrementally, meaning it will only process new or changed data since the last run.
+-- The unique key for this model is 'customer_key', and it uses a 'delete+insert' strategy for updates.
+
 with customer_sales as (
+    -- This CTE calculates the total sales amount and the lifetime duration in days for each customer.
     select
         o.customer_key,
         sum(o.net_item_sales_amount) as total_sales_amount,
@@ -17,6 +23,7 @@ with customer_sales as (
 ),
 
 customer_lifetime as (
+    -- This CTE assigns a customer segment based on the total sales amount and lifetime duration.
     select
         c.customer_key,
         cs.total_sales_amount,
@@ -35,6 +42,7 @@ customer_lifetime as (
         c.customer_key = cs.customer_key
 )
 
+-- The final select statement retrieves all columns from the customer_lifetime CTE.
 select
     *
 from
