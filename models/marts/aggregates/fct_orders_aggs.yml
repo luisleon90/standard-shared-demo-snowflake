@@ -1,0 +1,19 @@
+version: 2
+models:
+- name: fct_orders_aggs
+  description: This model aggregates order data on a monthly basis, calculating total
+    net sales and determining if sales exceed a specified threshold.
+  columns:
+  - name: month
+    description: The month for which the order data is aggregated.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for the month.
+    data_tests:
+      - not_null
+  - name: is_over_threshold
+    description: Indicates whether the total net sales for the month exceed the threshold
+      of 28,186,189.
+    data_tests:
+      - not_null
