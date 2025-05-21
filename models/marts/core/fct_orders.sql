@@ -55,6 +55,7 @@ select
     *
 from
     final
+    where order_date > current_date - 7
 
 order by
     order_date
