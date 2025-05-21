@@ -1,0 +1,29 @@
+WITH dim_suppliers AS (
+  SELECT
+    REGION,
+    SUPPLIER_KEY,
+    ACCOUNT_BALANCE
+  FROM {{ ref('dim_suppliers') }}
+), aggregate_1 AS (
+  SELECT
+    REGION,
+    COUNT(DISTINCT SUPPLIER_KEY) AS SUPPLIER_COUNT,
+    SUM(ACCOUNT_BALANCE) AS TOTAL_ACCOUNT_BALANCE
+  FROM dim_suppliers
+  GROUP BY
+    REGION
+), formula_1 AS (
+  SELECT
+    REGION,
+    SUPPLIER_COUNT,
+    TOTAL_ACCOUNT_BALANCE,
+    CASE WHEN TOTAL_ACCOUNT_BALANCE > 37000 THEN TRUE ELSE FALSE END AS IS_TOTAL_ACCOUNT_BALANCE_OVER_37000
+  FROM aggregate_1
+), untitled_sql AS (
+  SELECT
+    *
+  FROM formula_1
+)
+SELECT
+  *
+FROM untitled_sql
