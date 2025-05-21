@@ -6,7 +6,7 @@ WITH order_items AS (
   SELECT
     *
   FROM {{ ref('part_suppliers') }}
-), join_0aa3 AS (
+), join_fb8f AS (
   SELECT
     part_suppliers.COST AS SUPPLIER_COST,
     order_items.ORDER_ITEM_KEY,
@@ -37,7 +37,7 @@ WITH order_items AS (
   JOIN part_suppliers
     ON order_items.PART_KEY = part_suppliers.PART_KEY
     AND order_items.SUPPLIER_KEY = part_suppliers.SUPPLIER_KEY
-), formula_acee AS (
+), formula_8217 AS (
   SELECT
     ORDER_ITEM_KEY,
     ORDER_KEY,
@@ -65,17 +65,17 @@ WITH order_items AS (
     ITEM_TAX_AMOUNT,
     NET_ITEM_SALES_AMOUNT,
     1 AS ORDER_ITEM_COUNT
-  FROM join_0aa3
-), order_4fc3 AS (
+  FROM join_fb8f
+), order_9e31 AS (
   SELECT
     *
-  FROM formula_acee
+  FROM formula_8217
   ORDER BY
     ORDER_DATE ASC
 ), fct_order_items AS (
   SELECT
     *
-  FROM order_4fc3
+  FROM order_9e31
 )
 SELECT
   *
