@@ -1,0 +1,23 @@
+version: 2
+models:
+- name: test_model
+  description: This model aggregates net item sales amounts by month and determines
+    if the total sales exceed one million. It is useful for analyzing monthly sales
+    performance and identifying high-sales months.
+  columns:
+  - name: month
+    description: The month for which the sales data is aggregated.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for the month.
+    data_tests:
+      - not_null
+  - name: is_sales_over_million
+    description: Indicates whether the total net sales for the month exceed one million.
+    data_tests:
+      - not_nulltests:
+      - dbt_expectations.expect_row_values_to_have_recent_data:
+          datepart: day
+          interval: 1
+          row_condition: 'id is not null' #optional
