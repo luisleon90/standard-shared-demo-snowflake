@@ -1,0 +1,6 @@
+{
+    "dbt.altimateAiKey": "fdaf5e7a650753a8ebf0e72b2316bb72",
+    "dbt.altimateInstanceName": "colint",
+    "dbt.dbtIntegration": "cloud",
+    "dbt.enableNewLineagePanel": true
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dbt-mcp": {
+      "command": "/Users/colinthornburg/dbt-mcp/.venv/bin/mcp",
+      "args": [
+        "run",
+        "/Users/colinthornburg/dbt-mcp/src/dbt_mcp/main.py"
+      ]
+    }
+  }
+}

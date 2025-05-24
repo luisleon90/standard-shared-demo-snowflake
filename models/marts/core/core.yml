@@ -72,7 +72,7 @@ models:
           - include: all
             exclude: [tier_name]
     latest_version: 2
-    
+
   - name: dim_parts
     description: Parts dimensions table
     columns:
@@ -97,26 +97,38 @@ models:
         description: '{{ doc("retail_price") }}'
 
   - name: dim_suppliers
+    group: data_team
+    access: public
+    config:
+      contract:
+        enforced: true
     description: Suppliers dimensions table
     columns:
       - name: supplier_key
+        data_type: number
         description: primary key of the model
         data_tests:
           - unique
           - not_null
       - name: supplier_name
+        data_type: varchar(25)
         description: '{{ doc("supplier_name") }}'
       - name: supplier_address
+        data_type: varchar(40)
         description: '{{ doc("supplier_address") }}'
       - name: nation
+        data_type: varchar(25)
         description: nation name
       - name: region
+        data_type: varchar(25)
         description: region name
       - name: phone_number
+        data_type: varchar(15)
         description: '{{ doc("phone_number") }}'
       - name: account_balance
+        data_type: number(38,0)
         description: '{{ doc("account_balance") }}'
- 
+
   - name: fct_order_items
     group: data_team
     access: public
@@ -186,7 +198,7 @@ models:
         description: '{{ doc("item_tax_amount") }}'
       - name: net_item_sales_amount
         description: '{{ doc("net_item_sales_amount") }}'
-  
+
   - name: fct_orders
     description: orders fact table
     columns:

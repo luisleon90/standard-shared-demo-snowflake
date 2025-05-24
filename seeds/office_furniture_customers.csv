@@ -1,0 +1,31 @@
+customer_id,company_name,contact_person,email,city,state,customer_segment,created_at
+501,TechStart Inc,John Smith,john@techstart.com,San Francisco,CA,Small Business,2023-12-01
+502,Global Consulting,Sarah Johnson,sarah@globalconsult.com,New York,NY,Enterprise,2023-12-02
+503,Design Studio Pro,Mike Chen,mike@designstudio.com,Los Angeles,CA,Small Business,2023-12-03
+504,Financial Partners,Lisa Davis,lisa@finpartners.com,Chicago,IL,Mid-Market,2023-12-04
+505,Healthcare Solutions,Robert Wilson,robert@healthsol.com,Houston,TX,Enterprise,2023-12-05
+506,Legal Associates,Jennifer Brown,jennifer@legalassoc.com,Boston,MA,Mid-Market,2023-12-06
+507,Marketing Agency,David Lee,david@marketagency.com,Seattle,WA,Small Business,2023-12-07
+508,Engineering Firm,Amanda Taylor,amanda@engfirm.com,Austin,TX,Mid-Market,2023-12-08
+509,Retail Solutions,Christopher Moore,chris@retailsol.com,Denver,CO,Enterprise,2023-12-09
+510,Education Services,Jessica Garcia,jessica@eduservices.com,Phoenix,AZ,Mid-Market,2023-12-10
+511,Insurance Group,Matthew Martinez,matthew@insgroup.com,Miami,FL,Enterprise,2023-12-11
+512,Real Estate Co,Ashley Robinson,ashley@realestate.com,Portland,OR,Small Business,2023-12-12
+513,Manufacturing LLC,Daniel Clark,daniel@mfgllc.com,Detroit,MI,Enterprise,2023-12-13
+514,Consulting Group,Emily Rodriguez,emily@consultgroup.com,Nashville,TN,Mid-Market,2023-12-14
+515,Tech Solutions,Ryan Lewis,ryan@techsolutions.com,Salt Lake City,UT,Small Business,2023-12-15
+516,Business Partners,Nicole Walker,nicole@bizpartners.com,Atlanta,GA,Enterprise,2023-12-16
+517,Creative Agency,Kevin Hall,kevin@creativeagency.com,San Diego,CA,Small Business,2023-12-17
+518,Financial Corp,Samantha Allen,samantha@financorp.com,Dallas,TX,Enterprise,2023-12-18
+519,Software Company,Brandon Young,brandon@softwarecompany.com,Minneapolis,MN,Mid-Market,2023-12-19
+520,Media Group,Rachel Hernandez,rachel@mediagroup.com,Las Vegas,NV,Small Business,2023-12-20
+521,Logistics Inc,Tyler King,tyler@logisticsinc.com,Charlotte,NC,Mid-Market,2023-12-21
+522,Architecture Firm,Megan Wright,megan@archfirm.com,Kansas City,MO,Small Business,2023-12-22
+523,Investment Group,Justin Lopez,justin@investgroup.com,Tampa,FL,Enterprise,2023-12-23
+524,Research Lab,Stephanie Hill,stephanie@researchlab.com,Indianapolis,IN,Mid-Market,2023-12-24
+525,Technology Corp,Andrew Scott,andrew@techcorp.com,Columbus,OH,Enterprise,2023-12-25
+526,Development Co,Lauren Green,lauren@devco.com,Memphis,TN,Small Business,2023-12-26
+527,Services Group,Jonathan Adams,jonathan@servicesgroup.com,Louisville,KY,Mid-Market,2023-12-27
+528,Solutions LLC,Michelle Baker,michelle@solutionsllc.com,Baltimore,MD,Small Business,2023-12-28
+529,Innovation Hub,Anthony Gonzalez,anthony@innovhub.com,Milwaukee,WI,Enterprise,2023-12-29
+530,Digital Agency,Christina Nelson,christina@digitalagency.com,Richmond,VA,Small Business,2023-12-30
