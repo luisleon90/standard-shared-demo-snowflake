@@ -1,0 +1,19 @@
+version: 2
+models:
+- name: agg_lifetime_analysis
+  description: This model calculates the lifetime value of customers by aggregating
+    their total net item sales amount and the duration of their relationship with
+    the company. It provides insights into customer value over time, which can be
+    used for strategic decision-making and customer relationship management.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_net_item_sales_amount
+    description: The total sales amount from items purchased by the customer, net
+      of any discounts or returns.
+  - name: lifetime_duration
+    description: The number of days since the customer's first order, representing
+      the duration of their relationship with the company.
