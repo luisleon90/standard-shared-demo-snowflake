@@ -1,7 +1,7 @@
 {{
     config(
         enabled=true,
-        severity='warning',
+        severity='warn',
     )
 }}
 
