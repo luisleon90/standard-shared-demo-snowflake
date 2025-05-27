@@ -15,10 +15,14 @@ models:
         description: year of the order
       
   - name: monthly_gross_revenue
+    description: This model calculates the total gross revenue for each month by summing the gross sales amount of order items. It provides insights into the monthly revenue trends, which can be used for financial analysis and forecasting.
     columns:
       - name: order_month
+        description: The month in which the orders were placed, truncated to the first day of the month.
         data_tests:
           - unique
+      - name: gross_revenue
+        description: The total gross revenue generated from sales in the specified month.
 
 exposures:
   - name: returned_orders
