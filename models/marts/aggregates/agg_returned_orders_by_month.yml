@@ -1,0 +1,17 @@
+version: 2
+models:
+- name: agg_returned_orders_by_month
+  description: This model aggregates order data to calculate the number of returned
+    orders and the return rate on a monthly basis. It helps in understanding the trend
+    of returned orders over time.
+  columns:
+  - name: order_month
+    description: The month in which the orders were placed, truncated to the first
+      day of the month.
+  - name: returned_orders
+    description: The total number of orders that were returned in the given month.
+  - name: return_rate
+    description: The proportion of orders that were returned out of the total orders
+      placed in the given month.
+  - name: row_count
+    description: The total number of order items processed in the given month.
