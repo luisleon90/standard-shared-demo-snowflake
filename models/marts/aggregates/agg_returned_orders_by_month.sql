@@ -7,7 +7,7 @@ final as (
         date_trunc(MONTH, fct_order_items.order_date) as order_month 
         , count(case when is_return then order_item_key else null end) as returned_orders
         , 1.0* returned_orders / nullif (
-            countif(order_item_key)
+            countif(,order_item_key)
             , 0
         ) as return_rate
         , count(*) as row_count
