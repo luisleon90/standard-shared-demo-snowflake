@@ -1,0 +1,22 @@
+version: 2
+models:
+- name: agg_lifetime_analysis
+  description: The purpose of this model is to analyze customer lifetime by calculating
+    the total net item sales amount and the duration of customer engagement in days.
+    This helps in understanding customer value and retention over time.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_net_item_sales_amount
+    description: The total sales amount for items purchased by the customer, net of
+      any discounts or returns.
+    data_tests:
+      - not_null
+      - unique
+  - name: lifetime_duration_days
+    description: The number of days since the customer was created, representing the
+      duration of their engagement.
+
