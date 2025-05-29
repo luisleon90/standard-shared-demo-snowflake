@@ -1,0 +1,15 @@
+version: 2
+models:
+- name: sams_test_model
+  description: This model aggregates net sales by month, providing a monthly summary
+    of total net sales from order items. It is useful for analyzing sales trends over
+    time.
+  columns:
+  - name: month
+    description: The month for which the net sales are aggregated.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for the specified month.
+    data_tests:
+      - not_null
