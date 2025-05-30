@@ -75,5 +75,3 @@ exposures:
     owner:
       name: DBT User Bob
       email: dbtuserbob@getdbt.com
-    depends_on:
-        - ref('agg_ship_modes_dynamic_pivot')
