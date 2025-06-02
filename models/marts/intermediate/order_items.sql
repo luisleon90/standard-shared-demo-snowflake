@@ -12,7 +12,7 @@ line_item as (
 )
 select 
 
-    1 as order_item_key,
+    HASH(line_item.order_item_key) as order_item_key,
     orders.order_key,
     orders.customer_key,
     line_item.part_key,
