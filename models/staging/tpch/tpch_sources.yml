@@ -198,8 +198,6 @@ sources:
             description: '{{ doc("comment") }}'
       - name: lineitem
         description: main lineitem table
-        config:
-          freshness: null
         columns:
           - name: l_orderkey
             description: Foreign Key to O_ORDERKEY
