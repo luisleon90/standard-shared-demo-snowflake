@@ -38,7 +38,8 @@ metrics:
     label: Cumulative Revenue (TTM)
     type_params:
       measure: total_revenue
-      window: 12 months
+      cumulative_type_params:
+        window: 12 months
 
   - name: weekly_customers
     description: Number of active weekly customers
