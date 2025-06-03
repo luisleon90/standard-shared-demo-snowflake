@@ -220,7 +220,7 @@ sources:
             description: letter determining the status of the return (R=returned, A=accepted)
             data_tests:
               - accepted_values:
-                  values: ['R','A']
+                  values: ['R','A', 'N']
                   severity: warn
           - name: l_linestatus
             description: status code of the order item (P=returned, F=billed, O=shipped)

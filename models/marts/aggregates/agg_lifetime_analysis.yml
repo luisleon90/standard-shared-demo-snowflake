@@ -1,0 +1,21 @@
+version: 2
+models:
+- name: agg_lifetime_analysis
+  description: This model aggregates customer lifetime and sales data, providing insights
+    into the duration of customer engagement and their total spending. It combines
+    the first and last order dates to calculate the lifetime in days and sums up the
+    total sales for each customer.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: first_order_date
+    description: The date of the customer's first order.
+  - name: last_order_date
+    description: The date of the customer's most recent order.
+  - name: lifetime_days
+    description: The total number of days between the customer's first and last order.
+  - name: total_sales
+    description: The total sales amount for the customer.
