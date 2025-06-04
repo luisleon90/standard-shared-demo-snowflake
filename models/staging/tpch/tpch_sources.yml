@@ -6,10 +6,8 @@ sources:
     description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset](https://docs.snowflake.com/en/user-guide/sample-data-tpch.html) to create a sample project to emulate what a production project might look like!
     database: raw
     schema: tpch_sf001
-    freshness: # make this a warning as this is static data
-          warn_after: {count: 12, period: hour}
     loaded_at_field: current_timestamp() - interval '6.3 hours' #this is for demo purposes
-    tables:    
+    tables:
       - name: customer
         description: main customer table
         columns:
@@ -29,7 +27,7 @@ sources:
           - name: c_phone
             description: phone number of the customer
           - name: c_acctbal
-            description: raw account balance 
+            description: raw account balance
           - name: c_mktsegment
             description: market segment of the customer
           - name: c_comment
@@ -101,7 +99,7 @@ sources:
           - name: ps_availqty
             description: raw available quantity
           - name: ps_supplycost
-            description: raw cost 
+            description: raw cost
           - name: ps_comment
             description: '{{ doc("comment") }}'
 
@@ -146,7 +144,9 @@ sources:
             description: raw account balance
           - name: s_comment
             description: '{{ doc("comment") }}'
-  
+    config:
+      freshness: # make this a warning as this is static data
+        warn_after: {count: 12, period: hour}
   - name: tpch_now
     description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset](https://docs.snowflake.com/en/user-guide/sample-data-tpch.html) to create a sample project to emulate what a production project might look like!
     database: raw
@@ -154,14 +154,14 @@ sources:
     tables:
       - name: orders
         description: main order tracking table
-        
+
         columns:
           - name: o_orderkey
             description: SF*1,500,000 are sparsely populated
-            data_tests: 
+            data_tests:
               - unique
               - not_null
-                  
+
           - name: o_custkey
             description: Foreign Key to C_CUSTKEY
             data_tests:
@@ -185,7 +185,6 @@ sources:
           - name: o_comment
             description: '{{ doc("comment") }}'
       - name: lineitem
-        schema: tpch_now
         description: main lineitem table
         columns:
           - name: l_orderkey
@@ -195,7 +194,7 @@ sources:
                   to: source('tpch_now', 'orders')
                   field: o_orderkey
           - name: l_partkey
-            description:  Foreign key to P_PARTKEY, first part of the compound Foreign Key to (PS_PARTKEY,PS_SUPPKEY) with L_SUPPKEY
+            description: Foreign key to P_PARTKEY, first part of the compound Foreign Key to (PS_PARTKEY,PS_SUPPKEY) with L_SUPPKEY
             data_tests:
               - relationships:
                   to: source('tpch_sf001', 'part')
@@ -220,13 +219,13 @@ sources:
             description: letter determining the status of the return (R=returned, A=accepted)
             data_tests:
               - accepted_values:
-                  values: ['R','A']
+                  values: ['R', 'A']
                   severity: warn
           - name: l_linestatus
             description: status code of the order item (P=returned, F=billed, O=shipped)
             data_tests:
-            - accepted_values:
-                values: ['P','F','O']
+              - accepted_values:
+                  values: ['P', 'F', 'O']
           - name: l_shipdate
             description: the date the order item is being shipped
           - name: l_commitdate
@@ -240,6 +239,9 @@ sources:
           - name: l_comment
             description: '{{ doc("comment") }}'
 
+        config:
+          meta:
+            schema: tpch_now
   - name: movie_reviews
     description: This data set contains the text of movies reviews from IMDB and the true sentiment score of each review.
     database: analytics
@@ -247,27 +249,27 @@ sources:
     tables:
       - name: raw_movie_reviews
         description: main review table
-        
+
         columns:
           - name: review_text
             description: movie review text
-            data_tests: 
+            data_tests:
               - not_null
           - name: sentiment_value
             description: sentiemnt score, either 0 or 1 where 0 is negative and 1 is positive
-            data_tests: 
+            data_tests:
               - not_null
               - accepted_values:
-                  values: [1,0]
+                  values: [1, 0]
                   severity: warn
           - name: id
             description: primary key of the movie review table
-            data_tests: 
+            data_tests:
               - not_null
               - unique
           - name: movie_id
             description: foreign key identifying which movie the review is for
-            data_tests: 
+            data_tests:
               - not_null
           - name: response_time
             description: Time the review was analyzed.
