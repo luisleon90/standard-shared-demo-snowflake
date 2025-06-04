@@ -1,0 +1,14 @@
+models:
+- name: lifetime_value
+  description: This model calculates the total number of orders and the total sales
+    amount for each customer, providing insights into customer purchasing behavior
+    and lifetime value.
+  columns:
+  - name: customer_id
+    description: A unique identifier for each customer.
+  - name: customer_name
+    description: The name of the customer.
+  - name: total_orders
+    description: The total number of orders placed by the customer.
+  - name: total_order_amount
+    description: The total sales amount from all orders placed by the customer.
