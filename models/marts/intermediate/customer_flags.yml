@@ -1,0 +1,25 @@
+models:
+  - name: customer_flags
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: lifetime_value
+        data_tests:
+          - not_null
+      - name: is_high_value
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_mid_value
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
+      - name: is_low_value
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['Y', 'N']
