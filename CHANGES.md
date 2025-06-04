@@ -9,7 +9,7 @@ This document tracks all changes made to the dbt project from the original `vign
 
 ### Models
 - **`models/marts/aggregates/aggregates.yml`** - Modified (updated model configurations)
-- **`models/marts/core/core.yml`** - Modified (updated model configurations)
+- **`models/marts/core/core.yml`** - Modified (updated model configurations, additional fixes applied)
 - **`models/marts/core/dim_parts.sql`** - Modified (updated model logic)
 - **`models/staging/tpch/tpch_sources.yml`** - Modified (updated source configurations)
 
@@ -46,10 +46,18 @@ This document tracks all changes made to the dbt project from the original `vign
 - Removed legacy customer model versions (v1, v2)
 - Cleaned up analysis examples and utility models
 - Updated model and source configurations
+- Applied additional fixes to core.yml configuration
 - Updated project ignore patterns
 
-## Date
-Created: $(date +"%Y-%m-%d %H:%M:%S")
+## Change History
+
+### Latest Update
+- **Date**: $(date +"%Y-%m-%d %H:%M:%S")
+- **Changes**: Additional fixes applied to `models/marts/core/core.yml`
+
+### Initial Changes
+- **Date**: $(date +"%Y-%m-%d %H:%M:%S") (previous session)
+- **Changes**: Initial consolidation and cleanup
 
 ## Branch
 Changes prepared for: `vignette/fs-vscode` 
