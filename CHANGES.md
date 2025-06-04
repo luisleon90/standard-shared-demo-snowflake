@@ -34,12 +34,17 @@ This document tracks all changes made to the dbt project from the original `vign
 - **`models/marts/core/dim_customers_v1.sql`** - Deleted
 - **`models/marts/core/dim_customers_v2.sql`** - Deleted
 
+### Seeds
+- **`seeds/data.yml`** - Deleted
+- **`seeds/fake_data.csv`** - Deleted
+- **`seeds/snowflake_contract_rates.csv`** - Deleted
+
 ## Summary
 
 **Total Changes:**
 - 5 files modified
 - 1 file added
-- 7 files deleted
+- 10 files deleted
 
 **Key Updates:**
 - Consolidated customer dimension models into a single `dim_customers.sql`
