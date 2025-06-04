@@ -1,32 +1,12 @@
 WITH order_items AS (
   SELECT
-    ORDER_ITEM_KEY,
-    ORDER_KEY,
-    CUSTOMER_KEY,
-    PART_KEY,
-    SUPPLIER_KEY,
-    ORDER_DATE,
-    ORDER_STATUS_CODE,
-    IS_RETURN,
-    LINE_NUMBER,
-    ORDER_ITEM_STATUS_CODE,
-    SHIP_DATE,
-    COMMIT_DATE,
-    RECEIPT_DATE,
-    SHIP_MODE,
-    EXTENDED_PRICE,
-    GROSS_ITEM_SALES_AMOUNT,
-    DISCOUNTED_ITEM_SALES_AMOUNT,
-    ITEM_DISCOUNT_AMOUNT,
-    TAX_RATE,
-    ITEM_TAX_AMOUNT,
-    NET_ITEM_SALES_AMOUNT
+    *
   FROM {{ ref('order_items') }}
 ), part_suppliers AS (
   SELECT
     *
   FROM {{ ref('part_suppliers') }}
-), join_1 AS (
+), join_b648 AS (
   SELECT
     part_suppliers.COST AS SUPPLIER_COST,
     order_items.ORDER_ITEM_KEY,
@@ -57,7 +37,7 @@ WITH order_items AS (
   JOIN part_suppliers
     ON order_items.PART_KEY = part_suppliers.PART_KEY
     AND order_items.SUPPLIER_KEY = part_suppliers.SUPPLIER_KEY
-), formula_1 AS (
+), formula_9826 AS (
   SELECT
     ORDER_ITEM_KEY,
     ORDER_KEY,
@@ -85,17 +65,17 @@ WITH order_items AS (
     ITEM_TAX_AMOUNT,
     NET_ITEM_SALES_AMOUNT,
     1 AS ORDER_ITEM_COUNT
-  FROM join_1
-), order_1 AS (
+  FROM join_b648
+), order_08f9 AS (
   SELECT
     *
-  FROM formula_1
+  FROM formula_9826
   ORDER BY
     ORDER_DATE ASC
 ), fct_order_items AS (
   SELECT
     *
-  FROM order_1
+  FROM order_08f9
 )
 SELECT
   *
