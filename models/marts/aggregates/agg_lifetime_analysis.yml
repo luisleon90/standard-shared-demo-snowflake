@@ -1,0 +1,17 @@
+models:
+- name: agg_lifetime_analysis
+  description: This model provides a comprehensive analysis of customer lifetime by
+    calculating the duration between the first and last order dates and the total
+    amount spent by each customer. It helps in understanding customer retention and
+    spending behavior over time.
+  columns:
+  - name: customer_id
+    description: A unique identifier for each customer.
+  - name: first_order_date
+    description: The date when the customer placed their first order.
+  - name: last_order_date
+    description: The date when the customer placed their most recent order.
+  - name: customer_lifetime_days
+    description: The total number of days between the customer's first and last order.
+  - name: total_spent
+    description: The total amount spent by the customer over their lifetime.
