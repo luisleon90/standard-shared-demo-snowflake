@@ -49,6 +49,8 @@ final as (
 )
 select 
     *
+
+    ,null as test
 from
     final
 order by
