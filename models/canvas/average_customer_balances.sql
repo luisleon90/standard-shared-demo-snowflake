@@ -6,10 +6,12 @@ WITH dim_customers AS (
 ), aggregate_1 AS (
   SELECT
     CUSTOMER_KEY,
+    REGION,
     AVG(ACCOUNT_BALANCE) AS avg_ACCOUNT_BALANCE
   FROM dim_customers
   GROUP BY
-    CUSTOMER_KEY
+    CUSTOMER_KEY,
+    REGION
 ), average_customer_balances_sql AS (
   SELECT
     *
