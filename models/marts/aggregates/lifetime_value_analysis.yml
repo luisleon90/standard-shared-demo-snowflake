@@ -1,0 +1,16 @@
+models:
+- name: lifetime_value_analysis
+  description: This model calculates the total net and gross sales for each customer,
+    providing insights into customer purchasing behavior and lifetime value.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount for each customer, representing the sum
+      of net item sales.
+  - name: total_gross_sales
+    description: The total gross sales amount for each customer, representing the
+      sum of gross item sales.
