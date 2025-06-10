@@ -1,0 +1,16 @@
+models:
+- name: my_delta_demo
+  description: This model provides a monthly summary of gross revenue from order items.
+    It aggregates the total gross sales amount for each month, allowing stakeholders
+    to analyze revenue trends over time.
+  columns:
+  - name: order_month
+    description: The month in which the orders were placed, truncated to the first
+      day of the month.
+    data_tests:
+      - not_null
+  - name: gross_revenue
+    description: The total gross sales amount for all order items within the specified
+      month.
+    data_tests:
+      - not_null
