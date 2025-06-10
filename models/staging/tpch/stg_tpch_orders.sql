@@ -21,6 +21,8 @@ rename as (
         o_comment as comment
 
     from source
+    where o_orderstatus like 'O'
+
 
 )
 
