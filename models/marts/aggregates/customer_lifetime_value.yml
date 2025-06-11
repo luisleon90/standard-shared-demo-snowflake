@@ -1,0 +1,19 @@
+models:
+- name: customer_lifetime_value
+  description: This model calculates the lifetime value of customers by aggregating
+    their total sales and average order value. It provides insights into customer
+    purchasing behavior and helps in identifying high-value customers.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: average_order_value
+    description: The average value of a customer's orders, calculated as total sales
+      divided by the number of distinct orders.
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: lifetime_value
+    description: The total sales amount attributed to a customer, representing their
+      lifetime value.
