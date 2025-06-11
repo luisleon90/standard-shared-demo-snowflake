@@ -1,30 +1,50 @@
-with agg_daily_returned_orders as (
-    select * from {{ ref('agg_daily_returned_orders') }}
-),
-
-forecast_daily_returns as (
-    select * from {{ ref('forecast_daily_returns') }}
-),
-
-final as (
-    select 
-        "DS" as relevant_date, 
-        "Y" as returned_orders, 
-        false as is_forecast,
-        null as lower_bound,
-        null as upper_bound
-    from agg_daily_returned_orders
-
-    union all 
-
-    select 
-        cast(to_timestamp_ntz("ds"::varchar) as date) as relevant_date, 
-        "yhat" as returned_orders, 
-        true as is_forecast,
-        "yhat_lower" as lower_bound,
-        "yhat_upper" as upper_bound 
-    from forecast_daily_returns
-    where relevant_date > (select max("DS") from agg_daily_returned_orders)
+WITH agg_daily_returned_orders AS (
+  SELECT
+    *
+  FROM {{ ref('agg_daily_returned_orders') }}
+), forecast_daily_returns AS (
+  SELECT
+    *
+  FROM {{ ref('forecast_daily_returns') }}
+), formula_30ea AS (
+  SELECT
+    RELEVANT_DATE,
+    RETURNED_ORDERS,
+    FALSE AS IS_FORECAST,
+    NULL AS LOWER_BOUND,
+    NULL AS UPPER_BOUND
+  FROM agg_daily_returned_orders
+), filter_58cb AS (
+  SELECT
+    *
+  FROM forecast_daily_returns
+  WHERE
+    RELEVANT_DATE > (
+      SELECT
+        MAX("DS")
+      FROM AGG_DAILY_RETURNED_ORDERS
+    )
+), formula_2f53 AS (
+  SELECT
+    RETURNED_ORDERS,
+    LOWER_BOUND,
+    UPPER_BOUND,
+    CAST(TO_TIMESTAMP_NTZ(CAST(ds AS VARCHAR)) AS DATE) AS RELEVANT_DATE,
+    TRUE AS IS_FORECAST
+  FROM filter_58cb
+), union_1682 AS (
+  SELECT
+    *
+  FROM formula_30ea
+  UNION ALL
+  SELECT
+    *
+  FROM formula_2f53
+), actual_and_forecasted_returns AS (
+  SELECT
+    *
+  FROM union_1682
 )
-
-select * from final 
+SELECT
+  *
+FROM actual_and_forecasted_returns
