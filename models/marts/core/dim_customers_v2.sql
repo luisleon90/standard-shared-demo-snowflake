@@ -42,7 +42,7 @@ final as (
         customer_flags.is_mid_value,
         customer_flags.is_low_value
     from
-        customer
+        customer c
         inner join nation
             on customer.nation_key = nation.nation_key
         inner join region
