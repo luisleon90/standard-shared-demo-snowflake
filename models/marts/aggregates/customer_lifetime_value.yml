@@ -1,0 +1,15 @@
+models:
+- name: customer_lifetime_value
+  description: This model calculates the lifetime value of customers by aggregating
+    their total net and gross sales from orders. It provides insights into the overall
+    value each customer brings to the business, which can be used for customer segmentation
+    and targeted marketing strategies.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: lifetime_value_net
+    description: The total net sales amount attributed to a customer, representing
+      their net lifetime value.
+  - name: lifetime_value_gross
+    description: The total gross sales amount attributed to a customer, representing
+      their gross lifetime value.
