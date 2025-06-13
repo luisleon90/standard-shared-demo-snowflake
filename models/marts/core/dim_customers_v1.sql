@@ -39,8 +39,7 @@ final as (
         region.name as region,
         customer.phone_number,
         customer.account_balance,
-        customer.market_segment,
-        customer_tier.lifetime_value
+        customer.market_segment
     from
         customer
         inner join nation
