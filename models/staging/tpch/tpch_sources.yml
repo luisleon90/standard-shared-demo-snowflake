@@ -3,9 +3,15 @@ version: 2
 
 sources:
   - name: tpch
+<<<<<<< HEAD
     description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset](https://docs.snowflake.com/en/user-guide/sample-data-tpch.html) to create a sample project to emulate what a production project might look like!
     database: raw
     schema: tpch_sf001
+=======
+    description: Welcome to the dbt Labs demo dbt project! We use the [TPCH dataset] to create a sample project to emulate what a production project might look like!
+    database: sales-demo-project-314714
+    schema: raw
+>>>>>>> 9badcb84eb88667d948fbe92cbbfa67ee642013c
     freshness: # make this a warning as this is static data
           warn_after: {count: 12, period: hour}
     loaded_at_field: current_timestamp() - interval '6.3 hours' #this is for demo purposes
@@ -107,6 +113,11 @@ sources:
 
       - name: region
         description: region mapping
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/region_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1
         columns:
           - name: r_regionkey
             description: 5 regions are populated
@@ -174,8 +185,6 @@ sources:
             description: raw price
           - name: o_orderdate
             description: date the order was made
-          - name: o_ordertime
-            description: time the order was made
           - name: o_orderpriority
             description: code associated with the order
           - name: o_clerk
@@ -240,6 +249,7 @@ sources:
           - name: l_comment
             description: '{{ doc("comment") }}'
 
+<<<<<<< HEAD
   - name: movie_reviews
     description: This data set contains the text of movies reviews from IMDB and the true sentiment score of each review.
     database: analytics
@@ -271,3 +281,22 @@ sources:
               - not_null
           - name: response_time
             description: Time the review was analyzed.
+=======
+
+  - name: tpch_gcs
+    description: TPCH tables from GCS external storage
+    tables:
+      - name: region
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/region_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1
+
+      - name: supplier
+        external:
+          location: 'gs://dbt_labs_demo_data/tpch/supplier_202105241122.csv'
+          options:
+            format: csv
+            skip_leading_rows: 1   
+>>>>>>> 9badcb84eb88667d948fbe92cbbfa67ee642013c
