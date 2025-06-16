@@ -3,6 +3,8 @@ with source as (
     select * from {{ source('tpch_now', 'lineitem') }}
 
 )
+
+
 ,renamed as (
 
     select
