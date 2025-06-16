@@ -2,7 +2,12 @@ with source as (
 
     select * from {{ source('tpch_now', 'lineitem') }}
 
-),
+)
+SELECT l_returnflag,COUNT(*)
+FROM source
+GROUP BY 1
+
+,
 
 renamed as (
 
@@ -24,6 +29,7 @@ renamed as (
         case 
             when l_returnflag in ('R') then 'returned'
             when l_returnflag in ('A') then 'accepted'
+            when l_returnflag in ('N') then 'new'
             else 'unknown'
         end as return_flag, 
 
