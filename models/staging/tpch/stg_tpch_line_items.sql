@@ -3,13 +3,7 @@ with source as (
     select * from {{ source('tpch_now', 'lineitem') }}
 
 )
-SELECT l_returnflag,COUNT(*)
-FROM source
-GROUP BY 1
-
-,
-
-renamed as (
+,renamed as (
 
     select
     
