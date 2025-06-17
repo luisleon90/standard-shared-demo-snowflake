@@ -172,6 +172,8 @@ sources:
             description: status code of the order
           - name: o_totalprice
             description: raw price
+            data_tests:
+              - is_positive
           - name: o_orderdate
             description: date the order was made
           - name: o_ordertime

@@ -103,6 +103,8 @@ models:
         description: status of the order
       - name: total_price
         description: raw price
+        data_tests:
+          - is_positive
       - name: order_date
         description: date the order was made
       - name: priority_code
