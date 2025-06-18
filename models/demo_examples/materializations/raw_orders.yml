@@ -6,11 +6,23 @@ models:
   columns:
   - name: order_id
     description: A unique identifier for each order.
+    data_tests:
+      - unique
+      - not_null
   - name: customer_id
     description: A unique identifier for the customer who placed the order.
+    data_tests:
+      - not_null
   - name: status
     description: The current status of the order, such as 'cancelled' or 'completed'.
+    data_tests:
+      - accepted_values:
+          values: ['cancelled', 'completed']
   - name: order_date
     description: The date when the order was placed.
+    data_tests:
+      - not_null
   - name: modified_at
     description: The date when the order was last modified.
+    data_tests:
+      - not_null
