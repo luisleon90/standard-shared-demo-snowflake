@@ -1,0 +1,18 @@
+models:
+- name: shiprev
+  description: This model calculates the total revenue generated from shipped orders,
+    grouped by shipping year and mode. It provides insights into revenue trends over
+    time and across different shipping methods.
+  columns:
+  - name: ship_year
+    description: The year in which the order was shipped.
+    data_tests:
+      - not_null
+  - name: ship_mode
+    description: The mode of shipping used for the order.
+    data_tests:
+      - not_null
+  - name: total_revenue
+    description: The total revenue generated from the shipped orders.
+    data_tests:
+      - not_null
