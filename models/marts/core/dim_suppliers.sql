@@ -23,10 +23,9 @@ final as (
     select 
         supplier.supplier_key,
         supplier.supplier_name,
-        supplier.supplier_address,
-        nation.name as nation,
+        
         region.name as region,
-        supplier.phone_number,
+        supplier.phone_num,
         supplier.account_balance
     from
         supplier
