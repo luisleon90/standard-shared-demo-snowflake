@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: raw_ai
+    database: sales-demo-project-314714
+    schema: raw_ai
+    tables:
+      - name: smallimdbreviews
+        description: "IMDb reviews with associated sentiment labels"
+        columns:
+          - name: review
+            description: "Free-form text of the movie review"
+          - name: sentiment
+            description: "Label indicating the sentiment (e.g., 1 or 0)"
