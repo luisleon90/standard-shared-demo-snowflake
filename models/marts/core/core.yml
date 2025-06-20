@@ -12,7 +12,7 @@ models:
       contract:
         enforced: true
       group: data_team
-      access: public
+      # access: public
     description: Customer dimensions table
     columns:
       - name: customer_key
@@ -179,7 +179,7 @@ models:
         description: '{{ doc("net_item_sales_amount") }}'
     config:
       group: data_team
-      access: public
+      # access: public
   - name: fct_orders
     description: orders fact table
     columns:
