@@ -1,15 +1,8 @@
-<<<<<<< HEAD
  snapshots:
   - name: orders_snapshot
     relation: ref('raw_orders')
-=======
-snapshots:
-  - name: order_snapshots
-    relation: ref('stg_tpch_orders')
->>>>>>> 9badcb84eb88667d948fbe92cbbfa67ee642013c
     config:
-      unique_key: order_key
-      strategy: check
-      check_cols:
-        - status_code
-      hard_deletes: invalidate
+      unique_key: order_id
+      strategy: timestamp
+      updated_at: modified_at
+      invalidate_hard_deletes: true
