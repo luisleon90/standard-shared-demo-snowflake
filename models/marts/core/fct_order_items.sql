@@ -40,6 +40,7 @@ final as (
         1 as order_item_count,
         order_item.quantity,
         order_item.gross_item_sales_amount,
+        case when order_item.gross_item_sales_amount < 0 then true else false end as is_negative_gross_item_sales_amount,
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
         order_item.item_tax_amount,
