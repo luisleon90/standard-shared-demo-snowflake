@@ -12,19 +12,19 @@ line_item as (
 )
 select 
 
-    -- line_item.order_item_key,
-    -- orders.order_key,
-    -- orders.customer_key,
-    -- line_item.part_key,
-    -- line_item.supplier_key,
-    -- orders.order_date,
-    -- orders.status_code as order_status_code,
+    line_item.order_item_key,
+    orders.order_key,
+    orders.customer_key,
+    line_item.part_key,
+    line_item.supplier_key,
+    orders.order_date,
+    orders.status_code as order_status_code,
     
     
-    -- line_item.is_return,
+    line_item.is_return,
     
-    -- line_item.line_number,
-    -- line_item.status_code as order_item_status_code,
+    line_item.line_number,
+    line_item.status_code as order_item_status_code,
     line_item.ship_date,
     line_item.commit_date,
     line_item.receipt_date,

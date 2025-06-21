@@ -25,10 +25,13 @@ models:
           - unique
       - name: gross_revenue
         tests:
-          - dbt_expectations.expect_column_sum_to_be_between:
-              name: expect_sum_bw_4500_and_100000
-              min_value: 4500 
-              max_value: 100000 
+          - dbt_expectations.expect_column_values_to_be_within_n_stdevs:
+              sigma_threshold: 1 
+              config:
+                store_failures: true
+
+
+
 
 
   - name: regional_account_balance
