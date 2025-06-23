@@ -1,6 +1,8 @@
 {{
   config(
-    materialized = "table"
+    materialized = "table",
+    table_format="iceberg",
+    external_volume="ICEBERGEXVOL",
   )
 }}
 
@@ -17,7 +19,7 @@ final as (
         name,
         brand,
         type,
-        size as size,
+        size,
         container,
         retail_price
     from

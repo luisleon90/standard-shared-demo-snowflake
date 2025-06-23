@@ -1,6 +1,5 @@
 {% macro money(col) -%}
-ROUND({{ col }}, 3)
+::decimal(16,3)
 {%- endmacro %}
-
 
 
