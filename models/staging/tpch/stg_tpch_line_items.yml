@@ -1,0 +1,44 @@
+models:
+- name: stg_tpch_line_items
+  description: This model processes and transforms line item data from the TPCH dataset,
+    generating a unique key for each order item and categorizing the status and return
+    information. It is used to facilitate analysis of order details, including shipping
+    and billing status, and return conditions.
+  columns:
+  - name: order_item_key
+    description: A unique identifier for each order item, generated as a surrogate
+      key.
+  - name: order_key
+    description: The unique identifier for the order associated with the line item.
+  - name: part_key
+    description: The unique identifier for the part associated with the line item.
+  - name: supplier_key
+    description: The unique identifier for the supplier of the line item.
+  - name: line_number
+    description: The line number of the item within the order.
+  - name: quantity
+    description: The quantity of the item ordered.
+  - name: extended_price
+    description: The total price for the line item, before discounts and taxes.
+  - name: discount_percentage
+    description: The discount percentage applied to the line item.
+  - name: tax_rate
+    description: The tax rate applied to the line item.
+  - name: return_flag
+    description: Indicates the return status of the item, such as 'returned' or 'accepted'.
+  - name: is_return
+    description: A boolean indicating if the item is returned.
+  - name: status_code
+    description: The status of the line item, such as 'returned', 'billed', or 'shipped'.
+  - name: ship_date
+    description: The date the item was shipped.
+  - name: commit_date
+    description: The date the order was committed.
+  - name: receipt_date
+    description: The date the item was received.
+  - name: ship_instructions
+    description: Instructions for shipping the item.
+  - name: ship_mode
+    description: The mode of shipping for the item.
+  - name: comment
+    description: Additional comments regarding the line item.
