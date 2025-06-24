@@ -7,11 +7,8 @@ with source as (
 renamed as (
 
     select
-    
-        {{ dbt_utils.generate_surrogate_key(
-            ['ps_partkey', 
-            'ps_suppkey']) }} 
-                as part_supplier_key,
+        -- Temporarily removed generate_surrogate_key
+        to_hex(md5(cast(coalesce(cast(ps_partkey as string), '_dbt_utils_surrogate_key_null_') || '-' || coalesce(cast(ps_suppkey as string), '_dbt_utils_surrogate_key_null_') as string))) as part_supplier_key,
         ps_partkey as part_key,
         ps_suppkey as supplier_key,
         ps_availqty as available_quantity,

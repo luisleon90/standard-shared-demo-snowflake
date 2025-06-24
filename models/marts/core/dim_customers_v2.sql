@@ -24,11 +24,11 @@ customer_flags as (
 ),
 
 final as (
-    select 
+    select
         customer.customer_key,
         customer.name,
         customer.address,
-        --- Break the contract 
+        --- Break the contract  
         -- nation.nation_key as nation_key, 
         nation.name as nation,
         --- Break the contract again
