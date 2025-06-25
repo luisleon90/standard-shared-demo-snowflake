@@ -20,6 +20,7 @@ region as (
 
 ),
 customer_flags as (
+
     select * from {{ ref('customer_flags') }}
 ),
 
