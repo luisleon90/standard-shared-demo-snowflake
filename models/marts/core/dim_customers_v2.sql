@@ -60,6 +60,7 @@ WITH stg_tpch_customers AS (
   FROM join_3
   ORDER BY
     CUSTOMER_KEY ASC
+  LIMIT 1000
 ), dim_customers_v2 AS (
   SELECT
     *
