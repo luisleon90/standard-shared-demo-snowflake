@@ -1,0 +1,9 @@
+models:
+- name: testing_fct
+  description: This model serves as a direct pass-through of the 'fct_order_items'
+    table, providing a comprehensive view of order items with all associated details.
+    It is useful for analyzing order item specifics, including pricing, discounts,
+    and sales amounts, as well as tracking order and shipping dates.
+  tests:
+    - dbt_utils.equal_rowcount:
+        compare_model: ref('fct_order_items')

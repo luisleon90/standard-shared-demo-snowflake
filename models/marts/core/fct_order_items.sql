@@ -1,10 +1,7 @@
 {{
     config(
-<<<<<<< HEAD
-=======
         materialized = 'table',
->>>>>>> 1978f7b3d175ccfe2e01b42bc28a1db47d5925fc
-        tags = ['finance']
+        tags=['finance']
     )
 }}
 
@@ -22,7 +19,7 @@ final as (
     select 
         order_item.order_item_key,
         order_item.order_key,
-        order_item.order_date,
+        order_item.order_date, 
         order_item.customer_key,
         order_item.part_key,
         order_item.supplier_key,
@@ -53,11 +50,7 @@ final as (
         inner join part_supplier
             on order_item.part_key = part_supplier.part_key and
                 order_item.supplier_key = part_supplier.supplier_key
-<<<<<<< HEAD
-             
-=======
 
->>>>>>> 1978f7b3d175ccfe2e01b42bc28a1db47d5925fc
 )
 select 
     *
