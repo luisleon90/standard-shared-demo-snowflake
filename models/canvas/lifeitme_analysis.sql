@@ -1,19 +1,18 @@
-WITH model AS (
+WITH fct_orders AS (
   SELECT
     CUSTOMER_KEY,
     ORDER_COUNT,
     NET_ITEM_SALES_AMOUNT
-  FROM {{ ref('analytics', 'fct_orders') }}
+  FROM {{ ref('fct_orders') }}
 ), dim_customers AS (
-  /* Customer dimensions table */
   SELECT
     *
-  FROM {{ ref('analytics', 'dim_customers', v=2) }}
+  FROM {{ ref('dim_customers') }}
 ), join_1 AS (
   SELECT
-    model.CUSTOMER_KEY,
-    model.ORDER_COUNT,
-    model.NET_ITEM_SALES_AMOUNT,
+    fct_orders.CUSTOMER_KEY,
+    fct_orders.ORDER_COUNT,
+    fct_orders.NET_ITEM_SALES_AMOUNT,
     dim_customers.REGION,
     dim_customers.NAME,
     dim_customers.ADDRESS,
@@ -25,25 +24,26 @@ WITH model AS (
     dim_customers.IS_HIGH_VALUE,
     dim_customers.IS_MID_VALUE,
     dim_customers.IS_LOW_VALUE
-  FROM model
+  FROM fct_orders
   LEFT JOIN dim_customers
-    ON model.CUSTOMER_KEY = dim_customers.CUSTOMER_KEY
-), aggregation AS (
+    ON fct_orders.CUSTOMER_KEY = dim_customers.CUSTOMER_KEY
+), aggregate_1 AS (
   SELECT
     CUSTOMER_KEY,
-    COUNT(NET_ITEM_SALES_AMOUNT) AS Lifetime_Sales
+    COUNT(ORDER_COUNT) AS TOTAL_ORDERS,
+    COUNT(NET_ITEM_SALES_AMOUNT) AS LIFETIME_SALES
   FROM join_1
   GROUP BY
     CUSTOMER_KEY
-), formula AS (
+), formula_1 AS (
   SELECT
     *,
-    CONCAT(CUSTOMER_KEY2)
-  FROM aggregation
+    CONCAT(CUSTOMER_KEY)
+  FROM aggregate_1
 ), lifeitme_analysis_sql AS (
   SELECT
     *
-  FROM formula
+  FROM formula_1
 )
 SELECT
   *
