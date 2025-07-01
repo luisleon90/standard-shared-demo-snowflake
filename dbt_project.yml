@@ -1,7 +1,7 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good project name should reflect your organization's
 # name or the intended use of these models
-name: 'analytics'
+name: 'analytics_fusion'
 version: '1.0.0'
 config-version: 2
 
@@ -89,4 +89,4 @@ seeds:
         rate: NUMBER
 
 snapshots:
-  +target_schema: snapshots_dev
+  +schema: snapshots_dev
