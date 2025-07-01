@@ -1,0 +1,1 @@
+Select * From {{ ref('dim_suppliers') }}

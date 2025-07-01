@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: office_furniture
+    database: analytics 
+    schema: dbt_cthornburg
+    tables:
+      - name: office_furniture_customers
+      - name: office_furniture_orders
+      - name: office_furniture_products

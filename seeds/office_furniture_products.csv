@@ -1,0 +1,16 @@
+product_id,product_name,category,subcategory,price,supplier,created_at
+1,Executive Desk Oak,Desks,Executive Desks,899.99,FurniturePro,2023-01-15
+2,Ergonomic Office Chair,Chairs,Task Chairs,299.99,ComfortSeating,2023-01-16
+3,Conference Table Large,Tables,Conference Tables,1299.99,BoardroomSupply,2023-01-17
+4,Standing Desk Electric,Desks,Standing Desks,549.99,ErgoDesks,2023-01-18
+5,Mesh Task Chair,Chairs,Task Chairs,189.99,ComfortSeating,2023-01-19
+6,File Cabinet 4-Drawer,Storage,Filing Cabinets,249.99,OfficeStorage,2023-01-20
+7,Bookshelf 5-Tier,Storage,Shelving,129.99,StoragePlus,2023-01-21
+8,Reception Desk Modern,Desks,Reception Desks,699.99,ReceptionPro,2023-01-22
+9,Lounge Chair Leather,Chairs,Lounge Chairs,459.99,LuxurySeating,2023-01-23
+10,Meeting Table Round,Tables,Meeting Tables,399.99,BoardroomSupply,2023-01-24
+11,Desk Lamp LED,Accessories,Lighting,79.99,LightingDirect,2023-01-25
+12,Monitor Stand Adjustable,Accessories,Desk Accessories,49.99,TechSupport,2023-01-26
+13,Whiteboard Mobile,Accessories,Presentation,199.99,OfficeTools,2023-01-27
+14,Storage Cabinet Metal,Storage,Cabinets,179.99,OfficeStorage,2023-01-28
+15,Visitor Chair Fabric,Chairs,Guest Chairs,149.99,GuestSeating,2023-01-29

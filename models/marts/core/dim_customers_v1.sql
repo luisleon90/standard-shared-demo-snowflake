@@ -27,7 +27,7 @@ customer_tier as (
 final as (
     select 
         customer.customer_key,
-        customer.name,
+        customer.nm,
         customer.address,
         {# nation.nation_key as nation_key, #}
         nation.name as nation,
