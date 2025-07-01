@@ -6,7 +6,7 @@ WITH model AS (
 ), aggregation AS (
   SELECT
     ORDER_DATE,
-    SUM(BASE_PRICE) AS sum_BASE_PRICE
+    SUM(DISCOUNTED_PRICE) AS TOTAL_DISC_Price
   FROM model
   GROUP BY
     ORDER_DATE
