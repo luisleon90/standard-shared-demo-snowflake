@@ -1,0 +1,15 @@
+version: 2
+sources:
+- name: uploads
+  database: EMEA_ANALYTICS_FUSION
+  schema: DBT_SMCINTYRE_FUSION
+  tables:
+  - name: jaffle_shop_customers_csv
+    columns:
+    - name: ID
+      data_type: NUMBER
+    - name: FIRST_NAME
+      data_type: TEXT
+    - name: LAST_NAME
+      data_type: TEXT
+    identifier: VE_UPLOADS__4E5C48F3276E8E4F96025A6E03770109
