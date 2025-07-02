@@ -52,8 +52,8 @@ models:
         description: '{{ doc("return_flag") }}'
         data_tests:
           - accepted_values:
-              values: ['returned','accepted']
-              severity: warn
+              values: ['returned','accepted','negotiated']
+              severity: error
       - name: is_return
         description: '{{ doc("is_return") }}'
       - name: status_code
