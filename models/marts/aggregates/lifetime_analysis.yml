@@ -1,0 +1,18 @@
+models:
+- name: lifetime_analysis
+  description: This model calculates the average order value for each customer by
+    dividing the total sales amount by the total number of orders. It helps in understanding
+    customer purchasing behavior and identifying high-value customers.
+  columns:
+  - name: customer_id
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_sales_amount
+    description: The total sales amount for each customer.
+  - name: total_orders
+    description: The total number of orders placed by each customer.
+  - name: average_order_value
+    description: The average value of orders placed by each customer, calculated as
+      total sales amount divided by total orders.
