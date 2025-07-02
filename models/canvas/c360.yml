@@ -1,0 +1,59 @@
+models:
+- name: c360
+  description: This model provides a comprehensive view of customer interactions and
+    sales performance. It aggregates order data and customer details to offer insights
+    into customer behavior, sales trends, and customer value segmentation.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - not_null
+      - unique
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+    data_tests:
+      - not_null
+  - name: total_gross_sales
+    description: The total gross sales amount for the customer's orders.
+    data_tests:
+      - not_null
+  - name: total_net_sales
+    description: The total net sales amount after discounts for the customer's orders.
+    data_tests:
+      - not_null
+  - name: total_discounts
+    description: The total discount amount applied to the customer's orders.
+    data_tests:
+      - not_null
+  - name: total_taxes
+    description: The total tax amount applied to the customer's orders.
+    data_tests:
+      - not_null
+  - name: customer_lifetime_days
+    description: The number of days between the customer's first and last order.
+    data_tests:
+      - not_null
+  - name: name
+    description: The name of the customer.
+    data_tests:
+      - not_null
+  - name: address
+    description: The address of the customer.
+  - name: region
+    description: The region where the customer is located.
+  - name: nation
+    description: The nation where the customer is located.
+  - name: phone_number
+    description: The phone number of the customer.
+  - name: account_balance
+    description: The current account balance of the customer.
+  - name: market_segment
+    description: The market segment to which the customer belongs.
+  - name: lifetime_value
+    description: The estimated lifetime value of the customer.
+  - name: is_high_value
+    description: Indicates if the customer is considered high value.
+  - name: is_mid_value
+    description: Indicates if the customer is considered mid value.
+  - name: is_low_value
+    description: Indicates if the customer is considered low value.
