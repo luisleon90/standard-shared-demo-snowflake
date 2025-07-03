@@ -1,0 +1,66 @@
+WITH c AS (
+  SELECT
+    *
+  FROM {{ ref('dim_customers') }}
+), o AS (
+  SELECT
+    *
+  FROM {{ ref('fct_orders') }}
+), join_1 AS (
+  SELECT
+    c.CUSTOMER_KEY,
+    c.NAME,
+    c.REGION,
+    c.NATION,
+    c.MARKET_SEGMENT,
+    c.LIFETIME_VALUE,
+    c.IS_HIGH_VALUE,
+    c.IS_MID_VALUE,
+    c.IS_LOW_VALUE,
+    o.ORDER_KEY,
+    o.ORDER_DATE,
+    o.NET_ITEM_SALES_AMOUNT
+  FROM c
+  JOIN o
+    USING (CUSTOMER_KEY)
+), aggregate_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    NAME,
+    REGION,
+    NATION,
+    MARKET_SEGMENT,
+    LIFETIME_VALUE,
+    IS_HIGH_VALUE,
+    IS_MID_VALUE,
+    IS_LOW_VALUE,
+    COUNT(DISTINCT ORDER_KEY) AS TOTAL_ORDERS,
+    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_SALES,
+    MIN(ORDER_DATE) AS FIRST_ORDER_DATE,
+    MAX(ORDER_DATE) AS LAST_ORDER_DATE
+  FROM join_1
+  GROUP BY
+    CUSTOMER_KEY,
+    NAME,
+    REGION,
+    NATION,
+    MARKET_SEGMENT,
+    LIFETIME_VALUE,
+    IS_HIGH_VALUE,
+    IS_MID_VALUE,
+    IS_LOW_VALUE
+), order_1 AS (
+  SELECT
+    *
+  FROM aggregate_1
+  ORDER BY
+    TOTAL_SALES DESC,
+    LIFETIME_VALUE DESC
+), output_1 AS (
+  SELECT
+    *
+  FROM order_1
+)
+SELECT
+  *
+FROM output_1
