@@ -1,0 +1,31 @@
+WITH fct_orders AS (
+  SELECT
+    CUSTOMER_KEY,
+    NET_ITEM_SALES_AMOUNT,
+    ORDER_DATE,
+    ORDER_KEY
+  FROM {{ ref('fct_orders') }}
+), aggregate_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_SPENT,
+    MIN(ORDER_DATE) AS FIRST_ORDER_DATE,
+    MAX(ORDER_DATE) AS LAST_ORDER_DATE,
+    COUNT(DISTINCT ORDER_KEY) AS TOTAL_ORDERS
+  FROM fct_orders
+  GROUP BY
+    CUSTOMER_KEY
+), order_1 AS (
+  SELECT
+    *
+  FROM aggregate_1
+  ORDER BY
+    TOTAL_SPENT DESC
+), untitled_2_sql AS (
+  SELECT
+    *
+  FROM order_1
+)
+SELECT
+  *
+FROM untitled_2_sql
