@@ -22,6 +22,8 @@ rename as (
 
     from source
 
+    where status_code = 'O'
+
 )
 
 select * from rename
