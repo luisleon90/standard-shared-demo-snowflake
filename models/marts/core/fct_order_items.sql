@@ -17,7 +17,7 @@ part_supplier as (
 ),
 final as (
     select 
-        order_item.order_item_key,
+        order_item.order_item_key as order_item_keyz,
         order_item.order_key,
         order_item.order_date,
         order_item.customer_key,
@@ -37,6 +37,7 @@ final as (
         order_item.discounted_price,
         order_item.tax_rate,
         part_supplier.nation_key,
+        part_supplier.manufacturer,
         1 as order_item_count,
         order_item.quantity,
         order_item.gross_item_sales_amount,
