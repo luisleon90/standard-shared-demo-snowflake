@@ -20,6 +20,7 @@ models:
         description: Primary key on the customers table
         data_tests:
           - unique
+          - not_null
       - name: region
         data_type: varchar(25)
         description: region name
