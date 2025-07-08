@@ -47,9 +47,9 @@ flags:
   #project-id: "206289"
 
   # # SA Demo Account (EMEA) - Data Analytics
-  # account-host: "emea.dbt.com"
-  # project-id: "921"
-  # defer-env-id: "2057" # Production
+  account-host: "emea.dbt.com"
+  project-id: "921"
+  defer-env-id: "2057" # Production
 
   # # SA Demo Account (APAC) - Data Analytics
   # account-host: "au.dbt.com"
