@@ -79,7 +79,7 @@ dbt-cloud:
 models:
   analytics:
     staging:
-      +materialized: view
+      +materialized: table
 
     marts:
       core:
