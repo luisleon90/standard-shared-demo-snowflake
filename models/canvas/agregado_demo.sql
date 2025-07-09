@@ -1,0 +1,61 @@
+WITH fct_orders AS (
+  SELECT
+    *
+  FROM {{ ref('fct_orders') }}
+), aggregate_1 AS (
+  SELECT
+    ORDER_DATE,
+    CUSTOMER_KEY,
+    COUNT(DISTINCT ORDER_KEY) AS TOTAL_ORDERS,
+    SUM(GROSS_ITEM_SALES_AMOUNT) AS TOTAL_GROSS_SALES,
+    SUM(ITEM_DISCOUNT_AMOUNT) AS TOTAL_DISCOUNTS,
+    SUM(ITEM_TAX_AMOUNT) AS TOTAL_TAXES,
+    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_NET_SALES,
+    SUM(RETURN_COUNT) AS TOTAL_RETURNS
+  FROM fct_orders
+  GROUP BY
+    ORDER_DATE,
+    CUSTOMER_KEY
+), rename_1 AS (
+  SELECT
+    ORDER_DATE,
+    CUSTOMER_KEY,
+    TOTAL_ORDERS,
+    TOTAL_GROSS_SALES,
+    TOTAL_DISCOUNTS,
+    TOTAL_TAXES,
+    TOTAL_NET_SALES,
+    TOTAL_RETURNS
+  FROM aggregate_1
+), order_1 AS (
+  SELECT
+    *
+  FROM rename_1
+  ORDER BY
+    ORDER_DATE ASC,
+    CUSTOMER_KEY ASC
+), rename_2 AS (
+  SELECT
+    ORDER_DATE,
+    CUSTOMER_KEY,
+    TOTAL_ORDERS,
+    TOTAL_GROSS_SALES,
+    TOTAL_DISCOUNTS,
+    TOTAL_TAXES,
+    TOTAL_NET_SALES,
+    TOTAL_RETURNS
+  FROM order_1
+), filter_1 AS (
+  SELECT
+    *
+  FROM rename_2
+  WHERE
+    TOTAL_RETURNS <> 0
+), agregado_demo_sql AS (
+  SELECT
+    *
+  FROM filter_1
+)
+SELECT
+  *
+FROM agregado_demo_sql
