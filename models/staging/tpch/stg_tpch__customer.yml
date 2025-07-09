@@ -6,8 +6,13 @@ models:
   columns:
   - name: customer_key
     description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
   - name: customer_name
     description: The full name of the customer.
+    data_tests:
+      - not_null
   - name: c_address
     description: The address of the customer.
   - name: c_nationkey
