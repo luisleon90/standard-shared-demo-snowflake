@@ -1,51 +1,16 @@
-WITH fct_orders AS (
-  SELECT
-    *
-  FROM {{ ref('fct_orders') }}
-), aggregate_1 AS (
-  SELECT
-    ORDER_DATE,
-    CUSTOMER_KEY,
-    COUNT(DISTINCT ORDER_KEY) AS TOTAL_ORDERS,
-    SUM(GROSS_ITEM_SALES_AMOUNT) AS TOTAL_GROSS_SALES,
-    SUM(ITEM_DISCOUNT_AMOUNT) AS TOTAL_DISCOUNTS,
-    SUM(ITEM_TAX_AMOUNT) AS TOTAL_TAXES,
-    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_NET_SALES,
-    SUM(RETURN_COUNT) AS TOTAL_RETURNS
-  FROM fct_orders
-  GROUP BY
-    ORDER_DATE,
-    CUSTOMER_KEY
-), rename_1 AS (
-  SELECT
-    ORDER_DATE,
-    CUSTOMER_KEY,
-    TOTAL_ORDERS,
-    TOTAL_GROSS_SALES,
-    TOTAL_DISCOUNTS,
-    TOTAL_TAXES,
-    TOTAL_NET_SALES,
-    TOTAL_RETURNS
-  FROM aggregate_1
-), order_1 AS (
-  SELECT
-    *
-  FROM rename_1
-  ORDER BY
-    ORDER_DATE ASC,
-    CUSTOMER_KEY ASC
-), agg_demo_partner AS (
-  SELECT
-    ORDER_DATE,
-    CUSTOMER_KEY,
-    TOTAL_ORDERS,
-    TOTAL_GROSS_SALES,
-    TOTAL_DISCOUNTS,
-    TOTAL_TAXES,
-    TOTAL_NET_SALES,
-    TOTAL_RETURNS
-  FROM order_1
-)
-SELECT
-  *
-FROM agg_demo_partner
+SELECT 
+    order_date, 
+    customer_key, 
+    COUNT(DISTINCT order_key) AS total_orders, 
+    SUM(gross_item_sales_amount) AS total_gross_sales, 
+    SUM(item_discount_amount) AS total_discounts, 
+    SUM(item_tax_amount) AS total_taxes, 
+    SUM(net_item_sales_amount) AS total_net_sales, 
+    SUM(return_count) AS total_returns 
+FROM {{ ref('fct_orders') }} 
+GROUP BY 
+    order_date, 
+    customer_key 
+ORDER BY 
+    order_date ASC, 
+    customer_key ASC
