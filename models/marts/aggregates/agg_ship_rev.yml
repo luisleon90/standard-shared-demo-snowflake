@@ -1,0 +1,10 @@
+models:
+- name: agg_ship_rev
+  description: This model aggregates total revenue by shipping mode and year, providing insights into revenue distribution across different shipping methods and time periods.
+  columns:
+  - name: ship_mode
+    description: The mode of shipping used for the orders.
+  - name: ship_year
+    description: The year in which the shipping occurred.
+  - name: total_revenue
+    description: The total revenue generated from net item sales for each shipping mode and year.
