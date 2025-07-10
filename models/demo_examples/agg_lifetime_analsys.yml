@@ -1,0 +1,26 @@
+models:
+- name: agg_lifetime_analsys
+  description: This model aggregates customer order data to analyze customer lifetime
+    and segment customers based on their order history. It calculates the total order
+    amount, total number of orders, and the duration between the first and last order
+    for each customer. Customers are then categorized into segments such as high_value,
+    medium_value, and low_value based on their total order amount and number of orders.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_order_amount
+    description: The total amount spent by the customer on all orders.
+  - name: total_orders
+    description: The total number of orders placed by the customer.
+  - name: first_order_date
+    description: The date of the customer's first order.
+  - name: last_order_date
+    description: The date of the customer's most recent order.
+  - name: customer_lifetime_days
+    description: The number of days between the customer's first and last order.
+  - name: customer_segment
+    description: The segment classification of the customer based on their total order
+      amount and number of orders, indicating their value to the business.

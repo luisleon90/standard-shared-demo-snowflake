@@ -21,7 +21,7 @@ rename as (
         o_comment as comment
 
     from source
-
+where status_code like 'O'
 )
 
 select * from rename
