@@ -13,6 +13,7 @@ renamed as (
             'l_linenumber']) }}
                 as order_item_key,
         l_orderkey as order_key,
+        1 as new_col,
         l_partkey as part_key,
         l_suppkey as supplier_key,
         l_linenumber as line_number,
