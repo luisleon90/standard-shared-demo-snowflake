@@ -14,6 +14,7 @@ renamed as (
                 as order_item_key,
         l_orderkey as order_key,
         1 as new_col,
+        2 as col_two,
         l_partkey as part_key,
         l_suppkey as supplier_key,
         l_linenumber as line_number,
