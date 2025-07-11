@@ -1,0 +1,6 @@
+models:
+- name: test_model
+  description: This model is designed to process and transform data for analysis.
+    It likely involves aggregating, filtering, or joining data from various sources
+    to create a comprehensive dataset for business insights.
+  columns: []
