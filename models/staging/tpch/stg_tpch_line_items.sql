@@ -7,7 +7,7 @@ with source as (
 renamed as (
 
     select
-    
+        --test comment
         {{ dbt_utils.generate_surrogate_key(
             ['l_orderkey', 
             'l_linenumber']) }}
