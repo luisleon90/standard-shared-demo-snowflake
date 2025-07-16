@@ -1,0 +1,20 @@
+models:
+- name: ship_mode_rev
+  description: This model calculates the total revenue generated for each shipping
+    mode by year. It aggregates the net item sales amount from the order items, grouped
+    by shipping mode and year, to provide insights into revenue distribution across
+    different shipping methods over time.
+  columns:
+  - name: ship_mode
+    description: The mode of shipping used for the order, such as standard or express.
+    data_tests:
+      - not_null
+  - name: ship_year
+    description: The year in which the shipping occurred.
+    data_tests:
+      - not_null
+  - name: total_revenue
+    description: The total revenue generated from net item sales for each shipping
+      mode and year.
+    data_tests:
+      - not_null
