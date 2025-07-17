@@ -1,0 +1,26 @@
+models:
+- name: agg_customer_behaviour
+  description: This model aggregates customer purchase behavior to provide insights
+    into customer value segmentation. It calculates total orders, total spending,
+    total returns, and average order value for each customer, and classifies customers
+    into high, medium, or low value segments based on their total spending.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: total_spent
+    description: The total amount spent by the customer on all orders.
+  - name: total_returns
+    description: The total number of returns made by the customer.
+  - name: avg_order_value
+    description: The average value of the customer's orders.
+  - name: customer_segment
+    description: The value segment of the customer based on total spending, categorized
+      as high, medium, or low value.
+    data_tests:
+      - accepted_values:
+          values: ['high_value', 'medium_value', 'low_value']
