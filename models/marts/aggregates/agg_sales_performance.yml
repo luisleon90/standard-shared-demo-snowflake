@@ -1,0 +1,24 @@
+models:
+- name: agg_sales_performance
+  description: This model aggregates sales performance data by summarizing the total
+    sales amount for each order, customer, and order date. It is useful for analyzing
+    sales trends and performance over time.
+  columns:
+  - name: order_key
+    description: A unique identifier for each order.
+    data_tests:
+      - unique :
+          config:
+            severity : warn
+      - not_null
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - not_null
+  - name: order_date
+    description: The date when the order was placed.
+    data_tests:
+      - not_null
+  - name: total_sales_amount
+    description: The total sales amount for the order, calculated as the sum of net
+      item sales amounts.
