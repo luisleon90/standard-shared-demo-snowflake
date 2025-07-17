@@ -29,7 +29,6 @@ final as (
         order_item.ship_date,
         order_item.commit_date,
         order_item.receipt_date,
-        order_item.ship_mode,
         case 
             when order_item.ship_mode = 'REG AIR' then 'STANDARD AIR'
             else order_item.ship_mode
