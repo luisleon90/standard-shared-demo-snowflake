@@ -3,6 +3,8 @@ with source as (
     select * from {{ source('tpch_now', 'lineitem') }}
 
 ),
+select distinct l_returnflag from {{ source('tpch_now', 'lineitem') }}
+
 
 renamed as (
 
@@ -20,9 +22,9 @@ renamed as (
         l_extendedprice as extended_price,
         l_discount as discount_percentage,
         l_tax as tax_rate,
-        
         case 
             when l_returnflag in ('R') then 'returned'
+            when l_returnflag in ('N') then 'negotiated'
             when l_returnflag in ('A') then 'accepted'
             else 'unknown'
         end as return_flag, 
