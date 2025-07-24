@@ -1,0 +1,11 @@
+models:
+- name: my_analytics_demo
+  description: This model aggregates gross revenue by month from order items, providing
+    insights into monthly sales performance.
+  columns:
+  - name: order_month
+    description: The month in which the orders were placed, truncated to the first
+      day of the month.
+  - name: gross_revenue
+    description: The total gross revenue generated from item sales in the specified
+      month.
