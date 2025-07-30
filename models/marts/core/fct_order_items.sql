@@ -43,7 +43,8 @@ final as (
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
         order_item.item_tax_amount,
-        order_item.net_item_sales_amount
+        order_item.net_item_sales_amount,
+    rank() over (partition by part_supplier.nation_key order by order_item.gross_item_sales_amount desc) as order_rank,
 
     from
         order_item
