@@ -27,6 +27,7 @@ final as (
         order_item.is_return,
         order_item.line_number,
         order_item.ship_date,
+        order_item.ship_date as ship_date2,
         order_item.commit_date,
         order_item.receipt_date,
         order_item.ship_mode,
@@ -43,7 +44,8 @@ final as (
         order_item.discounted_item_sales_amount,
         order_item.item_discount_amount,
         order_item.item_tax_amount,
-        order_item.net_item_sales_amount
+        order_item.net_item_sales_amount,
+
 
     from
         order_item
