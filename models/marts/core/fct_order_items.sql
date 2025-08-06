@@ -1,6 +1,6 @@
 {{
     config(
-        materialized = 'table',
+        materialized = 'view',
         tags = ['finance']
     )
 }}
@@ -30,7 +30,6 @@ final as (
         order_item.commit_date,
         order_item.receipt_date,
         order_item.ship_mode,
-        part_supplier.cost as supplier_cost,
         {# ps.retail_price, #}
         order_item.base_price,
         order_item.discount_percentage,
