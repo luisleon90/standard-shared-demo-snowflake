@@ -7,7 +7,7 @@
 
 with orders as (
     
-    select * from {{ ref('stg_tpch_orders') }} 
+    select 2, * from {{ ref('stg_tpch_orders') }} 
 
 ),
 order_item as (
