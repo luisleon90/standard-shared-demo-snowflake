@@ -22,7 +22,7 @@ final as (
         order_item.order_date,
         order_item.customer_key,
         order_item.part_key,
-        order_item.supplier_key,
+       
         order_item.order_item_status_code,
         order_item.is_return,
         order_item.line_number,
