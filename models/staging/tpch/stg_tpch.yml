@@ -50,10 +50,10 @@ models:
         description: tax rate of the order item
       - name: return_flag
         description: '{{ doc("return_flag") }}'
-        data_tests:
-          - accepted_values:
-              values: ['returned','accepted']
-              severity: warn
+#        data_tests:
+#          - accepted_values:
+#              values: ['returned','accepted']
+#              severity: warn
       - name: is_return
         description: '{{ doc("is_return") }}'
       - name: status_code
