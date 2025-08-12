@@ -1,0 +1,46 @@
+WITH fct_orders AS (
+  SELECT
+    *
+  FROM {{ ref('fct_orders') }}
+), aggregate_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    MIN(ORDER_DATE) AS FIRST_ORDER_DATE,
+    MAX(ORDER_DATE) AS LAST_ORDER_DATE,
+    COUNT(DISTINCT ORDER_KEY) AS TOTAL_ORDERS,
+    SUM(NET_ITEM_SALES_AMOUNT) AS TOTAL_SPENT
+  FROM fct_orders
+  GROUP BY
+    CUSTOMER_KEY
+), rename_1 AS (
+  SELECT
+    CUSTOMER_KEY,
+    FIRST_ORDER_DATE,
+    LAST_ORDER_DATE,
+    TOTAL_ORDERS,
+    TOTAL_SPENT
+  FROM aggregate_1
+), formula_1 AS (
+  SELECT
+    *,
+    DATEDIFF(DAY, FIRST_ORDER_DATE, LAST_ORDER_DATE) AS LIFETIME_DAYS
+  FROM rename_1
+), order_1 AS (
+  SELECT
+    *
+  FROM formula_1
+  ORDER BY
+    TOTAL_SPENT DESC
+), untitled_2_sql AS (
+  SELECT
+    CUSTOMER_KEY,
+    FIRST_ORDER_DATE,
+    LAST_ORDER_DATE,
+    LIFETIME_DAYS,
+    TOTAL_ORDERS,
+    TOTAL_SPENT
+  FROM order_1
+)
+SELECT
+  *
+FROM untitled_2_sql
