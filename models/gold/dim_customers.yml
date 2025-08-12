@@ -1,0 +1,16 @@
+models:
+- name: dim_customers
+  description: This model provides a comprehensive view of customer data, including
+    unique identifiers, full names, customer keys, and lifetime value (LTV). It is
+    designed to support customer analytics and reporting by offering detailed customer
+    attributes.
+  columns:
+  - name: customer_id
+    description: A unique identifier for each customer.
+  - name: full_name
+    description: The complete name of the customer.
+  - name: dim_customer_key
+    description: A unique key representing the customer in the dimension table.
+  - name: ltv
+    description: The lifetime value of the customer, representing the total revenue
+      expected from the customer over their relationship with the company.
