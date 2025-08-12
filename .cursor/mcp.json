@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "datamate": {
+      "url": "http://localhost:7701/sse",
+      "type": "sse",
+      "updatedAt": "2025-06-24T21:47:51.332Z"
+    },
+    "dbt-mcp": {
+      "command": "/Users/cedricturner/.dbt-mcp/.venv/bin/mcp",
+      "args": [
+        "run",
+        "/Users/cedricturner/.dbt-mcp/.venv/lib/python3.13/site-packages/dbt_mcp/main.py"
+      ],
+      "env": {
+        "DBT_HOST": "cloud.getdbt.com",
+        "DBT_TOKEN": "your_dbt_token_here"
+      }
+    }
+  },
+  "globalShortcut": ""
+}

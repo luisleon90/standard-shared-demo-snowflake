@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "dbt-mcp": {
+      "command": "/Users/cedricturner/.dbt-mcp/.venv/bin/mcp",
+      "args": [
+        "run",
+        "/Users/cedricturner/.dbt-mcp/.venv/lib/python3.13/site-packages/dbt_mcp/main.py"
+      ],
+      "env": {
+        "DBT_HOST": "cloud.getdbt.com",
+        "DBT_TOKEN": "dbtc_emszOIobYMOuKpQdrFPSw186hsfPYDu2pcBR107TU4PMcxnckA"
+      }
+    }
+  }
+}

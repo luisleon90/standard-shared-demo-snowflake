@@ -1,0 +1,4 @@
+{
+    "dbt.dbtIntegration": "cloud",
+    "chat.mcp.assisted.nuget.enabled": true
+}
