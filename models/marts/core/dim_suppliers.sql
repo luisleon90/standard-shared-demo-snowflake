@@ -11,7 +11,7 @@ with supplier as (
 ),
 nation as (
 
-    select * from {{ ref('stg_tpch_nations') }}
+    select 2, * from {{ ref('stg_tpch_nations') }}
 ),
 region as (
 
