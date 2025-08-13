@@ -33,6 +33,7 @@ WITH fct_order_items AS (
   FROM rename_1
   ORDER BY
     TOTAL_PROFIT DESC
+  LIMIT 100
 ), profit_by_region_sql AS (
   SELECT
     MARKET_REGION,
