@@ -2,3 +2,8 @@ target/
 dbt_modules/
 dbt_packages/
 logs/
+
+dbt.log
+env/
+fs_internal_packages/
+dbt_internal_packages/
