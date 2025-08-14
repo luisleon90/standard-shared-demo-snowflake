@@ -1,0 +1,15 @@
+version: 2
+sources:
+- name: uploads
+  database: ANALYTICS
+  schema: DBT_SKHANBHAI
+  tables:
+  - name: tblcodeblock_csv
+    columns:
+    - name: CODEBLOCK
+      data_type: TEXT
+    - name: ACCOUNT
+      data_type: TEXT
+    - name: PRODUCT
+      data_type: TEXT
+    identifier: VE_UPLOADS__760F27E9CB32DFB02DD1331707F75D8D
