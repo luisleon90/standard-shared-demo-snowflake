@@ -1,0 +1,21 @@
+version: 2
+sources:
+- name: uploads
+  database: ANALYTICS
+  schema: DBT_SKHANBHAI
+  tables:
+  - name: tblworkingdeposits_csv
+    columns:
+    - name: SOURCEID
+      data_type: NUMBER
+    - name: BUSINESSDATE
+      data_type: TEXT
+    - name: DEPOSITID
+      data_type: NUMBER
+    - name: CODEBLOCK
+      data_type: TEXT
+    - name: MATURITYDATE
+      data_type: TEXT
+    - name: AMOUNT
+      data_type: NUMBER
+    identifier: VE_UPLOADS__09B39273B5785DA2E2840D96EEFEED1C
