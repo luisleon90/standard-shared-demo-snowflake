@@ -22,6 +22,8 @@ rename as (
 
     from source
 
+    where o_orderstatus like 'O'
+
 )
 
 select * from rename
