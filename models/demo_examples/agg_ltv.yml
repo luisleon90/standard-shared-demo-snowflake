@@ -1,0 +1,23 @@
+models:
+- name: agg_ltv
+  description: This model aggregates customer lifetime value metrics by summarizing
+    order data for each customer. It calculates the total number of orders, total
+    spending, and the duration of the customer's relationship with the company, measured
+    in days between their first and last order.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: total_spent
+    description: The total amount spent by the customer across all orders.
+  - name: first_order_date
+    description: The date of the customer's first order.
+  - name: last_order_date
+    description: The date of the customer's most recent order.
+  - name: customer_lifetime_days
+    description: The number of days between the customer's first and last order, representing
+      the duration of their relationship with the company.
