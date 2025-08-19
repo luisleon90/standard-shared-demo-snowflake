@@ -71,6 +71,7 @@ flags:
 # Configuring models
 # Full documentation: https://docs.getdbt.com/docs/configuring-models
 
+  require_generic_test_arguments_property: true
 models:
   analytics:
     staging:
