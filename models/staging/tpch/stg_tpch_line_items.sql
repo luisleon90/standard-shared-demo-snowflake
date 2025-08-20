@@ -21,10 +21,11 @@ with source as (
         l_discount as discount_percentage,
         l_tax as tax_rate,
         -- Fix
+
+        -- SELECT DISTINCT l_returnflag FROM {{ source('tpch_now', 'lineitem') }}
         case 
             when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A') then 'accepted'
-            when l_returnflag in ('N') then 'new'
+            when l_returnflag in ('A','N') then 'accepted'
             else 'unknown'
         end as return_flag, 
 
