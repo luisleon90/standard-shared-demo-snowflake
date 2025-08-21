@@ -1,0 +1,20 @@
+models:
+- name: ltv
+  description: This model calculates the lifetime value of customers by summarizing
+    their total spending, number of orders, and duration of their relationship with
+    the company. It also categorizes customers into tiers based on their total spending
+    and ranks them by spending.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: total_spent
+    description: The total amount spent by the customer.
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: customer_life_duration
+    description: The duration in days from the customer's first to last order.
+  - name: tier_name
+    description: The spending tier of the customer based on their total spending.
+  - name: spending_rank
+    description: The rank of the customer based on their total spending, with 1 being
+      the highest spender.
