@@ -1,0 +1,20 @@
+models:
+- name: clv
+  description: This model calculates the customer lifetime value and assigns customers
+    to tiers based on their lifetime value. It helps in understanding customer value
+    and segmenting customers for targeted marketing strategies.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique
+      - not_null
+  - name: lifetime_value
+    description: The total net sales amount attributed to a customer over their lifetime.
+    data_tests:
+      - not_null
+  - name: tier_name
+    description: The tier assigned to a customer based on their lifetime value, used
+      for customer segmentation.
+    data_tests:
+      - not_null
