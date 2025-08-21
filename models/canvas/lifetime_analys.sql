@@ -10,10 +10,14 @@ WITH input AS (
   FROM input
   GROUP BY
     CUSTOMER_KEY
-), lifetime_analys_sql AS (
+), projection AS (
   SELECT
     *
   FROM aggregation
+), lifetime_analys_sql AS (
+  SELECT
+    *
+  FROM projection
 )
 SELECT
   *
