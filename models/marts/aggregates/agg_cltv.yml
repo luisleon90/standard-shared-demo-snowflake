@@ -1,0 +1,39 @@
+models:
+- name: agg_cltv
+  description: This model aggregates customer order data to calculate customer lifetime
+    value (CLTV). It summarizes the total number of orders, total spending, and the
+    duration of the customer relationship. This information is useful for understanding
+    customer behavior and value over time.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - unique :
+          config:
+            severity : warn
+      - not_null
+  - name: lifetime_value
+    description: The total monetary value a customer has spent over their lifetime.
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: days_as_customer
+    description: The number of days between the customer's first and last order.
+  - name: total_gross_sales
+    description: The total gross sales amount for the customer.
+  - name: total_net_sales
+    description: The total net sales amount for the customer after discounts and returns.
+  - name: total_discount_amount
+    description: The total amount of discounts applied to the customer's orders.
+  - name: total_tax_amount
+    description: The total tax amount applied to the customer's orders.
+  - name: avg_order_value
+    description: The average value of the customer's orders.
+  - name: total_spent
+    description: The total amount spent by the customer.
+  - name: first_order_date
+    description: The date of the customer's first order.
+  - name: last_order_date
+    description: The date of the customer's most recent order.
+  - name: customer_lifetime_days
+    description: The total number of days the customer has been active, calculated
+      from the first to the last order date.
