@@ -1,0 +1,29 @@
+models:
+- name: demo_model
+  description: This model filters order items to include only those from the current
+    month and calculates the number of days between the order and ship dates. It is
+    useful for analyzing shipping efficiency and sales performance within the current
+    month.
+  columns:
+  - name: order_key
+    description: A unique identifier for each order.
+    data_tests:
+      - not_null
+  - name: customer_key
+    description: A unique identifier for each customer associated with the order.
+    data_tests:
+      - not_null
+  - name: order_date
+    description: The date when the order was placed.
+    data_tests:
+      - not_null
+  - name: ship_date
+    description: The date when the order was shipped.
+    data_tests:
+      - not_null
+  - name: days_between_order_and_ship
+    description: The number of days between the order date and the ship date, indicating
+      shipping efficiency.
+  - name: net_item_sales_amount
+    description: The total sales amount for the items in the order, net of any discounts
+      or returns.
