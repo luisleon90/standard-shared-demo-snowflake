@@ -1,3 +1,4 @@
+--change
 {{
     config(
         materialized = 'table',
