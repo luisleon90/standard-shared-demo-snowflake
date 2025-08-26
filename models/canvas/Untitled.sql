@@ -1,0 +1,67 @@
+WITH c AS (
+  SELECT
+    *
+  FROM {{ ref('dim_customers', v=2) }}
+), cf AS (
+  SELECT
+    *
+  FROM {{ ref('customer_flags') }}
+), ct AS (
+  SELECT
+    *
+  FROM {{ ref('customer_tier') }}
+), rename_1 AS (
+  SELECT
+    *
+    RENAME (CUSTOMER_KEY AS C_CUSTOMER_KEY, LIFETIME_VALUE AS C_LIFETIME_VALUE, IS_HIGH_VALUE AS C_IS_HIGH_VALUE, IS_MID_VALUE AS C_IS_MID_VALUE, IS_LOW_VALUE AS C_IS_LOW_VALUE)
+  FROM c
+), rename_2 AS (
+  SELECT
+    *
+    RENAME (CUSTOMER_KEY AS CF_CUSTOMER_KEY, LIFETIME_VALUE AS CF_LIFETIME_VALUE, IS_HIGH_VALUE AS CF_IS_HIGH_VALUE, IS_MID_VALUE AS CF_IS_MID_VALUE, IS_LOW_VALUE AS CF_IS_LOW_VALUE)
+  FROM cf
+), rename_3 AS (
+  SELECT
+    *
+    RENAME (CUSTOMER_KEY AS CT_CUSTOMER_KEY, LIFETIME_VALUE AS CT_LIFETIME_VALUE)
+  FROM ct
+), join_1 AS (
+  SELECT
+    *
+  FROM rename_1
+  LEFT JOIN rename_2
+    ON rename_1.C_CUSTOMER_KEY = rename_2.CF_CUSTOMER_KEY
+), join_2 AS (
+  SELECT
+    *
+  FROM join_1
+  LEFT JOIN rename_3
+    ON join_1.C_CUSTOMER_KEY = rename_3.CT_CUSTOMER_KEY
+), rename_4 AS (
+  SELECT
+    C_CUSTOMER_KEY AS CUSTOMER_KEY,
+    NAME,
+    ADDRESS,
+    PHONE_NUMBER,
+    ACCOUNT_BALANCE,
+    MARKET_SEGMENT,
+    CF_LIFETIME_VALUE AS LIFETIME_VALUE,
+    CF_IS_HIGH_VALUE AS IS_HIGH_VALUE,
+    CF_IS_MID_VALUE AS IS_MID_VALUE,
+    CF_IS_LOW_VALUE AS IS_LOW_VALUE,
+    TIER_NAME
+  FROM join_2
+), order_1 AS (
+  SELECT
+    *
+  FROM rename_4
+  ORDER BY
+    LIFETIME_VALUE DESC
+), untitled_sql AS (
+  SELECT
+    *
+  FROM order_1
+)
+SELECT
+  *
+FROM untitled_sql
