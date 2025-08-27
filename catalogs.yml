@@ -1,0 +1,8 @@
+catalogs:
+  - name: my_bigquery_iceberg_catalog
+    active_write_integration: biglake_metastore
+    write_integrations:
+      - name: biglake_metastore
+        external_volume: 'gs://stephen-r-dataproc'
+        table_format: iceberg
+        catalog_type: biglake_metastore

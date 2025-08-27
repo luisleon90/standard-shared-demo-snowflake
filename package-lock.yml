@@ -9,8 +9,6 @@ packages:
     version: 0.8.4
   - package: dbt-labs/audit_helper
     version: 0.12.0
-  - package: kristeligt-dagblad/dbt_ml
-    version: 0.6.1
   - package: calogica/dbt_date
     version: 0.7.2
-sha1_hash: d30c510939619fd98351ab058b54192b1ab0d70e
+sha1_hash: f689c071792c6c8a2c11fcc2fd3b3687b8db11c2

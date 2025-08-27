@@ -31,7 +31,6 @@ models:
   - name: segment_name
     description: a descriptive label for the customer segment, such as 'high value
       global' or 'budget conscious.'
-models:
 - name: model_customer_segmentation
   description: This model segments customers into distinct groups based on their account
     balance, lifetime value, and categorical attributes such as region and market
@@ -79,7 +78,6 @@ models:
   - name: is_low_value_flag
     description: Indicates if the customer is classified as low value (1 if true,
       0 otherwise).
-models:
 - name: segment_analysis
   description: This model provides a comprehensive analysis of customer segments,
     including their distribution across regions and market segments. It aggregates
