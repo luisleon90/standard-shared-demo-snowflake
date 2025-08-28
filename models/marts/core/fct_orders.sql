@@ -11,7 +11,7 @@ with orders as (
 
 ),
 order_item as (
-    
+    -- add a comment
     select * from {{ ref('order_items') }}
 
 ),
