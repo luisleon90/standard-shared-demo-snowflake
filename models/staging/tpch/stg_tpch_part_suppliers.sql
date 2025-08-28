@@ -17,7 +17,7 @@ renamed as (
         ps_availqty as available_quantity,
         ps_supplycost as cost,
         ps_comment as comment
-
+        -- comments
     from source
 
 )
