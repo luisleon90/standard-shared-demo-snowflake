@@ -1,0 +1,26 @@
+models:
+- name: cltv
+  description: This model calculates the customer lifetime value and assigns a tier
+    to each customer based on their total net item sales amount. It combines order
+    details with customer lifetime value and tier information to provide insights
+    into customer purchasing behavior and segmentation.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+    data_tests:
+      - not_null
+      - unique
+  - name: order_key
+    description: A unique identifier for each order.
+    data_tests:
+      - not_null
+  - name: order_date
+    description: The date when the order was placed.
+    data_tests:
+      - not_null
+  - name: net_item_sales_amount
+    description: The total sales amount for items in an order.
+  - name: lifetime_value
+    description: The total net item sales amount accumulated by a customer over time.
+  - name: tier_name
+    description: The tier assigned to a customer based on their lifetime value.
