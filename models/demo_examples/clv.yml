@@ -1,0 +1,22 @@
+models:
+- name: clv
+  description: This model calculates the customer lifetime value by summarizing order
+    data for each customer. It provides insights into customer purchasing behavior,
+    including the total amount spent, the number of orders, and the duration of their
+    relationship with the company.
+  columns:
+  - name: customer_key
+    description: A unique identifier for each customer.
+  - name: customer_name
+    description: The name of the customer.
+  - name: first_order_date
+    description: The date when the customer placed their first order.
+  - name: last_order_date
+    description: The date when the customer placed their most recent order.
+  - name: total_orders
+    description: The total number of distinct orders placed by the customer.
+  - name: total_spent
+    description: The total amount of money spent by the customer across all orders.
+  - name: customer_lifetime_days
+    description: The number of days between the customer's first and last order, representing
+      the duration of their relationship with the company.
