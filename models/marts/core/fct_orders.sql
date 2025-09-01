@@ -6,12 +6,12 @@
 }}
 
 with orders as (
-    
+    -- a change  asdf
     select * from {{ ref('stg_tpch_orders') }} 
 
 ),
 order_item as (
-    
+    -- add a comment
     select * from {{ ref('order_items') }}
 
 ),
@@ -41,11 +41,13 @@ final as (
         orders.clerk_name,
         orders.ship_priority,     
         1 as order_count,
-        order_item_summary.return_count,             
+        order_item_summary.return_count * 2 as return_count,             
         order_item_summary.gross_item_sales_amount,
         order_item_summary.item_discount_amount,
         order_item_summary.item_tax_amount,
-        order_item_summary.net_item_sales_amount
+        order_item_summary.net_item_sales_amount as net_item_sales_amount,
+        'a new column' as test_col
+
     from
         orders
         inner join order_item_summary
