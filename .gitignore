@@ -7,3 +7,5 @@ dbt.log
 env/
 fs_internal_packages/
 dbt_internal_packages/
+Library
+favourite_animals*
