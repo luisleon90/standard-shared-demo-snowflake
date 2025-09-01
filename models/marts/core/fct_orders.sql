@@ -6,7 +6,7 @@
 }}
 
 with orders as (
-    -- a change
+    -- a change  asdf
     select * from {{ ref('stg_tpch_orders') }} 
 
 ),
