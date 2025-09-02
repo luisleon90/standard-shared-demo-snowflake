@@ -81,12 +81,6 @@ models:
         +materialized: table
         +grants:
           select: ['dashboard_user']
-seeds:
-  analytics:
-    snowflake_contract_rates:
-      +column_types:
-        effective_date: DATE
-        rate: NUMBER
 
 snapshots:
   +target_schema: snapshots_dev
