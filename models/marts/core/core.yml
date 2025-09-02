@@ -19,7 +19,7 @@ models:
         data_type: int
         description: Primary key on the customers table
       - name: region
-        data_type: varchar(25)
+        data_type: int
         description: region name
       - name: name
         data_type: varchar(25)
