@@ -1,7 +1,8 @@
 {{
     config(
-        materialized = 'table',
-        transient=false
+        materialized = 'incremental',
+        transient=false,
+        unique_key='customer_key'
     )
 }}
 
@@ -40,7 +41,8 @@ final as (
         customer_flags.lifetime_value,
         customer_flags.is_high_value,
         customer_flags.is_mid_value,
-        customer_flags.is_low_value
+        customer_flags.is_low_value,
+        customer.updated_at
     from
         customer
         inner join nation
@@ -56,3 +58,7 @@ from
     final
 order by
     customer_key
+
+{% if is_incremental() %}
+where updated_at >= (select (max(updated_at) from {{ this }}))
+{% endif %}
