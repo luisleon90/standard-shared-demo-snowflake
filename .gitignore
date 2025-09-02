@@ -9,3 +9,5 @@ fs_internal_packages/
 dbt_internal_packages/
 Library
 favourite_animals*
+
+.mcp-env
