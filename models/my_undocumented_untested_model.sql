@@ -1,0 +1,1 @@
+select 42 as my_undocumented_column
