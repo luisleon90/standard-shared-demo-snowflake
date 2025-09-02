@@ -4,6 +4,9 @@ with source as (
 
 ),
 
+select distinct l_returnflag
+from source
+
 renamed as (
 
     select
@@ -24,6 +27,7 @@ renamed as (
         case 
             when l_returnflag in ('R') then 'returned'
             when l_returnflag in ('A') then 'accepted'
+            when l_returnflag in ('N') then 'new'
             else 'unknown'
         end as return_flag, 
 
