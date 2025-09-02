@@ -20,10 +20,11 @@ renamed as (
         l_extendedprice as extended_price,
         l_discount as discount_percentage,
         l_tax as tax_rate,
-        
+        -- SELECT DISTINCT l_returnflag from {{ source('tpch_now', 'lineitem') }}
         case 
             when l_returnflag in ('R') then 'returned'
             when l_returnflag in ('A') then 'accepted'
+            when l_returnflag in ('N') then 'new'
             else 'unknown'
         end as return_flag, 
 
