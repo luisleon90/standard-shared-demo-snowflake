@@ -1,53 +1,63 @@
-with source as (
-
-    select * from {{ source('tpch_now', 'lineitem') }}
-
-),
-
-renamed as (
-
-    select
-    
-        {{ dbt_utils.generate_surrogate_key(
-            ['l_orderkey', 
-            'l_linenumber']) }}
-                as order_item_key,
-        l_orderkey as order_key,
-        l_partkey as part_key,
-        l_suppkey as supplier_key,
-        l_linenumber as line_number,
-        l_quantity as quantity,
-        l_extendedprice as extended_price,
-        l_discount as discount_percentage,
-        l_tax as tax_rate,
-        
-        case 
-            when l_returnflag in ('R') then 'returned'
-            when l_returnflag in ('A') then 'accepted'
-            else 'unknown'
-        end as return_flag, 
-
-        case 
-            when return_flag = 'accepted' then false
-            else true
-        end as is_return,
-
-        case l_linestatus 
-            when 'P' then 'returned'
-            when 'F' then 'billed'
-            when 'O' then 'shipped'
-            else null
-        end as status_code,
-        
-        l_shipdate as ship_date,
-        l_commitdate as commit_date,
-        l_receiptdate as receipt_date,
-        l_shipinstruct as ship_instructions,
-        l_shipmode as ship_mode,
-        l_comment as comment
-
-    from source
-
+WITH lineitem AS (
+  SELECT
+    *
+  FROM {{ source('tpch_now', 'lineitem') }}
+), filter AS (
+  SELECT
+    *
+  FROM lineitem
+  WHERE
+    L_RETURNFLAG <> 'N'
+), formula_1 AS (
+  SELECT
+    *,
+    {{ dbt_utils.generate_surrogate_key(
+                ['l_orderkey', 
+                'l_linenumber']) }} AS ORDER_ITEM_KEY,
+    CASE
+      WHEN L_RETURNFLAG IN ('R')
+      THEN 'returned'
+      WHEN L_RETURNFLAG IN ('A')
+      THEN 'accepted'
+      ELSE 'unknown'
+    END AS RETURN_FLAG,
+    CASE WHEN RETURN_FLAG = 'accepted' THEN FALSE ELSE TRUE END AS IS_RETURN,
+    CASE L_LINESTATUS
+      WHEN 'P'
+      THEN 'returned'
+      WHEN 'F'
+      THEN 'billed'
+      WHEN 'O'
+      THEN 'shipped'
+      ELSE NULL
+    END AS STATUS_CODE
+  FROM filter
+), rename_1 AS (
+  SELECT
+    ORDER_ITEM_KEY,
+    L_ORDERKEY AS ORDER_KEY,
+    L_PARTKEY AS PART_KEY,
+    L_SUPPKEY AS SUPPLIER_KEY,
+    L_LINENUMBER AS LINE_NUMBER,
+    L_QUANTITY AS QUANTITY,
+    L_EXTENDEDPRICE AS EXTENDED_PRICE,
+    L_DISCOUNT AS DISCOUNT_PERCENTAGE,
+    L_TAX AS TAX_RATE,
+    RETURN_FLAG,
+    IS_RETURN,
+    STATUS_CODE,
+    L_SHIPDATE AS SHIP_DATE,
+    L_COMMITDATE AS COMMIT_DATE,
+    L_RECEIPTDATE AS RECEIPT_DATE,
+    L_SHIPINSTRUCT AS SHIP_INSTRUCTIONS,
+    L_SHIPMODE AS SHIP_MODE,
+    L_COMMENT AS COMMENT
+  FROM formula_1
+), stg_tpch_line_items AS (
+  SELECT
+    *
+  FROM rename_1
 )
-
-select * from renamed
+SELECT
+  *
+FROM stg_tpch_line_items
