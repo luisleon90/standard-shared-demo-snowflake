@@ -1,0 +1,26 @@
+name: Validate dbt_expectations Version
+
+on:
+  push:
+    paths:
+      - packages.yml
+      - validate_package_version.py
+  pull_request:
+    paths:
+      - packages.yml
+      - validate_package_version.py
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Run validation script
+        run: python validate_package_version.py
